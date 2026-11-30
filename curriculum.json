@@ -1,0 +1,242 @@
+{
+  "title": "Web Design & WordPress Learning",
+  "start": "2026-12-01",
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "WordPress under the hood"
+    },
+    {
+      "week": 2,
+      "theme": "PHP and WordPress development"
+    },
+    {
+      "week": 3,
+      "theme": "HTML, CSS and responsive design"
+    },
+    {
+      "week": 4,
+      "theme": "JavaScript and APIs"
+    },
+    {
+      "week": 5,
+      "theme": "Site care: security, speed and SEO"
+    },
+    {
+      "week": 6,
+      "theme": "Design, other platforms and your portfolio"
+    }
+  ],
+  "lessons": [
+    {
+      "day": 1,
+      "week": 1,
+      "slug": "day-01-how-wordpress-works",
+      "title": "How WordPress works: PHP, MySQL and the request",
+      "published": true
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "slug": "day-02-block-themes-theme-json",
+      "title": "Block themes and theme.json",
+      "published": true
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "slug": "day-03-template-hierarchy",
+      "title": "The template hierarchy and child themes",
+      "published": false
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "slug": "day-04-hooks-actions-filters",
+      "title": "Hooks: actions and filters",
+      "published": false
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "slug": "day-05-custom-post-types",
+      "title": "Custom post types, taxonomies and custom fields",
+      "published": false
+    },
+    {
+      "day": 6,
+      "week": 2,
+      "slug": "day-06-php-essentials",
+      "title": "PHP essentials for WordPress developers",
+      "published": false
+    },
+    {
+      "day": 7,
+      "week": 2,
+      "slug": "day-07-build-a-plugin",
+      "title": "Building your first plugin",
+      "published": false
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "slug": "day-08-custom-blocks",
+      "title": "Building a custom block",
+      "published": false
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "slug": "day-09-wp-rest-api",
+      "title": "The WordPress REST API and webhooks",
+      "published": false
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "slug": "day-10-woocommerce",
+      "title": "WooCommerce: setup, products and customising",
+      "published": false
+    },
+    {
+      "day": 11,
+      "week": 3,
+      "slug": "day-11-semantic-html",
+      "title": "Semantic HTML",
+      "published": false
+    },
+    {
+      "day": 12,
+      "week": 3,
+      "slug": "day-12-box-model-flexbox",
+      "title": "The box model and Flexbox",
+      "published": false
+    },
+    {
+      "day": 13,
+      "week": 3,
+      "slug": "day-13-css-grid-responsive",
+      "title": "CSS Grid and mobile-first responsive design",
+      "published": false
+    },
+    {
+      "day": 14,
+      "week": 3,
+      "slug": "day-14-modern-css-tailwind",
+      "title": "Modern CSS: variables, clamp() and Tailwind",
+      "published": false
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "slug": "day-15-accessibility-wcag",
+      "title": "Accessibility and WCAG 2.2",
+      "published": false
+    },
+    {
+      "day": 16,
+      "week": 4,
+      "slug": "day-16-js-dom-events",
+      "title": "JavaScript: the DOM and events",
+      "published": false
+    },
+    {
+      "day": 17,
+      "week": 4,
+      "slug": "day-17-fetch-json-apis",
+      "title": "fetch, JSON and third-party APIs",
+      "published": false
+    },
+    {
+      "day": 18,
+      "week": 4,
+      "slug": "day-18-forms-validation",
+      "title": "Forms, validation and spam protection",
+      "published": false
+    },
+    {
+      "day": 19,
+      "week": 4,
+      "slug": "day-19-git-for-web",
+      "title": "Git and GitHub for web projects",
+      "published": false
+    },
+    {
+      "day": 20,
+      "week": 4,
+      "slug": "day-20-local-staging-deploy",
+      "title": "Local, staging and live: deploying safely",
+      "published": false
+    },
+    {
+      "day": 21,
+      "week": 5,
+      "slug": "day-21-wordpress-security",
+      "title": "WordPress security and hardening",
+      "published": false
+    },
+    {
+      "day": 22,
+      "week": 5,
+      "slug": "day-22-updates-backups",
+      "title": "Updates, backups and maintenance plans",
+      "published": false
+    },
+    {
+      "day": 23,
+      "week": 5,
+      "slug": "day-23-speed-core-web-vitals",
+      "title": "Speed, caching and Core Web Vitals",
+      "published": false
+    },
+    {
+      "day": 24,
+      "week": 5,
+      "slug": "day-24-technical-seo-ga4",
+      "title": "Technical SEO and Google Analytics 4",
+      "published": false
+    },
+    {
+      "day": 25,
+      "week": 5,
+      "slug": "day-25-troubleshooting-wordpress",
+      "title": "Troubleshooting WordPress: errors and debug mode",
+      "published": false
+    },
+    {
+      "day": 26,
+      "week": 6,
+      "slug": "day-26-ux-wireframes-figma",
+      "title": "UX basics and wireframing in Figma",
+      "published": false
+    },
+    {
+      "day": 27,
+      "week": 6,
+      "slug": "day-27-design-systems",
+      "title": "Design basics: colour, type and spacing",
+      "published": false
+    },
+    {
+      "day": 28,
+      "week": 6,
+      "slug": "day-28-shopify-other-cms",
+      "title": "Shopify, Webflow and other platforms",
+      "published": false
+    },
+    {
+      "day": 29,
+      "week": 6,
+      "slug": "day-29-portfolio-case-study",
+      "title": "Writing a portfolio case study",
+      "published": false
+    },
+    {
+      "day": 30,
+      "week": 6,
+      "slug": "day-30-web-interview-prep",
+      "title": "Web developer interview prep",
+      "published": false
+    }
+  ]
+}

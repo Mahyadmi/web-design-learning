@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 2: Block themes and theme.json · Web Design & WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-02-block-themes-theme-json">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 2</p>
+      <h1>Block themes and theme.json</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">WordPress</span><span class="badge">Themes</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A <strong>block theme</strong> builds the whole site from blocks: header, footer and templates, not just the post content. Templates are <strong>HTML files of block markup</strong>, not PHP. One file, <strong>theme.json</strong>, controls the design system: colour palette, fonts, spacing, layout widths and default block styles.</p>
+      <p>Users edit it all visually in the <strong>Site Editor</strong> (Appearance → Editor). This is the modern way, and many agencies now ask for it.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: inside a block theme</h2>
+      <svg viewBox="0 0 360 592" role="img" aria-label="What is inside a block theme">
+<defs><marker id="w2" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">style.css</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Theme name, version, author.</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">Required in every theme.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w2)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">theme.json</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">settings: colours, fonts, spacing.</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">styles: how blocks look by default.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w2)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">templates/*.html</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">index.html (required), single.html,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">page.html, archive.html, 404.html…</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w2)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">parts/*.html</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Reusable template parts such as</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">header.html and footer.html.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w2)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">patterns/*.php</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Ready-made block layouts users can</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">insert, e.g. a hero or a pricing table.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w2)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Site Editor</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Appearance → Editor. Users change it</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">visually; changes save to the database.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Classic vs block themes</h2>
+      <table>
+        <tr><th></th><th>Classic theme</th><th>Block theme</th></tr>
+        <tr><td>Templates</td><td>PHP files (<code>single.php</code>)</td><td>HTML block markup (<code>templates/single.html</code>)</td></tr>
+        <tr><td>Header/footer</td><td><code>header.php</code>, <code>footer.php</code></td><td><code>parts/header.html</code>, <code>parts/footer.html</code></td></tr>
+        <tr><td>Design settings</td><td>Customizer and CSS</td><td><code>theme.json</code> and Styles in the Site Editor</td></tr>
+        <tr><td>Menus/widgets</td><td>Menus and widget areas</td><td>Navigation block; no widget areas</td></tr>
+        <tr><td>Minimum files</td><td><code>style.css</code> + <code>index.php</code></td><td><code>style.css</code> + <code>templates/index.html</code></td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>theme.json in practice</h2>
+      <p>The current schema is <strong>version 3</strong> (WordPress 6.6 and later). The main keys are <code>settings</code>, <code>styles</code>, <code>customTemplates</code>, <code>templateParts</code> and <code>patterns</code>.</p>
+<pre><code>{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "brand", "color": "#7a3fd1", "name": "Brand" },
+        { "slug": "ink",   "color": "#1b2333", "name": "Ink" }
+      ]
+    },
+    "typography": { "fluid": true },
+    "layout": { "contentSize": "720px", "wideSize": "1200px" }
+  },
+  "styles": {
+    "color": { "text": "var(--wp--preset--color--ink)" },
+    "elements": {
+      "button": { "color": { "background": "var(--wp--preset--color--brand)" } }
+    }
+  }
+}</code></pre>
+      <p>Each palette colour becomes a CSS variable, for example <code>--wp--preset--color--brand</code>, and appears in the editor's colour picker. Change it once and every block using it updates.</p>
+    </section>
+
+    <section class="card">
+      <h2>A template is just blocks</h2>
+<pre><code>&lt;!-- wp:template-part {"slug":"header"} /--&gt;
+&lt;!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} --&gt;
+&lt;main class="wp-block-group"&gt;
+  &lt;!-- wp:post-title {"level":1} /--&gt;
+  &lt;!-- wp:post-content /--&gt;
+&lt;/main&gt;
+&lt;!-- /wp:group --&gt;
+&lt;!-- wp:template-part {"slug":"footer"} /--&gt;</code></pre>
+      <p class="small">This could be <code>templates/single.html</code>. The easiest way to write these is to build in the Site Editor, then copy the markup out (or use the free <strong>Create Block Theme</strong> plugin to export it).</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Change our brand colour everywhere"</h3>
+      <p><strong>Fix:</strong> change the colour in the theme.json palette (or Styles → Colours in the Site Editor). Every block using the preset updates. No hunting through CSS.</p>
+      <h3>"I changed theme.json but nothing happened"</h3>
+      <p><strong>Cause:</strong> the user has already customised that setting in the Site Editor. Those changes are saved in the database and override the file. <strong>Fix:</strong> Styles → Revisions or reset the customisation, or export the theme so the file and database match. Also clear any cache.</p>
+      <h3>"Add a different layout for the landing page"</h3>
+      <p><strong>Fix:</strong> create a custom template, register it in <code>customTemplates</code> in theme.json, and pick it for that page in the editor.</p>
+      <h3>"Our header edits disappeared after the theme update"</h3>
+      <p><strong>Cause:</strong> they edited the theme's files directly. <strong>Fix:</strong> make edits in the Site Editor (stored in the database) or in a child theme, never in the parent theme's files.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Hard-coding hex colours in blocks instead of using palette presets. Brand changes then need editing everywhere.</li>
+        <li>Forgetting that Site Editor changes live in the database. Moving only the theme files loses them.</li>
+        <li>Adding lots of custom CSS instead of using theme.json settings and block styles.</li>
+        <li>Leaving out <code>templates/index.html</code>, the one template every block theme needs.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Block theme</dt><dd>A theme built entirely from blocks, edited in the Site Editor.</dd>
+        <dt>Full Site Editing (FSE)</dt><dd>The older name for editing the whole site (not just posts) with blocks.</dd>
+        <dt>theme.json</dt><dd>The file that sets a theme's design tokens and default block styles.</dd>
+        <dt>Preset</dt><dd>A named value from theme.json (a colour, font size or spacing step) turned into a CSS variable.</dd>
+        <dt>Template part</dt><dd>A reusable section such as a header or footer.</dd>
+        <dt>Pattern</dt><dd>A ready-made group of blocks users can insert and edit.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"In a block theme, templates are block markup and theme.json holds the design system: palette, typography, spacing and layout widths. I'd put brand colours and fonts in theme.json as presets so the client can change them safely in the Site Editor. I've built WordPress sites with classic themes and page builders, and I'm now building with block themes because that's where WordPress is going."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What is theme.json for?</dt>
+        <dd>It configures the editor and the site's design: which colours, fonts and spacing options appear, and the default styles for the site, elements and individual blocks.</dd>
+        <dt>Where are Site Editor changes stored?</dt>
+        <dd>In the database, as custom template and global style posts. They override the theme's files until reset.</dd>
+        <dt>Classic or block theme for a new small-business site?</dt>
+        <dd>Usually a block theme: the client can edit headers, footers and styles themselves, and it relies less on heavy page builders. A classic theme still makes sense for an existing site or a builder the team already uses.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which file must every block theme have besides style.css?</p>
+        <button class="opt">functions.php</button><button class="opt" data-right>templates/index.html</button><button class="opt">theme.json</button>
+        <div class="why">theme.json is strongly recommended but not strictly required. templates/index.html is the fallback template.</div>
+      </div>
+      <div class="q">
+        <p>2. A palette colour with slug "brand" becomes which CSS variable?</p>
+        <button class="opt">--brand</button><button class="opt" data-right>--wp--preset--color--brand</button><button class="opt">--theme-brand-color</button>
+        <div class="why">WordPress generates --wp--preset--color--{slug} for every palette colour.</div>
+      </div>
+      <div class="q">
+        <p>3. You edit theme.json, but the site doesn't change. What's the likely reason?</p>
+        <button class="opt">theme.json only works on localhost</button><button class="opt" data-right>Site Editor changes in the database override it</button><button class="opt">PHP needs restarting</button>
+        <div class="why">User customisations are saved in the database and take priority over the theme file.</div>
+      </div>
+      <div class="q">
+        <p>4. Where do a block theme's header and footer live?</p>
+        <button class="opt">header.php and footer.php</button><button class="opt" data-right>parts/header.html and parts/footer.html</button><button class="opt">In the Customizer</button>
+        <div class="why">Block themes use template parts in the parts folder.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP or WordPress Playground, activate a default block theme such as <strong>Twenty Twenty-Five</strong>.</li>
+        <li>Open Appearance → Editor → Styles. Change a colour and font, then look at Styles → Revisions.</li>
+        <li>Install the <strong>Create Block Theme</strong> plugin and create a <strong>child theme</strong> or a blank theme.</li>
+        <li>In its theme.json, add a "brand" colour (#7a3fd1) and set it as the button background. Reload and check the buttons.</li>
+        <li>Build a simple landing-page template in the Site Editor and export the theme. Open the zip and find your new file in <code>templates/</code>. Put it on GitHub: that's a portfolio piece.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/themes/getting-started/what-is-a-theme/">WordPress Theme Handbook – What is a theme?</a></li>
+        <li><a href="https://developer.wordpress.org/themes/global-settings-and-styles/">WordPress Theme Handbook – Global settings and styles (theme.json)</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/">Block Editor Handbook – theme.json version 3 reference</a></li>
+        <li><a href="https://wordpress.org/plugins/create-block-theme/">WordPress.org – Create Block Theme plugin</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-01-how-wordpress-works.html">← Day 1: How WordPress works</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design & WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

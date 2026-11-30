@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 1: How WordPress works: PHP, MySQL and the request · Web Design & WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-01-how-wordpress-works">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 1</p>
+      <h1>How WordPress works: PHP, MySQL and the request</h1>
+      <div class="meta"><span class="badge">15 min read</span><span class="badge">WordPress</span><span class="badge">PHP</span><span class="badge">Asked in most WordPress adverts</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>WordPress is a <strong>PHP application</strong> that stores content in a <strong>MySQL/MariaDB database</strong>. Every page request goes through <code>index.php</code>. WordPress loads its settings, then <strong>plugins</strong>, then the <strong>theme</strong>. It turns the URL into a database query, picks a <strong>template</strong> and builds the HTML.</p>
+      <p>If you understand this one journey, most WordPress bugs ("white screen", "404 on every post", "my change does nothing") become easy to find.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: one page request</h2>
+      <svg viewBox="0 0 360 592" role="img" aria-label="How WordPress turns a URL into a page">
+<defs><marker id="w1" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Browser asks for a page</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">GET /blog/my-post/ hits the server.</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">.htaccess sends it to index.php.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w1)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">WordPress loads</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">wp-config.php: database details.</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">wp-settings.php: core, plugins, theme.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w1)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Plugins, then theme</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Active plugins load first, then the</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">theme's functions.php. Hooks fire.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w1)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">URL becomes a query</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Rewrite rules turn the URL into</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">query vars → WP_Query asks MySQL.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w1)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Template is chosen</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">The template hierarchy picks the</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">best file, e.g. single.php or single.html.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w1)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">The Loop builds HTML</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Posts are output, the page goes back</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">to the browser (or from the cache).</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The parts of a WordPress site</h2>
+      <table>
+        <tr><th>Part</th><th>Where it lives</th><th>What it does</th></tr>
+        <tr><td>Core</td><td><code>wp-admin/</code>, <code>wp-includes/</code></td><td>WordPress itself. Never edit it: updates overwrite your changes.</td></tr>
+        <tr><td>Config</td><td><code>wp-config.php</code></td><td>Database name, user, password, table prefix, security keys, debug settings.</td></tr>
+        <tr><td>Content</td><td><code>wp-content/</code></td><td>Your <strong>themes</strong>, <strong>plugins</strong> and <strong>uploads</strong> (media). This is what you back up and deploy.</td></tr>
+        <tr><td>Database</td><td>MySQL or MariaDB</td><td>Posts, pages, users, settings, menus, orders. Not the image files themselves.</td></tr>
+        <tr><td>Web server</td><td>Apache or Nginx + PHP</td><td>Receives the request and runs PHP.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>The database tables you'll meet</h2>
+      <table>
+        <tr><th>Table</th><th>Holds</th></tr>
+        <tr><td><code>wp_posts</code></td><td>Posts, pages, menu items, media records, products. The <code>post_type</code> column says which.</td></tr>
+        <tr><td><code>wp_postmeta</code></td><td>Extra fields for posts, for example a product's price or a custom field.</td></tr>
+        <tr><td><code>wp_options</code></td><td>Site settings: site URL, active theme, active plugins, widgets.</td></tr>
+        <tr><td><code>wp_users</code>, <code>wp_usermeta</code></td><td>Accounts and their roles.</td></tr>
+        <tr><td><code>wp_terms</code>, <code>wp_term_taxonomy</code>, <code>wp_term_relationships</code></td><td>Categories, tags and custom taxonomies.</td></tr>
+        <tr><td><code>wp_comments</code></td><td>Comments.</td></tr>
+      </table>
+      <p class="small"><code>wp_</code> is the default prefix. Many sites change it in <code>wp-config.php</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>The request, step by step</h2>
+      <ol class="steps">
+        <li><strong>The server</strong> receives <code>/blog/my-post/</code>. Because the file doesn't exist, the rewrite rule (in <code>.htaccess</code> on Apache, or the Nginx config) sends it to <code>index.php</code>.</li>
+        <li><strong>Bootstrap:</strong> <code>index.php</code> → <code>wp-blog-header.php</code> → <code>wp-load.php</code> → <code>wp-config.php</code> → <code>wp-settings.php</code>.</li>
+        <li><strong>Plugins load</strong> (must-use plugins first, then active plugins), then the active theme's <code>functions.php</code>. Along the way, <strong>hooks</strong> such as <code>plugins_loaded</code>, <code>after_setup_theme</code> and <code>init</code> fire.</li>
+        <li><strong>Parse the URL:</strong> WordPress matches the permalink rules and works out query variables such as "single post with slug my-post".</li>
+        <li><strong>Query:</strong> the main <code>WP_Query</code> runs the SQL and gets the post(s).</li>
+        <li><strong>Template:</strong> the <strong>template hierarchy</strong> chooses the most specific file (classic themes use PHP files like <code>single.php</code>; block themes use HTML templates like <code>templates/single.html</code>).</li>
+        <li><strong>The Loop</strong> outputs each post. The finished HTML goes back to the browser. A page cache can skip most of this on the next visit.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"All my posts show 404, but the home page works"</h3>
+      <p><strong>Cause:</strong> rewrite rules are broken, often after a migration or a missing <code>.htaccess</code>. <strong>Fix:</strong> Settings → Permalinks → <strong>Save Changes</strong> (no edits needed). This flushes and rebuilds the rules.</p>
+      <h3>"The site is just a white screen" / "There has been a critical error"</h3>
+      <p><strong>Cause:</strong> a PHP fatal error, usually from a plugin or theme update. <strong>Fix:</strong> check the recovery-mode email sent to the admin address, or turn on <code>WP_DEBUG_LOG</code> in <code>wp-config.php</code> and read <code>wp-content/debug.log</code>. Rename the faulty plugin's folder to deactivate it.</p>
+      <h3>"Error establishing a database connection"</h3>
+      <p><strong>Cause:</strong> wrong details in <code>wp-config.php</code>, or the database server is down. <strong>Fix:</strong> check <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code> and <code>DB_HOST</code> against the hosting panel, then check the host's status page.</p>
+      <h3>"After moving the site, it redirects to the old domain"</h3>
+      <p><strong>Cause:</strong> <code>siteurl</code> and <code>home</code> in <code>wp_options</code> still hold the old address. <strong>Fix:</strong> update them, then run a proper search-replace (WP-CLI <code>wp search-replace</code>) so serialised data isn't broken.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Editing core files or a parent theme directly. The next update wipes your work. Use a plugin or child theme.</li>
+        <li>Running a plain SQL find-and-replace on URLs. It breaks serialised PHP data. Use WP-CLI or a migration plugin.</li>
+        <li>Leaving <code>WP_DEBUG_DISPLAY</code> on in live. Visitors see file paths and errors. Log to a file instead.</li>
+        <li>Backing up only the database or only the files. You need both.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>LAMP / LEMP</dt><dd>Linux, Apache (or Nginx), MySQL/MariaDB and PHP: the usual WordPress hosting stack.</dd>
+        <dt>Permalink</dt><dd>The "pretty" URL of a post, such as /blog/my-post/.</dd>
+        <dt>WP_Query</dt><dd>The class WordPress uses to fetch posts from the database.</dd>
+        <dt>The Loop</dt><dd>The code that outputs each post returned by the query.</dd>
+        <dt>Hook</dt><dd>A point where plugins and themes can run their own code (actions) or change data (filters).</dd>
+        <dt>WP-CLI</dt><dd>The command-line tool for WordPress: updates, search-replace, user resets and more.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"WordPress is a PHP app on top of MySQL. Every request goes through index.php, loads wp-config, then plugins and the theme, turns the URL into a WP_Query and uses the template hierarchy to pick the template. Knowing that order helps me debug quickly. I built and maintained WordPress sites as a part-time developer and then for the manufacturer I worked for, so I've dealt with plugin conflicts, migrations and permalink problems in practice."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Where would you change the database password for a WordPress site?</dt>
+        <dd>In <code>wp-config.php</code> (<code>DB_PASSWORD</code>), after changing it in the hosting panel.</dd>
+        <dt>A plugin update caused a critical error and you can't log in. What do you do?</dt>
+        <dd>Use the recovery-mode link if it was emailed. Otherwise use SFTP or the file manager to rename that plugin's folder, which deactivates it. Then check the debug log and test the update on staging.</dd>
+        <dt>What's stored in the database and what's stored as files?</dt>
+        <dd>Content, settings, users and orders are in the database. Core, themes, plugins and uploaded media files are on disk in <code>wp-content</code>.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which loads first during a request?</p>
+        <button class="opt">The theme's functions.php</button><button class="opt" data-right>Active plugins</button><button class="opt">The template file</button>
+        <div class="why">Plugins load before the theme. That's why a theme can rely on plugin functions being available.</div>
+      </div>
+      <div class="q">
+        <p>2. Every post gives a 404 after a migration. What's the quickest first fix?</p>
+        <button class="opt">Reinstall WordPress</button><button class="opt" data-right>Re-save Settings → Permalinks</button><button class="opt">Change the theme</button>
+        <div class="why">Saving permalinks flushes and rebuilds the rewrite rules.</div>
+      </div>
+      <div class="q">
+        <p>3. Which table holds the active theme and the site URL?</p>
+        <button class="opt">wp_posts</button><button class="opt">wp_postmeta</button><button class="opt" data-right>wp_options</button>
+        <div class="why">Site-wide settings live in wp_options, including siteurl, home, template and stylesheet.</div>
+      </div>
+      <div class="q">
+        <p>4. Why not run a plain SQL find-and-replace when changing domains?</p>
+        <button class="opt">It's too slow</button><button class="opt" data-right>It can break serialised data</button><button class="opt">MySQL doesn't allow it</button>
+        <div class="why">Serialised PHP strings store their length. Changing the text without the length corrupts them. WP-CLI search-replace handles this.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <ol class="steps">
+        <li>Install <strong>LocalWP</strong> (free) or try <strong>WordPress Playground</strong> in your browser (playground.wordpress.net).</li>
+        <li>Open the site folder and find <code>wp-config.php</code>, <code>wp-content/themes</code> and <code>wp-content/plugins</code>.</li>
+        <li>Open the database (Adminer in LocalWP) and find your site URL in <code>wp_options</code> and your first post in <code>wp_posts</code>.</li>
+        <li>Set <code>WP_DEBUG</code> and <code>WP_DEBUG_LOG</code> to true. Add a deliberate typo in a test plugin, load the site and read <code>debug.log</code>. Then fix it.</li>
+        <li>Write one sentence about what broke and how you found it. That's an interview story.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/themes/basics/template-hierarchy/">WordPress Developer Resources – Template hierarchy</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">WordPress Developer Resources – Debugging in WordPress</a></li>
+        <li><a href="https://codex.wordpress.org/Database_Description">WordPress – Database description</a></li>
+        <li><a href="https://developer.wordpress.org/cli/commands/search-replace/">WP-CLI – search-replace</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="../">← All lessons</a>
+      <a href="day-02-block-themes-theme-json.html">Day 2: Block themes →</a>
+    </nav>
+  </main>
+  <footer>Web Design & WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
