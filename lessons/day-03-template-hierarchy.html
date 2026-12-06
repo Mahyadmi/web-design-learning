@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 3: The template hierarchy and child themes · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-03-template-hierarchy">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 3</p>
+      <h1>The template hierarchy and child themes</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">WordPress</span><span class="badge">Themes</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>For every URL, WordPress works out <strong>what kind of page</strong> it is (a single post, a category, a search…) and then looks for the <strong>most specific template file</strong> the theme has. If that file is missing it falls back step by step, ending at <code>index.php</code> (or <code>templates/index.html</code> in a block theme). That fallback list is the <strong>template hierarchy</strong>.</p>
+      <p>A <strong>child theme</strong> lets you change a theme safely. It sits on top of a parent theme, and any file with the same name in the child wins. Parent updates then never wipe your changes.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: how WordPress picks a template</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="how WordPress picks a template">
+<defs><marker id="w3" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Request comes in</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Visitor opens /category/news/.</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">WordPress parses the URL.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w3)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Query type found</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">WordPress decides: this is a</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">category archive for &#x27;news&#x27;.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w3)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Most specific first</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">category-news.php, then</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">category-{id}.php, category.php</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w3)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Fall back</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">No match? Try archive.php,</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">then index.php as the last resort.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w3)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Child theme checked first</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Each file is looked for in the</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">child theme, then the parent.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w3)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Page rendered</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">The first file found builds the</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">HTML sent to the browser.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The hierarchy for common pages</h2>
+      <p>Read each row left to right. WordPress uses the first file that exists. Block themes follow the same order but use <code>.html</code> files in the <code>templates/</code> folder, e.g. <code>templates/single.html</code>.</p>
+      <table>
+        <tr><th>Page</th><th>Files tried, in order</th></tr>
+        <tr><td>Single post</td><td><code>single-{post-type}-{slug}.php</code> → <code>single-{post-type}.php</code> → <code>single.php</code> → <code>singular.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Page</td><td>Custom page template → <code>page-{slug}.php</code> → <code>page-{id}.php</code> → <code>page.php</code> → <code>singular.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Category</td><td><code>category-{slug}.php</code> → <code>category-{id}.php</code> → <code>category.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Tag</td><td><code>tag-{slug}.php</code> → <code>tag-{id}.php</code> → <code>tag.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Custom taxonomy</td><td><code>taxonomy-{taxonomy}-{term}.php</code> → <code>taxonomy-{taxonomy}.php</code> → <code>taxonomy.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Post type archive</td><td><code>archive-{post_type}.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Author</td><td><code>author-{nicename}.php</code> → <code>author-{id}.php</code> → <code>author.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Date</td><td><code>date.php</code> → <code>archive.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Search results</td><td><code>search.php</code> → <code>index.php</code></td></tr>
+        <tr><td>Not found</td><td><code>404.php</code> → <code>index.php</code></td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>The front page and the blog page</h2>
+      <p>This is the part people mix up most. It depends on <strong>Settings → Reading</strong>.</p>
+      <table>
+        <tr><th>Setting</th><th>Home page uses</th></tr>
+        <tr><td>"Your latest posts"</td><td><code>front-page.php</code> → <code>home.php</code> → <code>index.php</code></td></tr>
+        <tr><td>"A static page"</td><td><code>front-page.php</code> → the page's own template (<code>page.php</code> etc.)</td></tr>
+        <tr><td>The chosen "Posts page"</td><td><code>home.php</code> → <code>index.php</code></td></tr>
+      </table>
+      <p class="small">Key point: <code>home.php</code> is the <strong>blog posts index</strong>, not "the home page". <code>front-page.php</code> always wins for the front page.</p>
+    </section>
+
+    <section class="card">
+      <h2>Custom page templates</h2>
+      <p>In a classic theme, a PHP file with a <code>Template Name</code> header shows up in the page editor's template picker:</p>
+<pre><code>&lt;?php
+/**
+ * Template Name: Landing page
+ * Template Post Type: page
+ */
+get_header();
+// your layout here
+get_footer();</code></pre>
+      <p>In a block theme, you add <code>templates/landing.html</code> and list it under <code>customTemplates</code> in theme.json (Day 2).</p>
+    </section>
+
+    <section class="card">
+      <h2>Child themes</h2>
+      <p>The only required file is <code>style.css</code>. Its <code>Template</code> line must match the parent theme's <strong>folder name</strong> exactly.</p>
+<pre><code>/**
+ * Theme Name: Acme Child
+ * Template:   twentytwentyfive
+ * Version:    1.0.0
+ */</code></pre>
+      <table>
+        <tr><th>What you add to the child</th><th>What happens</th></tr>
+        <tr><td>A template with the same name (e.g. <code>single.php</code> or <code>templates/single.html</code>)</td><td>Replaces the parent's file.</td></tr>
+        <tr><td>A more specific template (e.g. <code>category-news.php</code>)</td><td>Used for that page only; the parent handles the rest.</td></tr>
+        <tr><td><code>functions.php</code></td><td><strong>Adds to</strong> the parent's. Both load: the child's first, then the parent's.</td></tr>
+        <tr><td><code>theme.json</code></td><td>Layered on top of the parent's: core defaults → parent → child → user changes in the Site Editor.</td></tr>
+      </table>
+      <p>If the parent doesn't load its own stylesheet, enqueue it from the child's <code>functions.php</code>:</p>
+<pre><code>add_action( 'wp_enqueue_scripts', 'acme_child_styles' );
+
+function acme_child_styles() {
+    wp_enqueue_style(
+        'acme-parent-style',
+        get_parent_theme_file_uri( 'style.css' )
+    );
+}</code></pre>
+      <p class="small">Use <code>get_theme_file_uri()</code> / <code>get_theme_file_path()</code> for files that may live in the child, and <code>get_parent_theme_file_uri()</code> for files that are always in the parent.</p>
+    </section>
+
+    <section class="card">
+      <h2>Finding which template is in use</h2>
+      <ul>
+        <li>Classic theme: the free <strong>Query Monitor</strong> plugin shows the template file and the hierarchy it tried.</li>
+        <li>Block theme: open the page in the Site Editor; the template name is shown at the top.</li>
+        <li>The <code>&lt;body&gt;</code> classes (e.g. <code>single-post</code>, <code>category-news</code>) also tell you the page type.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Make the News category look different from the others"</h3>
+      <p><strong>Fix:</strong> add <code>category-news.php</code> (or <code>templates/category-news.html</code>) in the child theme. Only that category changes; every other category keeps <code>category.php</code>.</p>
+      <h3>"Our home page shows blog posts, not the page we designed"</h3>
+      <p><strong>Cause:</strong> Settings → Reading is still on "Your latest posts". <strong>Fix:</strong> choose "A static page" and pick the Home and Posts pages. If the theme has <code>front-page.php</code>, remember it overrides both.</p>
+      <h3>"A theme update wiped our footer changes"</h3>
+      <p><strong>Cause:</strong> someone edited the parent theme's files. <strong>Fix:</strong> create a child theme, copy only the changed template into it, and redo the change there (or in the Site Editor for a block theme).</p>
+      <h3>"Our 'Products' items use the blog layout"</h3>
+      <p><strong>Cause:</strong> there is no <code>single-product.php</code>, so WordPress falls back to <code>single.php</code>. <strong>Fix:</strong> add a template named for the post type.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Editing the parent theme directly. The next update overwrites the changes.</li>
+        <li>Copying the parent's whole <code>functions.php</code> into the child. Both files load, so duplicate function names cause a fatal error.</li>
+        <li>Getting the child's <code>Template</code> line wrong (theme <em>name</em> instead of <em>folder</em> name). The child then shows as broken.</li>
+        <li>Thinking <code>home.php</code> means the front page. It's the blog posts index.</li>
+        <li>Copying every parent template into the child "just in case". You then miss parent bug fixes. Copy only what you change.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Template hierarchy</dt><dd>The ordered list of template files WordPress tries for each type of page.</dd>
+        <dt>Fallback</dt><dd>Using a more general template when a specific one doesn't exist.</dd>
+        <dt>index.php / index.html</dt><dd>The final fallback; every theme must have it.</dd>
+        <dt>singular.php</dt><dd>A shared fallback for single posts and pages, tried before index.php.</dd>
+        <dt>Parent theme</dt><dd>The complete theme a child theme builds on.</dd>
+        <dt>Child theme</dt><dd>A small theme that inherits a parent and overrides only what it needs.</dd>
+        <dt>Template Name header</dt><dd>A comment that turns a PHP file into a selectable page template.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"WordPress picks a template by working from the most specific file to the most general, ending at index. So to change one category or one post type, I add a single specific template rather than editing a shared one. For client sites I put changes in a child theme or the Site Editor, so parent theme updates stay safe. I used child themes when I worked as a part-time WordPress developer, and now I'm applying the same idea to block themes."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What's the difference between front-page.php and home.php?</dt>
+        <dd>front-page.php is always used for the site's front page. home.php is the blog posts index: the front page only when it shows latest posts, otherwise the chosen Posts page.</dd>
+        <dt>Why use a child theme?</dt>
+        <dd>So customisations survive parent theme updates. The child inherits everything and overrides only the files you add.</dd>
+        <dt>A custom post type 'event' looks wrong. Which template would you add?</dt>
+        <dd>single-event.php for single events and archive-event.php for the listing (or the .html versions in a block theme).</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. No category-news.php or category.php exists. Which file shows the News category next?</p>
+        <button class="opt">single.php</button><button class="opt" data-right>archive.php</button><button class="opt">page.php</button>
+        <div class="why">Category archives fall back to archive.php, then index.php.</div>
+      </div>
+      <div class="q">
+        <p>2. Which line in a child theme's style.css links it to its parent?</p>
+        <button class="opt">Parent:</button><button class="opt" data-right>Template:</button><button class="opt">Requires:</button>
+        <div class="why">Template must match the parent theme's folder name.</div>
+      </div>
+      <div class="q">
+        <p>3. Both themes have functions.php. What happens?</p>
+        <button class="opt">Only the child's loads</button><button class="opt" data-right>Both load, the child's first</button><button class="opt">Only the parent's loads</button>
+        <div class="why">The child's functions.php loads immediately before the parent's. It doesn't replace it.</div>
+      </div>
+      <div class="q">
+        <p>4. Settings → Reading shows a static front page. Which template shows the Posts page?</p>
+        <button class="opt">front-page.php</button><button class="opt" data-right>home.php</button><button class="opt">archive.php</button>
+        <div class="why">home.php is the blog posts index.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP or WordPress Playground, install a classic theme (e.g. Twenty Twenty-One) and the <strong>Query Monitor</strong> plugin.</li>
+        <li>Visit a post, a page, a category and a search result. In Query Monitor's <strong>Template</strong> panel, note which file was used and which were tried.</li>
+        <li>Create a child theme folder with only <code>style.css</code> (correct <code>Template</code> line). Activate it and check the site still looks the same.</li>
+        <li>Copy <code>single.php</code> into the child and add a line of text above the title. Check that posts change and pages don't.</li>
+        <li>Add <code>category-uncategorized.php</code> to the child. Visit that category and confirm Query Monitor shows your new file.</li>
+        <li>Push the child theme to a GitHub repo with a short README. That's a small portfolio piece.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/themes/basics/template-hierarchy/">WordPress Theme Handbook – Template hierarchy</a></li>
+        <li><a href="https://developer.wordpress.org/themes/advanced-topics/child-themes/">WordPress Theme Handbook – Child themes</a></li>
+        <li><a href="https://developer.wordpress.org/themes/templates/page-template-files/">WordPress Theme Handbook – Page templates</a></li>
+        <li><a href="https://wordpress.org/plugins/query-monitor/">WordPress.org – Query Monitor plugin</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-02-block-themes-theme-json.html">← Day 2: Block themes</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
