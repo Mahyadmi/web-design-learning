@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 5: Custom post types, taxonomies and custom fields · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-05-custom-post-types">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 5</p>
+      <h1>Custom post types, taxonomies and custom fields</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">Content</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Posts and pages aren't enough for most business sites. A <strong>custom post type</strong> (CPT) adds a new kind of content, such as Events, Team members or Properties, with its own menu, URLs and templates.</p>
+      <p>A <strong>taxonomy</strong> groups that content (like categories do for posts). <strong>Custom fields</strong> (post meta) store extra details, such as an event date or a price. Put all three in a <strong>plugin</strong>, not the theme, so the content survives a theme change.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: structured content in WordPress</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="structured content in WordPress">
+<defs><marker id="w5" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Register on init</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">register_post_type( &#x27;acme_event&#x27; )</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">inside a plugin.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w5)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Group with a taxonomy</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">register_taxonomy( &#x27;acme_venue&#x27; )</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">e.g. Online, London, Leeds.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w5)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Store extra fields</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Post meta: date, price, link.</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">register_post_meta() for REST.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w5)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Show in the editor</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">show_in_rest =&gt; true enables</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">the block editor and REST API.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w5)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Template picks it up</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">single-acme_event.html and</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">archive-acme_event.html</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w5)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Clean, reusable content</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Editors fill a form; the site</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">lays it out the same every time.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Registering a custom post type</h2>
+<pre><code>add_action( 'init', 'acme_register_event' );
+
+function acme_register_event() {
+    register_post_type( 'acme_event', array(
+        'labels'       =&gt; array(
+            'name'          =&gt; __( 'Events', 'acme' ),
+            'singular_name' =&gt; __( 'Event', 'acme' ),
+        ),
+        'public'       =&gt; true,
+        'has_archive'  =&gt; true,               // /events/ listing page
+        'rewrite'      =&gt; array( 'slug' =&gt; 'events' ),
+        'show_in_rest' =&gt; true,               // block editor + REST API
+        'menu_icon'    =&gt; 'dashicons-calendar',
+        'supports'     =&gt; array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
+    ) );
+}</code></pre>
+      <table>
+        <tr><th>Argument</th><th>What it does</th></tr>
+        <tr><td><code>public</code></td><td>Visible on the front end and in the admin.</td></tr>
+        <tr><td><code>has_archive</code></td><td>Creates a listing page for all items.</td></tr>
+        <tr><td><code>rewrite</code></td><td>Sets the URL base, e.g. <code>/events/summer-fair/</code>.</td></tr>
+        <tr><td><code>show_in_rest</code></td><td>Needed for the block editor and the REST API. Without it you get the classic editor.</td></tr>
+        <tr><td><code>supports</code></td><td>Which editor features appear: title, editor, thumbnail, excerpt, custom-fields, revisions…</td></tr>
+      </table>
+      <p class="small">Rules: the post type key is at most <strong>20 characters</strong> (the database column is VARCHAR(20)), don't start it with <code>wp_</code>, and prefix it (<code>acme_event</code>, not <code>event</code>) to avoid clashes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Permalinks: the step everyone forgets</h2>
+      <p>New URLs need the rewrite rules rebuilt. In a plugin, register the post type and call <code>flush_rewrite_rules()</code> <strong>once</strong>, on activation, never on every page load. By hand: visit <strong>Settings → Permalinks</strong> and click Save.</p>
+<pre><code>register_activation_hook( __FILE__, function () {
+    acme_register_event();
+    flush_rewrite_rules();
+} );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Taxonomies</h2>
+<pre><code>add_action( 'init', 'acme_register_venue' );
+
+function acme_register_venue() {
+    register_taxonomy( 'acme_venue', array( 'acme_event' ), array(
+        'labels'       =&gt; array( 'name' =&gt; __( 'Venues', 'acme' ) ),
+        'hierarchical' =&gt; true,   // true = like categories, false = like tags
+        'show_in_rest' =&gt; true,
+        'rewrite'      =&gt; array( 'slug' =&gt; 'venue' ),
+    ) );
+}</code></pre>
+      <table>
+        <tr><th>Use a taxonomy when…</th><th>Use a custom field when…</th></tr>
+        <tr><td>You'll list or filter by it (all events in Leeds)</td><td>It's a unique detail of one item (the start time)</td></tr>
+        <tr><td>Many items share the same value</td><td>The value is a number, date or URL</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Custom fields (post meta)</h2>
+<pre><code>// Register the field so the block editor and REST API can use it.
+add_action( 'init', function () {
+    register_post_meta( 'acme_event', 'acme_event_date', array(
+        'type'              =&gt; 'string',
+        'single'            =&gt; true,
+        'show_in_rest'      =&gt; true,
+        'sanitize_callback' =&gt; 'sanitize_text_field',
+    ) );
+} );
+
+// Read it in a template (escape on output).
+$date = get_post_meta( get_the_ID(), 'acme_event_date', true );
+echo esc_html( $date );
+
+// Write it from code.
+update_post_meta( $post_id, 'acme_event_date', '2027-03-14' );</code></pre>
+      <ul>
+        <li>The third argument <code>true</code> in <code>get_post_meta()</code> returns a single value, not an array.</li>
+        <li>Keys starting with an underscore (<code>_acme_secret</code>) are hidden from the default Custom Fields box.</li>
+        <li>In block themes, the <strong>Block Bindings API</strong> can connect a Paragraph or Heading block to a registered meta field, so it shows in templates with no PHP.</li>
+        <li>Plugins such as Advanced Custom Fields (ACF) or Meta Box add a friendly field UI. Many agencies use them; the data is still post meta underneath.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Listing items with WP_Query</h2>
+<pre><code>$events = new WP_Query( array(
+    'post_type'      =&gt; 'acme_event',
+    'posts_per_page' =&gt; 5,
+    'meta_key'       =&gt; 'acme_event_date',
+    'orderby'        =&gt; 'meta_value',
+    'order'          =&gt; 'ASC',
+) );
+while ( $events-&gt;have_posts() ) {
+    $events-&gt;the_post();
+    the_title( '&lt;h3&gt;', '&lt;/h3&gt;' );
+}
+wp_reset_postdata();</code></pre>
+      <p class="small">In a block theme, the <strong>Query Loop</strong> block does the same visually: pick the post type and the order in its settings.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"We want a Team page where we can add staff ourselves"</h3>
+      <p><strong>Fix:</strong> a <code>acme_team</code> CPT with title, editor and thumbnail, a <code>acme_department</code> taxonomy, and meta for job title and LinkedIn URL. The Team page uses a Query Loop of that post type.</p>
+      <h3>"Our new Events pages give a 404"</h3>
+      <p><strong>Cause:</strong> rewrite rules weren't rebuilt after registering the post type. <strong>Fix:</strong> Settings → Permalinks → Save, and add <code>flush_rewrite_rules()</code> to the plugin's activation hook.</p>
+      <h3>"We changed theme and all our Projects disappeared"</h3>
+      <p><strong>Cause:</strong> the CPT was registered in the old theme's functions.php. The data is still in the database. <strong>Fix:</strong> move the registration into a small plugin with the same post type key; the items reappear.</p>
+      <h3>"The Events editor is the old classic editor"</h3>
+      <p><strong>Cause:</strong> <code>show_in_rest</code> is missing or false. <strong>Fix:</strong> set it to true (for the taxonomy too).</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Registering CPTs in the theme. Content "vanishes" when the theme changes.</li>
+        <li>Calling <code>flush_rewrite_rules()</code> on every request. It's slow; run it only on activation.</li>
+        <li>Unprefixed keys like <code>event</code> or <code>product</code> that clash with other plugins (WooCommerce uses <code>product</code>).</li>
+        <li>Storing things you'll filter by (city, category) as meta instead of a taxonomy. Queries get slow and messy.</li>
+        <li>Printing meta values without <code>esc_html()</code> / <code>esc_url()</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Custom post type (CPT)</dt><dd>A new kind of content registered with register_post_type().</dd>
+        <dt>Taxonomy</dt><dd>A way to group content; categories and tags are built-in examples.</dd>
+        <dt>Term</dt><dd>One item in a taxonomy, e.g. 'Leeds' in Venues.</dd>
+        <dt>Post meta / custom field</dt><dd>Extra key–value data stored for a post.</dd>
+        <dt>Rewrite rules</dt><dd>WordPress's map from pretty URLs to queries.</dd>
+        <dt>show_in_rest</dt><dd>Exposes a type, taxonomy or field to the REST API and block editor.</dd>
+        <dt>WP_Query</dt><dd>The class for fetching posts by type, taxonomy, meta and more.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I model a client's content first: what kinds of things they have, how they're grouped, and which details each one needs. Then I register custom post types and taxonomies in a small plugin, with show_in_rest so the block editor works, and register the meta fields. I built company websites at my last job, and in my MSc I designed PostgreSQL schemas, so thinking about structured data comes naturally to me."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Why register a CPT in a plugin rather than the theme?</dt>
+        <dd>Content shouldn't depend on design. If the theme changes, a plugin-registered CPT keeps working and the items stay visible.</dd>
+        <dt>When would you use a taxonomy instead of a custom field?</dt>
+        <dd>When many items share the value and you'll list or filter by it, such as a city or category. Unique details like a date or price go in meta.</dd>
+        <dt>Your CPT's pages return 404. What do you check?</dt>
+        <dd>That the rewrite rules were flushed (Settings → Permalinks → Save), that public and rewrite are set, and that the slug doesn't clash with a page.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. What's the maximum length of a post type key?</p>
+        <button class="opt" data-right>20 characters</button><button class="opt">32 characters</button><button class="opt">64 characters</button>
+        <div class="why">The post_type column is VARCHAR(20).</div>
+      </div>
+      <div class="q">
+        <p>2. Which argument enables the block editor for a CPT?</p>
+        <button class="opt">public</button><button class="opt" data-right>show_in_rest</button><button class="opt">supports</button>
+        <div class="why">The block editor uses the REST API, so show_in_rest must be true.</div>
+      </div>
+      <div class="q">
+        <p>3. When should flush_rewrite_rules() run?</p>
+        <button class="opt">On every page load</button><button class="opt" data-right>On plugin activation</button><button class="opt">Never</button>
+        <div class="why">Run it once on activation (and deactivation); it's expensive.</div>
+      </div>
+      <div class="q">
+        <p>4. What does get_post_meta( $id, 'key', true ) return?</p>
+        <button class="opt">An array of values</button><button class="opt" data-right>A single value</button><button class="opt">A WP_Post object</button>
+        <div class="why">true asks for a single value instead of an array.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP or WordPress Playground, create <code>wp-content/plugins/acme-events/acme-events.php</code> with a plugin header (<code>Plugin Name: Acme Events</code>).</li>
+        <li>Register the <code>acme_event</code> post type and <code>acme_venue</code> taxonomy from this lesson. Activate the plugin.</li>
+        <li>Go to Settings → Permalinks → Save. Add three events in two venues.</li>
+        <li>Register <code>acme_event_date</code> with <code>register_post_meta()</code>. Fill it in using the Custom Fields panel (enable it under Options → Preferences → Panels).</li>
+        <li>In a block theme's Site Editor, add a page with a <strong>Query Loop</strong> showing Events. Visit <code>/events/</code> and <code>/venue/&lt;name&gt;/</code>.</li>
+        <li>Push the plugin to GitHub with a README explaining the content model.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/plugins/post-types/registering-custom-post-types/">Plugin Handbook – Registering custom post types</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/register_post_type/">Code Reference – register_post_type()</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/register_taxonomy/">Code Reference – register_taxonomy()</a></li>
+        <li><a href="https://developer.wordpress.org/plugins/metadata/managing-post-metadata/">Plugin Handbook – Managing post metadata</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/register_post_meta/">Code Reference – register_post_meta()</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/">Block Editor Handbook – Block Bindings API</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-04-hooks-actions-filters.html">← Day 4: Hooks</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
