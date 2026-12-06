@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 15: Accessibility and WCAG 2.2 · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-15-accessibility-wcag">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 15</p>
+      <h1>Accessibility and WCAG 2.2</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">Accessibility</span><span class="badge">WCAG</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>Accessibility</strong> means everyone can use the site, including people using a keyboard, a screen reader, zoom, captions or voice control. The standard is <strong>WCAG</strong>; the current version is <strong>2.2</strong> (October 2023), and the usual target is <strong>level AA</strong>.</p>
+      <p>In the UK, public sector sites must meet WCAG 2.2 AA and publish an accessibility statement. Every service provider has a duty under the <strong>Equality Act 2010</strong> to make reasonable adjustments. Most fixes are simple HTML and CSS.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: the four WCAG principles (POUR)</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="the four WCAG principles (POUR)">
+<defs><marker id="w15" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Perceivable</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Alt text, captions, enough</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">contrast, works when zoomed.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w15)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Operable</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Keyboard works, visible focus,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">no traps, big enough targets.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w15)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Understandable</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Clear labels, errors explained,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">consistent navigation.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w15)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Robust</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Valid, semantic HTML that</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">assistive tech can read.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w15)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Test</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Automated checks, keyboard,</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">screen reader, 200% zoom.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w15)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Fix and document</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Fix issues, then publish an</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">accessibility statement.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>WCAG levels</h2>
+      <table>
+        <tr><th>Level</th><th>Meaning</th></tr>
+        <tr><td>A</td><td>The basics. Failing these blocks people completely.</td></tr>
+        <tr><td>AA</td><td>The normal legal and contract target. Includes A.</td></tr>
+        <tr><td>AAA</td><td>The highest; not expected for whole sites.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>The checks that catch most problems</h2>
+      <table>
+        <tr><th>Check</th><th>Rule of thumb</th><th>WCAG</th></tr>
+        <tr><td>Text contrast</td><td>4.5:1 for normal text, 3:1 for large text (about 24px, or 18.5px bold)</td><td>1.4.3 (AA)</td></tr>
+        <tr><td>UI and graphics contrast</td><td>3:1 for input borders, icons, focus rings</td><td>1.4.11 (AA)</td></tr>
+        <tr><td>Images</td><td>Meaningful alt text; <code>alt=""</code> for decoration</td><td>1.1.1 (A)</td></tr>
+        <tr><td>Keyboard</td><td>Everything works with Tab, Enter, Space, arrows; no keyboard traps</td><td>2.1.1, 2.1.2 (A)</td></tr>
+        <tr><td>Visible focus</td><td>Never <code>outline: none</code> without a replacement</td><td>2.4.7 (AA)</td></tr>
+        <tr><td>Form labels</td><td>Every input has a <code>&lt;label&gt;</code></td><td>1.3.1, 3.3.2 (A)</td></tr>
+        <tr><td>Errors</td><td>Say what went wrong and how to fix it, in text</td><td>3.3.1 (A), 3.3.3 (AA)</td></tr>
+        <tr><td>Reflow</td><td>Usable at 320px wide / 400% zoom without sideways scrolling</td><td>1.4.10 (AA)</td></tr>
+        <tr><td>Video</td><td>Captions for pre-recorded video</td><td>1.2.2 (A)</td></tr>
+        <tr><td>Language</td><td><code>&lt;html lang="en-GB"&gt;</code></td><td>3.1.1 (A)</td></tr>
+        <tr><td>Use of colour</td><td>Don't rely on colour alone (e.g. red = error)</td><td>1.4.1 (A)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>What's new in WCAG 2.2</h2>
+      <table>
+        <tr><th>Criterion</th><th>Level</th><th>In practice</th></tr>
+        <tr><td>2.4.11 Focus Not Obscured (Minimum)</td><td>AA</td><td>Sticky headers or cookie banners mustn't fully hide the focused item.</td></tr>
+        <tr><td>2.5.7 Dragging Movements</td><td>AA</td><td>Anything you drag (sliders, reorder lists) also works with simple clicks.</td></tr>
+        <tr><td>2.5.8 Target Size (Minimum)</td><td>AA</td><td>Click/tap targets at least 24×24 CSS px, or spaced so they don't overlap.</td></tr>
+        <tr><td>3.2.6 Consistent Help</td><td>A</td><td>Help links (contact, chat) in the same place on each page.</td></tr>
+        <tr><td>3.3.7 Redundant Entry</td><td>A</td><td>Don't make people re-type info they've already given (e.g. "same as billing address").</td></tr>
+        <tr><td>3.3.8 Accessible Authentication (Minimum)</td><td>AA</td><td>No memory or puzzle tests to log in; allow paste and password managers.</td></tr>
+        <tr><td>2.4.12, 2.4.13, 3.3.9</td><td>AAA</td><td>Stricter versions of focus and authentication rules.</td></tr>
+      </table>
+      <p class="small">4.1.1 Parsing was removed in 2.2 because it's obsolete.</p>
+    </section>
+
+    <section class="card">
+      <h2>Code fixes you'll use often</h2>
+<pre><code>/* Visible focus for keyboard users */
+:focus-visible { outline: 3px solid #7a3fd1; outline-offset: 2px; }
+
+/* Hide visually but keep for screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}</code></pre>
+<pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" type="email" autocomplete="email" aria-describedby="email-err" required&gt;
+&lt;p id="email-err" class="error"&gt;Enter an email address, like name@example.com&lt;/p&gt;
+
+&lt;button aria-label="Close dialog"&gt;&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>How to test</h2>
+      <ol>
+        <li><strong>Automated:</strong> Lighthouse, axe DevTools or WAVE. Catches perhaps a third of issues.</li>
+        <li><strong>Keyboard:</strong> unplug the mouse. Tab through; can you see focus, reach everything and close dialogs with Escape?</li>
+        <li><strong>Zoom:</strong> 200% and 400%; nothing cut off, no sideways scrolling at 320px.</li>
+        <li><strong>Screen reader:</strong> NVDA (free, Windows), VoiceOver (Mac/iPhone) or TalkBack (Android). Listen to headings and form labels.</li>
+        <li><strong>Content:</strong> clear link text, plain English, captions on videos.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"A council client needs us to 'meet the accessibility regulations'"</h3>
+      <p><strong>Fix:</strong> audit against WCAG 2.2 AA (automated + manual), fix issues, and write an accessibility statement using the GOV.UK sample format, listing anything not yet fixed and the plan.</p>
+      <h3>"Users say they can't see where they are when tabbing"</h3>
+      <p><strong>Cause:</strong> <code>outline: none</code> in the theme. <strong>Fix:</strong> add a clear <code>:focus-visible</code> style with at least 3:1 contrast.</p>
+      <h3>"Our grey text 'looks classy' but fails the audit"</h3>
+      <p><strong>Fix:</strong> check it in a contrast checker; darken it to reach 4.5:1. Agree an accessible palette in theme.json so editors can't pick failing colours.</p>
+      <h3>"The cookie banner covers the focused link"</h3>
+      <p><strong>Cause:</strong> fails 2.4.11 Focus Not Obscured. <strong>Fix:</strong> don't make the banner sticky over content, or add <code>scroll-padding</code> so focused items stay visible.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Relying on automated tools only. Most issues need a human check.</li>
+        <li>Removing focus outlines for looks.</li>
+        <li>Placeholder text instead of labels.</li>
+        <li>Overlay "accessibility widgets" as a fix. They don't make the site conform and can get in the way.</li>
+        <li>Images of text, and text in sliders that move on their own with no pause button.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>WCAG</dt><dd>Web Content Accessibility Guidelines from the W3C.</dd>
+        <dt>Success criterion</dt><dd>A testable WCAG rule with a level (A, AA or AAA).</dd>
+        <dt>POUR</dt><dd>Perceivable, Operable, Understandable, Robust.</dd>
+        <dt>Contrast ratio</dt><dd>The difference in brightness between text and background.</dd>
+        <dt>Screen reader</dt><dd>Software that reads the page aloud, e.g. NVDA or VoiceOver.</dd>
+        <dt>Accessibility statement</dt><dd>A page saying how accessible a site is and what isn't yet.</dd>
+        <dt>Focus indicator</dt><dd>The visible outline showing which element has keyboard focus.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I aim for WCAG 2.2 AA by default: semantic HTML, labels on every field, 4.5:1 contrast, visible focus and keyboard support. I test with Lighthouse or axe first, then by hand with the keyboard, 200% zoom and a screen reader like NVDA, because automated tools miss a lot. I know UK public sector sites also need an accessibility statement."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What level of WCAG do UK public sector sites need?</dt>
+        <dd>WCAG 2.2 level AA, plus an accessibility statement. Private businesses still have duties under the Equality Act 2010.</dd>
+        <dt>Name three things new in WCAG 2.2.</dt>
+        <dd>Focus not obscured, minimum target size of 24×24 CSS px, and accessible authentication (no memory tests, allow paste). Also dragging alternatives, consistent help and redundant entry.</dd>
+        <dt>How do you test accessibility?</dt>
+        <dd>Automated tools, then keyboard-only, zoom/reflow, a screen reader and a content review. Ideally include disabled users in testing.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Minimum contrast for normal body text at AA?</p>
+        <button class="opt">3:1</button><button class="opt" data-right>4.5:1</button><button class="opt">7:1</button>
+        <div class="why">4.5:1 for normal text; 3:1 for large text.</div>
+      </div>
+      <div class="q">
+        <p>2. Minimum target size in WCAG 2.2 AA (2.5.8)?</p>
+        <button class="opt">16×16 px</button><button class="opt" data-right>24×24 CSS px</button><button class="opt">48×48 px</button>
+        <div class="why">24×24 CSS pixels, with some exceptions such as spacing.</div>
+      </div>
+      <div class="q">
+        <p>3. Which criterion was removed in WCAG 2.2?</p>
+        <button class="opt">1.1.1 Non-text content</button><button class="opt" data-right>4.1.1 Parsing</button><button class="opt">2.4.7 Focus visible</button>
+        <div class="why">4.1.1 Parsing was removed as obsolete.</div>
+      </div>
+      <div class="q">
+        <p>4. Automated tools alone…</p>
+        <button class="opt">prove a site is accessible</button><button class="opt" data-right>catch only part of the issues</button><button class="opt">are required by law</button>
+        <div class="why">Many issues need manual testing.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>Run Lighthouse (Chrome DevTools) and the free axe DevTools or WAVE extension on your portfolio site. List the issues.</li>
+        <li>Check your colours in the WebAIM Contrast Checker and fix any below 4.5:1.</li>
+        <li>Do a keyboard-only test. Add a <code>:focus-visible</code> style and a skip link if missing.</li>
+        <li>Zoom to 400% (or set the window to 320px) and fix anything that scrolls sideways.</li>
+        <li>Install NVDA (free) on Windows and listen to your home page's headings list (Insert + F7).</li>
+        <li>Write a short accessibility statement for your portfolio using the GOV.UK sample as a guide.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">W3C WAI – What's new in WCAG 2.2</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/quickref/">W3C – WCAG 2.2 Quick Reference</a></li>
+        <li><a href="https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps">GOV.UK – Accessibility requirements for public sector websites and apps</a></li>
+        <li><a href="https://www.gov.uk/government/publications/sample-accessibility-statement">GOV.UK – Sample accessibility statement</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible">MDN – :focus-visible</a></li>
+        <li><a href="https://web.dev/learn/accessibility">web.dev – Learn Accessibility</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-14-modern-css-tailwind.html">← Day 14: Modern CSS</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
