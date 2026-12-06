@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 10: WooCommerce: setup, products and customising · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-10-woocommerce">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 10</p>
+      <h1>WooCommerce: setup, products and customising</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WooCommerce</span><span class="badge">E-commerce</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>WooCommerce</strong> is a free plugin that turns WordPress into a shop: products, a basket, checkout, payments, shipping, tax and orders. Lots of UK small-business sites and agency jobs use it.</p>
+      <p>Customise it the right way: <strong>settings first</strong>, then <strong>hooks</strong>, then <strong>template overrides</strong> in a child theme as a last resort. Modern stores use <strong>HPOS</strong> for orders and the <strong>Cart and Checkout blocks</strong>, so code must use WooCommerce's own functions, not raw post meta.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a WooCommerce order</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a WooCommerce order">
+<defs><marker id="w10" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Product page</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Simple or variable product,</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">price, stock and images.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w10)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Basket</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Cart block: quantities, coupons,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">shipping estimate.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w10)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Checkout</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Checkout block: address, shipping</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">method, payment gateway.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w10)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Payment</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Stripe, PayPal etc. take the</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">money; status becomes Processing.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w10)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Order stored</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">HPOS order tables; emails sent</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">to the customer and the shop.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w10)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Fulfil</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Pack and ship, mark Completed,</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">refund from the order if needed.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Setting up a store</h2>
+      <table>
+        <tr><th>Area</th><th>Where</th><th>Check</th></tr>
+        <tr><td>Store address, currency</td><td>WooCommerce → Settings → General</td><td>GBP, UK address, selling locations</td></tr>
+        <tr><td>Tax</td><td>Settings → Tax</td><td>Prices entered inc. or ex. VAT; standard 20% rate if VAT registered</td></tr>
+        <tr><td>Shipping</td><td>Settings → Shipping</td><td>Zones (UK, Europe, rest of world), methods and costs</td></tr>
+        <tr><td>Payments</td><td>Settings → Payments</td><td>A gateway such as WooPayments, Stripe or PayPal; test mode first</td></tr>
+        <tr><td>Emails</td><td>Settings → Emails</td><td>Sender name and address; send a test order</td></tr>
+        <tr><td>Legal pages</td><td>Settings → Advanced / Accounts &amp; Privacy</td><td>Terms, privacy and returns pages linked at checkout</td></tr>
+      </table>
+      <p class="small">Current WooCommerce needs a recent WordPress, PHP 8.3+ is recommended, HTTPS is required for checkout, and 256 MB PHP memory. Check the server requirements page before installing.</p>
+    </section>
+
+    <section class="card">
+      <h2>Product types</h2>
+      <table>
+        <tr><th>Type</th><th>Use for</th></tr>
+        <tr><td>Simple</td><td>One item, one price (a mug)</td></tr>
+        <tr><td>Variable</td><td>Options with their own price/stock/SKU (a T-shirt in sizes and colours)</td></tr>
+        <tr><td>Grouped</td><td>A set of related simple products shown together</td></tr>
+        <tr><td>External/Affiliate</td><td>Listed here, bought on another site</td></tr>
+        <tr><td>Virtual / Downloadable</td><td>Tick boxes: no shipping, or a file to download</td></tr>
+      </table>
+      <p>Variable products use <strong>attributes</strong> (Size, Colour) and <strong>variations</strong>. Global attributes (Products → Attributes) can be filtered on; custom ones can't.</p>
+    </section>
+
+    <section class="card">
+      <h2>Customising: the order of preference</h2>
+      <ol>
+        <li><strong>Settings and blocks.</strong> Many changes need no code: block templates in the Site Editor for product and shop pages, Cart/Checkout block settings.</li>
+        <li><strong>Hooks.</strong> Add or move content without copying templates.</li>
+        <li><strong>Template overrides.</strong> Copy a file from <code>woocommerce/templates/</code> into <code>your-child-theme/woocommerce/</code> (drop the <code>templates</code> part). Classic themes only.</li>
+      </ol>
+<pre><code>// Add a delivery note under the Add to basket button (classic templates)
+add_action( 'woocommerce_after_add_to_cart_button', function () {
+    echo '&lt;p class="acme-delivery"&gt;' . esc_html__( 'Free UK delivery over £40', 'acme' ) . '&lt;/p&gt;';
+} );
+
+// Change the related products count
+add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
+    $args['posts_per_page'] = 3;
+    return $args;
+} );</code></pre>
+      <p class="small">The Cart and Checkout <em>blocks</em> are React-based. PHP template hooks like <code>woocommerce_review_order_before_payment</code> don't run inside them; use block settings, the Additional Checkout Fields API or block extensibility instead.</p>
+    </section>
+
+    <section class="card">
+      <h2>Orders in code: use the CRUD functions</h2>
+      <p>Since WooCommerce 8.2, new stores use <strong>High-Performance Order Storage (HPOS)</strong>: orders live in their own tables, not as posts. So never use <code>get_post_meta()</code> on orders.</p>
+<pre><code>$order = wc_get_order( $order_id );
+$email = $order-&gt;get_billing_email();
+$total = $order-&gt;get_total();
+$order-&gt;update_meta_data( '_acme_gift_note', 'Happy birthday!' );
+$order-&gt;save();
+
+$product = wc_get_product( 123 );
+echo esc_html( $product-&gt;get_name() . ' – ' . $product-&gt;get_price() );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Keeping a store healthy</h2>
+      <ul>
+        <li><strong>WooCommerce → Status</strong> shows versions, outdated template overrides and logs. It's the first place to look.</li>
+        <li>Update on <strong>staging</strong> first, then test a real order end to end.</li>
+        <li>Exclude cart, checkout and my-account pages from page caching.</li>
+        <li>Back up the database often: orders change all day.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Customers in Ireland can't check out"</h3>
+      <p><strong>Cause:</strong> no shipping zone covers Ireland, or selling locations exclude it. <strong>Fix:</strong> add a zone and method, and check Settings → General → Selling location(s).</p>
+      <h3>"Our product page template change disappeared and checkout looks odd after an update"</h3>
+      <p><strong>Cause:</strong> an outdated template override. <strong>Fix:</strong> WooCommerce → Status lists outdated files; compare with the new core file, re-apply the change, or replace the override with a hook.</p>
+      <h3>"Add a 'gift message' box at checkout"</h3>
+      <p><strong>Fix:</strong> with the Checkout block, use the Additional Checkout Fields API (or a well-supported plugin). With the classic shortcode checkout, use checkout field hooks. Save it to the order with <code>update_meta_data()</code>.</p>
+      <h3>"Prices show without VAT"</h3>
+      <p><strong>Cause:</strong> tax display setting. <strong>Fix:</strong> Settings → Tax → Display prices in the shop: Including tax, and check the standard rates.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Editing files inside the WooCommerce plugin folder. Updates overwrite them.</li>
+        <li>Overriding whole templates for small changes a hook could do.</li>
+        <li>Reading orders with <code>get_post_meta()</code> or <code>WP_Query</code>. They break under HPOS.</li>
+        <li>Caching cart and checkout pages, so customers see someone else's basket.</li>
+        <li>Going live with the payment gateway still in test mode, or never placing a real test order.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Variable product</dt><dd>A product with variations, each with its own price, stock and SKU.</dd>
+        <dt>SKU</dt><dd>Stock-keeping unit: a unique product code.</dd>
+        <dt>Payment gateway</dt><dd>The service that takes card or wallet payments.</dd>
+        <dt>Shipping zone</dt><dd>A group of regions that share shipping methods.</dd>
+        <dt>HPOS</dt><dd>High-Performance Order Storage: orders in dedicated tables.</dd>
+        <dt>Template override</dt><dd>A copy of a WooCommerce template in your theme's woocommerce/ folder.</dd>
+        <dt>Cart and Checkout blocks</dt><dd>The block-based basket and checkout used by new stores.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I'd set up a WooCommerce store from settings first: tax, shipping zones, payments in test mode and emails, then place a full test order. For custom features I prefer hooks over template overrides, and I use wc_get_order() and the CRUD methods so the code works with HPOS. I've helped maintain a WooCommerce store, and I always update on staging and check WooCommerce Status before going live."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>How would you change something on the product page?</dt>
+        <dd>First check whether a setting or block template does it, then use a hook, and only override the template in a child theme if needed.</dd>
+        <dt>What is HPOS and why does it matter to developers?</dt>
+        <dd>Orders are stored in custom tables instead of posts. Code must use wc_get_order() and order methods, not post meta or WP_Query.</dd>
+        <dt>A store is slow at checkout. What do you check?</dt>
+        <dd>Hosting resources, plugins hooking into checkout, external calls (shipping/tax APIs), and that checkout isn't blocked by caching or a slow gateway script.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Where should a template override go?</p>
+        <button class="opt">wp-content/plugins/woocommerce/</button><button class="opt" data-right>your-child-theme/woocommerce/</button><button class="opt">wp-content/uploads/</button>
+        <div class="why">Copy the file into the child theme's woocommerce folder, without /templates/.</div>
+      </div>
+      <div class="q">
+        <p>2. Which product type has sizes with their own stock?</p>
+        <button class="opt">Simple</button><button class="opt">Grouped</button><button class="opt" data-right>Variable</button>
+        <div class="why">Variable products have variations.</div>
+      </div>
+      <div class="q">
+        <p>3. Under HPOS, how should you read an order's email?</p>
+        <button class="opt">get_post_meta()</button><button class="opt" data-right>$order-&gt;get_billing_email()</button><button class="opt">WP_Query</button>
+        <div class="why">Use the order object's getters.</div>
+      </div>
+      <div class="q">
+        <p>4. Which pages must not be page-cached?</p>
+        <button class="opt">Shop and blog</button><button class="opt" data-right>Cart, checkout and my account</button><button class="opt">Product categories</button>
+        <div class="why">They're personal to each customer.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>In WordPress Playground or LocalWP, install WooCommerce and complete the setup with a UK address and GBP.</li>
+        <li>Create a simple product and a variable T-shirt with Size (S/M/L) as a global attribute.</li>
+        <li>Set a UK shipping zone with flat rate and free shipping over £40. Turn on a payment gateway in test mode (or Cash on delivery for testing).</li>
+        <li>Place a test order. Find it under WooCommerce → Orders and check the emails in LocalWP's Mailpit.</li>
+        <li>Add the delivery-note hook from this lesson in a child theme or small plugin.</li>
+        <li>Open WooCommerce → Status and note the WooCommerce, WordPress and PHP versions.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://woocommerce.com/document/server-requirements/">WooCommerce docs – Server requirements</a></li>
+        <li><a href="https://woocommerce.com/document/managing-products/">WooCommerce docs – Product types</a></li>
+        <li><a href="https://developer.woocommerce.com/docs/theming/theme-development/template-structure/">WooCommerce developer docs – Template structure and overrides</a></li>
+        <li><a href="https://developer.woocommerce.com/docs/features/high-performance-order-storage/">WooCommerce developer docs – High-Performance Order Storage</a></li>
+        <li><a href="https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/">WooCommerce docs – Cart and Checkout blocks</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-09-wp-rest-api.html">← Day 9: REST API</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
