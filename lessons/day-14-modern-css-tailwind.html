@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 14: Modern CSS: variables, clamp() and Tailwind · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-14-modern-css-tailwind">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 14</p>
+      <h1>Modern CSS: variables, clamp() and Tailwind</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">CSS</span><span class="badge">Tailwind</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Modern CSS does a lot that used to need Sass or JavaScript: <strong>custom properties</strong> (variables) for colours and spacing, <strong>clamp()</strong> for fluid type, <strong>nesting</strong>, <strong>:has()</strong> to style a parent, and <strong>cascade layers</strong> to control specificity.</p>
+      <p><strong>Tailwind CSS</strong> is a utility-first framework: you style with small classes like <code>p-4 text-lg md:flex</code> in the HTML. Version 4 is configured in CSS with <code>@import "tailwindcss"</code> and <code>@theme</code>. Many job adverts ask for it, so know both approaches.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: design tokens to pixels</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="design tokens to pixels">
+<defs><marker id="w14" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Design tokens</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Brand colours, type sizes and</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">spacing agreed with the designer.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w14)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Custom properties</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">--brand: #7a3fd1; in :root</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">or theme.json presets.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w14)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Fluid values</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">clamp() scales type and space</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">smoothly between sizes.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w14)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Components use tokens</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">color: var(--brand);</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">never a hard-coded hex.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w14)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Or Tailwind utilities</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">@theme makes tokens into</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">classes like bg-brand.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w14)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">One change, everywhere</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Edit the token; the whole</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">site updates.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Custom properties (CSS variables)</h2>
+<pre><code>:root {
+  --brand: #7a3fd1;
+  --ink: #1b2333;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --radius: 12px;
+}
+.button {
+  background: var(--brand);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius);
+}
+.dark { --ink: #eef1f6; }          /* override in a scope */
+.note { color: var(--accent, var(--ink)); } /* fallback value */</code></pre>
+      <p class="small">Unlike Sass variables, custom properties live in the browser: they cascade, can change in media queries or with JavaScript, and WordPress's theme.json presets are custom properties (<code>--wp--preset--color--brand</code>).</p>
+    </section>
+
+    <section class="card">
+      <h2>Fluid sizes with clamp()</h2>
+<pre><code>h1 {
+  /* never below 1.75rem, never above 3rem, scales with the viewport in between */
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+}
+.section { padding-block: clamp(2rem, 5vw, 5rem); }</code></pre>
+      <p>Always include a <code>rem</code> part in the middle value so text still grows when the user zooms. theme.json's <code>"fluid": true</code> typography generates clamp() values for you.</p>
+    </section>
+
+    <section class="card">
+      <h2>Newer CSS worth knowing</h2>
+      <table>
+        <tr><th>Feature</th><th>Example</th><th>Use</th></tr>
+        <tr><td>Nesting</td><td><code>.card { &amp;:hover { … } }</code></td><td>Group related rules without Sass.</td></tr>
+        <tr><td><code>:has()</code></td><td><code>.card:has(img) { … }</code></td><td>Style a parent based on its children.</td></tr>
+        <tr><td><code>:is()</code> / <code>:where()</code></td><td><code>:where(h1, h2, h3) { margin: 0 }</code></td><td>Shorter selectors; :where() has zero specificity.</td></tr>
+        <tr><td>Cascade layers</td><td><code>@layer reset, base, components;</code></td><td>Control which styles win without !important.</td></tr>
+        <tr><td><code>aspect-ratio</code></td><td><code>aspect-ratio: 16 / 9;</code></td><td>Keep video and image boxes in shape; prevents layout shift.</td></tr>
+        <tr><td>Logical properties</td><td><code>margin-inline</code></td><td>Work in any writing direction.</td></tr>
+      </table>
+      <p class="small">Check support on MDN's browser compatibility tables or the "Baseline" label before relying on a new feature.</p>
+    </section>
+
+    <section class="card">
+      <h2>Tailwind CSS v4 in one minute</h2>
+<pre><code>/* app.css */
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #7a3fd1;
+  --font-display: "Inter", sans-serif;
+}</code></pre>
+<pre><code>&lt;a class="inline-block rounded-xl bg-brand px-4 py-2 font-display text-white
+          hover:opacity-90 md:text-lg"&gt;Book now&lt;/a&gt;</code></pre>
+      <table>
+        <tr><th>Idea</th><th>Meaning</th></tr>
+        <tr><td>Utility classes</td><td>One job each: <code>p-4</code> padding, <code>text-lg</code> size, <code>flex</code>.</td></tr>
+        <tr><td>Variants</td><td><code>hover:</code>, <code>focus:</code>, <code>md:</code> (breakpoint, mobile-first), <code>dark:</code>.</td></tr>
+        <tr><td><code>@theme</code></td><td>Design tokens in CSS; each creates utilities (<code>bg-brand</code>) and a CSS variable.</td></tr>
+        <tr><td>Install</td><td>Via the Vite plugin, PostCSS plugin or the Tailwind CLI. Unused classes aren't in the final CSS.</td></tr>
+        <tr><td>v3 vs v4</td><td>v3 used <code>tailwind.config.js</code> and <code>@tailwind</code> directives; v4 uses <code>@import "tailwindcss"</code> and CSS config.</td></tr>
+      </table>
+      <p class="small">Tailwind in WordPress is common in custom block themes and headless builds; for client-editable sites, keep the design tokens in theme.json so the Site Editor still works.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Change the brand purple to teal across the site"</h3>
+      <p><strong>Fix:</strong> if colours are custom properties or theme.json presets, change one value. If they're hard-coded hex values, refactor them into a token first.</p>
+      <h3>"Headings are huge on phones"</h3>
+      <p><strong>Fix:</strong> replace fixed sizes with <code>clamp()</code> (or turn on fluid typography in theme.json) so they scale down.</p>
+      <h3>"Our Tailwind classes don't do anything after upgrading"</h3>
+      <p><strong>Cause:</strong> a v3 setup (<code>@tailwind base</code> etc.) with v4 installed. <strong>Fix:</strong> follow the upgrade guide: <code>@import "tailwindcss"</code>, move config into <code>@theme</code>, or run the official upgrade tool.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using only <code>vw</code> for font size, which breaks browser zoom.</li>
+        <li>Hard-coding the same hex colour in 40 places.</li>
+        <li>Reaching for <code>!important</code> instead of fixing specificity or using layers.</li>
+        <li>Long Tailwind class lists copied everywhere instead of making a component or template part.</li>
+        <li>Using a new feature without checking browser support.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Custom property</dt><dd>A CSS variable like --brand, read with var().</dd>
+        <dt>Design token</dt><dd>A named design decision: a colour, size or space value.</dd>
+        <dt>clamp()</dt><dd>A value with a minimum, preferred and maximum: clamp(min, ideal, max).</dd>
+        <dt>Specificity</dt><dd>How CSS decides which rule wins.</dd>
+        <dt>Cascade layers</dt><dd>@layer groups that set the order styles win in.</dd>
+        <dt>Utility-first</dt><dd>Styling with many small single-purpose classes.</dd>
+        <dt>Baseline</dt><dd>A label showing a feature works in all major browsers.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I keep design decisions as tokens: CSS custom properties, or presets in theme.json for WordPress, so a brand change is one edit. I use clamp() for fluid type, and modern features like :has(), nesting and aspect-ratio after checking support. I can work with Tailwind, including v4's CSS-first config, and I'd choose it or plain CSS depending on the project and team."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>CSS variables vs Sass variables?</dt>
+        <dd>Sass variables are replaced at build time. CSS custom properties live in the browser, cascade and can change at runtime, in media queries or via JavaScript.</dd>
+        <dt>What are the pros and cons of Tailwind?</dt>
+        <dd>Pros: fast building, consistent spacing and colours, small production CSS. Cons: busy HTML, a learning curve, and repeated class lists if you don't make components.</dd>
+        <dt>How do you make type responsive?</dt>
+        <dd>clamp() with a rem minimum and maximum and a viewport-based middle value, so it scales but still respects zoom.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. How do you read a custom property?</p>
+        <button class="opt">$brand</button><button class="opt" data-right>var(--brand)</button><button class="opt">@brand</button>
+        <div class="why">Use var(), with an optional fallback.</div>
+      </div>
+      <div class="q">
+        <p>2. clamp(1rem, 2vw, 2rem) never goes below…</p>
+        <button class="opt">2vw</button><button class="opt" data-right>1rem</button><button class="opt">2rem</button>
+        <div class="why">The first value is the minimum.</div>
+      </div>
+      <div class="q">
+        <p>3. How does Tailwind v4 import into CSS?</p>
+        <button class="opt">@tailwind base;</button><button class="opt" data-right>@import "tailwindcss";</button><button class="opt">@use tailwind;</button>
+        <div class="why">v4 uses a normal CSS import.</div>
+      </div>
+      <div class="q">
+        <p>4. Which selector styles a parent based on a child?</p>
+        <button class="opt">:is()</button><button class="opt" data-right>:has()</button><button class="opt">:where()</button>
+        <div class="why">:has() matches elements that contain a match.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Take your Day 13 page and move every colour, radius and spacing value into custom properties in <code>:root</code>.</li>
+        <li>Add a dark theme by overriding the variables in <code>@media (prefers-color-scheme: dark)</code>.</li>
+        <li>Change your h1 and h2 sizes to <code>clamp()</code>. Zoom the browser to 200% and check they still grow.</li>
+        <li>Make a new Vite project and add Tailwind v4 by following the official install guide. Rebuild one card with utilities and a <code>@theme</code> brand colour.</li>
+        <li>Commit both versions to GitHub and write two lines in the README comparing them.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">MDN – Using CSS custom properties</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp">MDN – clamp()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has">MDN – :has()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers">MDN – Cascade layers</a></li>
+        <li><a href="https://tailwindcss.com/docs/installation">Tailwind CSS – Installation</a></li>
+        <li><a href="https://tailwindcss.com/docs/theme">Tailwind CSS – Theme variables</a></li>
+        <li><a href="https://web.dev/baseline">web.dev – Baseline</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-13-css-grid-responsive.html">← Day 13: Grid and responsive</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
