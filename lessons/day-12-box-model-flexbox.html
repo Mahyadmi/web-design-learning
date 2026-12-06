@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 12: The box model and Flexbox · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-12-box-model-flexbox">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 12</p>
+      <h1>The box model and Flexbox</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">CSS</span><span class="badge">Layout</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Every element is a <strong>box</strong>: content, then padding, then border, then margin. Set <code>box-sizing: border-box</code> so width includes padding and border, and sizes behave the way you expect.</p>
+      <p><strong>Flexbox</strong> lays items out in <strong>one direction</strong>, a row or a column. It's ideal for nav bars, button groups, cards in a row and centring things. Learn <code>justify-content</code>, <code>align-items</code>, <code>gap</code> and <code>flex</code>, and most layouts follow.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: the box model</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="the box model">
+<defs><marker id="w12" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Content</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Text or image. Its size comes</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">from width/height or the content.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w12)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Padding</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Space inside the border.</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">Takes the background colour.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w12)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Border</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">The edge line around padding.</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">Can be 0.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w12)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Margin</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Space outside, between boxes.</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">Vertical margins can collapse.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w12)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">box-sizing</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">border-box: width includes</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">padding and border.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w12)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Predictable layout</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">width: 300px really is 300px</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">on screen.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The box model in CSS</h2>
+<pre><code>*, *::before, *::after { box-sizing: border-box; }
+
+.card {
+  width: 300px;
+  padding: 16px;          /* inside */
+  border: 1px solid #ddd;
+  margin: 0 0 24px;       /* outside: top right bottom left = 0 0 24px 0 */
+}
+/* content-box: 300 + 32 + 2 = 334px wide. border-box: exactly 300px. */</code></pre>
+      <table>
+        <tr><th>Thing</th><th>What to know</th></tr>
+        <tr><td>Shorthand order</td><td>Clockwise from the top: <code>margin: top right bottom left</code>. Two values = vertical horizontal.</td></tr>
+        <tr><td>Margin collapse</td><td>Vertical margins between blocks merge into the larger one. They don't collapse inside flex or grid containers.</td></tr>
+        <tr><td><code>display</code></td><td><code>block</code> takes the full width; <code>inline</code> ignores width/height and vertical margins; <code>inline-block</code> sits in a line but respects sizes.</td></tr>
+        <tr><td>Logical properties</td><td><code>margin-inline</code>, <code>padding-block</code> work for any writing direction. <code>margin-inline: auto</code> centres a block.</td></tr>
+        <tr><td>DevTools</td><td>The Computed tab's box diagram shows each layer's size.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Flexbox basics</h2>
+<pre><code>.nav {
+  display: flex;
+  justify-content: space-between; /* main axis (row = horizontal) */
+  align-items: center;            /* cross axis */
+  gap: 16px;
+  flex-wrap: wrap;                /* allow a new line on small screens */
+}</code></pre>
+      <table>
+        <tr><th>On the container</th><th>Does</th></tr>
+        <tr><td><code>flex-direction</code></td><td><code>row</code> (default) or <code>column</code>. Sets the main axis.</td></tr>
+        <tr><td><code>justify-content</code></td><td>Spacing along the main axis: <code>flex-start</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code>.</td></tr>
+        <tr><td><code>align-items</code></td><td>Alignment on the cross axis: <code>stretch</code> (default), <code>center</code>, <code>flex-start</code>, <code>baseline</code>.</td></tr>
+        <tr><td><code>flex-wrap</code></td><td><code>nowrap</code> (default) or <code>wrap</code>.</td></tr>
+        <tr><td><code>gap</code></td><td>Space between items. No more margin hacks.</td></tr>
+      </table>
+      <table>
+        <tr><th>On an item</th><th>Does</th></tr>
+        <tr><td><code>flex: 1</code></td><td>Grow to share free space equally.</td></tr>
+        <tr><td><code>flex: 0 0 200px</code></td><td>Don't grow, don't shrink, start at 200px (grow shrink basis).</td></tr>
+        <tr><td><code>align-self</code></td><td>Override <code>align-items</code> for one item.</td></tr>
+        <tr><td><code>margin-left: auto</code></td><td>Push this item (and those after it) to the far end.</td></tr>
+        <tr><td><code>order</code></td><td>Change visual order. Use sparingly: keyboard order still follows the HTML.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Patterns you'll build every week</h2>
+<pre><code>/* Centre anything */
+.centre { display: flex; justify-content: center; align-items: center; min-height: 50vh; }
+
+/* Cards that wrap: at least 260px each, grow to fill */
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.cards &gt; * { flex: 1 1 260px; }
+
+/* Media object: image + text */
+.media { display: flex; gap: 12px; align-items: flex-start; }
+.media img { flex: 0 0 64px; }
+
+/* Footer stuck to the bottom of short pages */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }</code></pre>
+      <p class="small">Flexbox or Grid? Flexbox when content decides the size and you think in one line. Grid (Day 13) when you design rows <em>and</em> columns together.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The mobile menu overflows the screen sideways"</h3>
+      <p><strong>Cause:</strong> a flex row with <code>nowrap</code> and fixed widths. <strong>Fix:</strong> add <code>flex-wrap: wrap</code> or switch to <code>flex-direction: column</code> under a breakpoint, and remove fixed widths.</p>
+      <h3>"Our cards are all different heights"</h3>
+      <p><strong>Fix:</strong> make the card list a flex container (items stretch by default). Inside each card, use <code>display: flex; flex-direction: column</code> and <code>margin-top: auto</code> on the button to line the buttons up.</p>
+      <h3>"A box is wider than I set it"</h3>
+      <p><strong>Cause:</strong> <code>content-box</code> adds padding and border to the width. <strong>Fix:</strong> set <code>box-sizing: border-box</code> globally.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using margins on every item instead of <code>gap</code>.</li>
+        <li>Using <code>order</code> or <code>row-reverse</code> to reorder content, which confuses keyboard and screen-reader users.</li>
+        <li>Setting fixed heights on text boxes, so longer text overflows.</li>
+        <li>Forgetting <code>min-width: 0</code> on a flex item with long words or code, which then refuses to shrink.</li>
+        <li>Fighting margin collapse instead of using padding or a flex/grid parent.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Box model</dt><dd>Content, padding, border and margin around every element.</dd>
+        <dt>border-box</dt><dd>A box-sizing value where width includes padding and border.</dd>
+        <dt>Margin collapse</dt><dd>Adjacent vertical margins merging into one.</dd>
+        <dt>Main axis</dt><dd>The direction flex items flow in (row or column).</dd>
+        <dt>Cross axis</dt><dd>The direction at right angles to the main axis.</dd>
+        <dt>flex shorthand</dt><dd>flex: grow shrink basis, e.g. flex: 1 1 260px.</dd>
+        <dt>gap</dt><dd>Space between flex or grid items.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I set border-box globally so sizes are predictable, and I use the DevTools box model view to debug spacing. For one-dimensional layouts like navs, button groups and wrapping cards I use Flexbox with gap and the flex shorthand. If I need rows and columns together, I switch to Grid."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What does box-sizing: border-box do?</dt>
+        <dd>Makes width and height include padding and border, so a 300px box stays 300px.</dd>
+        <dt>How do you centre something vertically and horizontally?</dt>
+        <dd>Make the parent display: flex (or grid) with justify-content: center and align-items: center (or place-items: center for grid).</dd>
+        <dt>What does flex: 1 mean?</dt>
+        <dd>flex-grow 1, flex-shrink 1, flex-basis 0%: the item grows to share free space equally with others.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. With content-box, width 200px + padding 10px + border 1px is…</p>
+        <button class="opt">200px</button><button class="opt" data-right>222px</button><button class="opt">211px</button>
+        <div class="why">200 + 10×2 + 1×2 = 222px.</div>
+      </div>
+      <div class="q">
+        <p>2. Which property aligns flex items on the cross axis?</p>
+        <button class="opt">justify-content</button><button class="opt" data-right>align-items</button><button class="opt">flex-wrap</button>
+        <div class="why">align-items works on the cross axis.</div>
+      </div>
+      <div class="q">
+        <p>3. In flex-direction: column, justify-content controls…</p>
+        <button class="opt">Horizontal spacing</button><button class="opt" data-right>Vertical spacing</button><button class="opt">Nothing</button>
+        <div class="why">The main axis is now vertical.</div>
+      </div>
+      <div class="q">
+        <p>4. Best way to add space between flex items?</p>
+        <button class="opt">margin-right on each</button><button class="opt" data-right>gap</button><button class="opt">padding on the container</button>
+        <div class="why">gap only adds space between items.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Play the free <strong>Flexbox Froggy</strong> game for 15 minutes to drill the properties.</li>
+        <li>In CodePen or a local HTML file, build a header: logo left, nav links right, centred vertically. Then make it wrap on narrow screens.</li>
+        <li>Build three cards with different text lengths. Make them equal height with buttons lined up at the bottom.</li>
+        <li>Open DevTools, select a card and look at the box model diagram. Change padding live and watch it.</li>
+        <li>Put the result in a GitHub repo and turn on GitHub Pages.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">MDN – The box model</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing">MDN – box-sizing</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox">MDN – Basic concepts of flexbox</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing">MDN – Mastering margin collapsing</a></li>
+        <li><a href="https://web.dev/learn/css/flexbox">web.dev – Learn CSS: Flexbox</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-11-semantic-html.html">← Day 11: Semantic HTML</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
