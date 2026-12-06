@@ -89,7 +89,7 @@
       "week": 2,
       "slug": "day-09-wp-rest-api",
       "title": "The WordPress REST API and webhooks",
-      "published": false
+      "published": true
     },
     {
       "day": 10,

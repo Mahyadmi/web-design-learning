@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 9: The WordPress REST API and webhooks · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-09-wp-rest-api">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 9</p>
+      <h1>The WordPress REST API and webhooks</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">APIs</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Every WordPress site has a built-in <strong>REST API</strong> at <code>/wp-json/</code>. Other apps can read and write posts, pages, users and custom types over HTTP using JSON. The block editor itself uses it.</p>
+      <p>You can add your own <strong>endpoints</strong> with <code>register_rest_route()</code>. A <strong>webhook</strong> is the opposite direction: when something happens on the site (a new order, a form entry), WordPress sends a POST request to another service.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a REST request</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a REST request">
+<defs><marker id="w9" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">App sends a request</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">GET /wp-json/wp/v2/posts</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">or POST with a JSON body.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w9)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">WordPress routes it</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Matches namespace and route,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">e.g. wp/v2 + /posts.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w9)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Permission check</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">permission_callback decides:</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">public, logged in, or forbidden.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w9)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Arguments cleaned</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">validate_callback and</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">sanitize_callback run first.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w9)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Callback runs</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Reads or changes data and</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">returns an array or WP_Error.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w9)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">JSON response</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Status code + JSON body</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">goes back to the app.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Using the core endpoints</h2>
+      <table>
+        <tr><th>Request</th><th>What it does</th></tr>
+        <tr><td><code>GET /wp-json/</code></td><td>Lists every route on the site (the index).</td></tr>
+        <tr><td><code>GET /wp-json/wp/v2/posts</code></td><td>Latest published posts (10 by default).</td></tr>
+        <tr><td><code>GET /wp-json/wp/v2/posts?per_page=5&amp;search=news</code></td><td>Query parameters filter the list.</td></tr>
+        <tr><td><code>GET /wp-json/wp/v2/pages/42</code></td><td>One page by ID.</td></tr>
+        <tr><td><code>POST /wp-json/wp/v2/posts</code></td><td>Create a post (needs authentication).</td></tr>
+        <tr><td><code>GET /wp-json/wp/v2/acme_event</code></td><td>A custom post type, if registered with <code>show_in_rest</code>.</td></tr>
+      </table>
+      <p class="small">Lists also return the headers <code>X-WP-Total</code> and <code>X-WP-TotalPages</code> for pagination. Add <code>?_embed</code> to include featured images and authors in one request.</p>
+<pre><code>// Read posts from another site with fetch (public data, no login)
+const res = await fetch( 'https://example.com/wp-json/wp/v2/posts?per_page=3' );
+const posts = await res.json();
+posts.forEach( ( p ) =&gt; console.log( p.title.rendered ) );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Authentication</h2>
+      <table>
+        <tr><th>Method</th><th>Use when</th><th>How</th></tr>
+        <tr><td>Cookie + nonce</td><td>JavaScript running inside the same WordPress site</td><td>Create a nonce with action <code>wp_rest</code>; send it as the <code>X-WP-Nonce</code> header.</td></tr>
+        <tr><td>Application passwords</td><td>An outside app or script (WordPress 5.6+)</td><td>Users → Edit User → Application Passwords. Send with HTTP Basic Auth, <strong>HTTPS only</strong>.</td></tr>
+        <tr><td>OAuth / JWT plugins</td><td>Larger integrations</td><td>Add-on plugins; not in core.</td></tr>
+      </table>
+<pre><code># Create a draft from the command line with an application password
+curl -X POST https://example.com/wp-json/wp/v2/posts \
+  --user "mahyad:abcd efgh ijkl mnop qrst uvwx" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Hello from the API","status":"draft"}'</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Adding your own endpoint</h2>
+<pre><code>add_action( 'rest_api_init', function () {
+    register_rest_route( 'acme/v1', '/events/(?P&lt;id&gt;\d+)', array(
+        'methods'             =&gt; 'GET',
+        'callback'            =&gt; 'acme_get_event',
+        'permission_callback' =&gt; '__return_true', // public
+        'args'                =&gt; array(
+            'id' =&gt; array(
+                'validate_callback' =&gt; function ( $value ) {
+                    return is_numeric( $value );
+                },
+                'sanitize_callback' =&gt; 'absint',
+            ),
+        ),
+    ) );
+} );
+
+function acme_get_event( WP_REST_Request $request ) {
+    $post = get_post( $request['id'] );
+    if ( ! $post || 'acme_event' !== $post-&gt;post_type ) {
+        return new WP_Error( 'not_found', 'Event not found', array( 'status' =&gt; 404 ) );
+    }
+    return rest_ensure_response( array(
+        'id'    =&gt; $post-&gt;ID,
+        'title' =&gt; get_the_title( $post ),
+        'date'  =&gt; get_post_meta( $post-&gt;ID, 'acme_event_date', true ),
+    ) );
+}</code></pre>
+      <ul>
+        <li>Always set <code>permission_callback</code>. Without it WordPress logs a "doing it wrong" notice (since 5.5). For private data use <code>current_user_can()</code>.</li>
+        <li>Return data; don't <code>echo</code>. A <code>WP_Error</code> becomes a JSON error with the status you set.</li>
+        <li>Version your namespace (<code>acme/v1</code>) so you can change things later without breaking apps.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Webhooks</h2>
+      <p>A webhook pushes data out when an event happens. WooCommerce has them built in (WooCommerce → Settings → Advanced → Webhooks). For your own events, hook in and send a request:</p>
+<pre><code>add_action( 'acme_event_booked', function ( $booking ) {
+    wp_remote_post( 'https://hooks.example.com/bookings', array(
+        'headers'  =&gt; array( 'Content-Type' =&gt; 'application/json' ),
+        'body'     =&gt; wp_json_encode( $booking ),
+        'timeout'  =&gt; 5,
+        'blocking' =&gt; false, // don't slow the visitor down
+    ) );
+} );</code></pre>
+      <table>
+        <tr><th></th><th>REST API</th><th>Webhook</th></tr>
+        <tr><td>Who starts it</td><td>The other app asks (pull)</td><td>WordPress tells (push)</td></tr>
+        <tr><td>Good for</td><td>Reading or changing data on demand</td><td>Reacting straight away to events</td></tr>
+        <tr><td>Security</td><td>Auth + permission callback</td><td>HTTPS + a shared secret or signature the receiver checks</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Show our latest blog posts on our separate booking app"</h3>
+      <p><strong>Fix:</strong> the app calls <code>/wp-json/wp/v2/posts?per_page=3&amp;_embed</code>. Public posts need no login. Add caching in the app so it doesn't call WordPress on every view.</p>
+      <h3>"Send every new order to our accounting system"</h3>
+      <p><strong>Fix:</strong> a WooCommerce webhook for <em>Order created</em> pointing at the accounting system's URL, with its secret. Check the delivery log after a test order.</p>
+      <h3>"Our endpoint works when I'm logged in but returns 401 from JavaScript"</h3>
+      <p><strong>Cause:</strong> no nonce was sent, so the request counts as logged out. <strong>Fix:</strong> pass <code>wp_create_nonce( 'wp_rest' )</code> to the script and send it as <code>X-WP-Nonce</code>.</p>
+      <h3>"Someone is listing our user names through /wp/v2/users"</h3>
+      <p><strong>Cause:</strong> the users endpoint shows authors who have published posts. <strong>Fix:</strong> use display names that aren't log-in names, require strong passwords and 2FA, or limit the endpoint with a security plugin or filter.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Leaving out <code>permission_callback</code>, or using <code>__return_true</code> on an endpoint that changes data.</li>
+        <li>Using Basic Auth with application passwords over plain HTTP.</li>
+        <li>Echoing output or calling <code>wp_send_json()</code> inside an endpoint instead of returning data.</li>
+        <li>Making a blocking webhook call during page load, so a slow service slows the site.</li>
+        <li>Forgetting <code>show_in_rest</code> on a custom post type and wondering why it has no endpoint.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>REST API</dt><dd>A way to read and change data over HTTP using URLs and verbs like GET and POST.</dd>
+        <dt>Endpoint</dt><dd>One URL + method combination, e.g. GET /wp/v2/posts.</dd>
+        <dt>Namespace</dt><dd>The prefix that groups routes, e.g. wp/v2 or acme/v1.</dd>
+        <dt>Nonce</dt><dd>A token that proves a logged-in request came from your site.</dd>
+        <dt>Application password</dt><dd>A per-app password for API access that can be revoked on its own.</dd>
+        <dt>Webhook</dt><dd>An HTTP request a system sends automatically when an event happens.</dd>
+        <dt>Headless WordPress</dt><dd>Using WordPress only as a content API, with a separate front end.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I've worked with REST APIs a lot. In my MSc dissertation I built services with FastAPI, so routes, status codes and JSON responses are familiar. In WordPress I'd use the core wp/v2 endpoints where possible, and add custom routes under a versioned namespace with a proper permission_callback and sanitised arguments. For integrations that must react straight away, like new orders, I'd use webhooks over HTTPS with a shared secret."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>How do you secure a custom REST endpoint?</dt>
+        <dd>Set a permission_callback that checks capabilities, validate and sanitise every argument, and return WP_Error with the right status code for failures.</dd>
+        <dt>How would an outside app authenticate?</dt>
+        <dd>With an application password over HTTPS (Basic Auth), created per app so it can be revoked on its own. OAuth or JWT plugins for larger setups.</dd>
+        <dt>REST API or webhook?</dt>
+        <dd>REST when the other app needs to ask for data on demand; a webhook when it should be told the moment something happens.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which hook do you use to register a custom route?</p>
+        <button class="opt">init</button><button class="opt" data-right>rest_api_init</button><button class="opt">wp_loaded</button>
+        <div class="why">register_rest_route() belongs on rest_api_init.</div>
+      </div>
+      <div class="q">
+        <p>2. Which header carries the REST nonce?</p>
+        <button class="opt">Authorization</button><button class="opt" data-right>X-WP-Nonce</button><button class="opt">X-CSRF-Token</button>
+        <div class="why">Send the wp_rest nonce as X-WP-Nonce.</div>
+      </div>
+      <div class="q">
+        <p>3. A custom post type has no REST route. Why?</p>
+        <button class="opt">It isn't public</button><button class="opt" data-right>show_in_rest is false</button><button class="opt">Permalinks are off</button>
+        <div class="why">Only types registered with show_in_rest get wp/v2 routes.</div>
+      </div>
+      <div class="q">
+        <p>4. What does a webhook do?</p>
+        <button class="opt">Waits for requests</button><button class="opt" data-right>Sends a request when an event happens</button><button class="opt">Caches API data</button>
+        <div class="why">Webhooks push data out automatically.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Open <code>https://your-local-site/wp-json/wp/v2/posts</code> in a browser and read the JSON. Try <code>?per_page=2</code> and <code>?_embed</code>.</li>
+        <li>Create an application password for your user. Use Postman, Insomnia or curl to create a draft post. (LocalWP sites can use HTTPS; turn it on first.)</li>
+        <li>Add the <code>acme/v1/events/&lt;id&gt;</code> route from this lesson to your Day 5 plugin and call it.</li>
+        <li>Try an ID that isn't an event and check you get a 404 JSON error.</li>
+        <li>Get a free test URL from a request-inspector service and send a webhook to it with <code>wp_remote_post()</code>. Look at the body it received.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/rest-api/">REST API Handbook</a></li>
+        <li><a href="https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/">REST API Handbook – Authentication</a></li>
+        <li><a href="https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/">REST API Handbook – Adding custom endpoints</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_remote_post/">Code Reference – wp_remote_post()</a></li>
+        <li><a href="https://woocommerce.com/document/webhooks/">WooCommerce docs – Webhooks</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-08-custom-blocks.html">← Day 8: Custom blocks</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
