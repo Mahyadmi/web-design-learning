@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 6: PHP essentials for WordPress developers · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-06-php-essentials">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 6</p>
+      <h1>PHP essentials for WordPress developers</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">PHP</span><span class="badge">WordPress</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>WordPress runs on <strong>PHP</strong>. You don't need to be a PHP expert, but you must read and write it confidently: variables, arrays, functions, conditions, loops and a little object-oriented code.</p>
+      <p>WordPress recommends <strong>PHP 8.3 or newer</strong>. Learn the WordPress habits too: <strong>The Loop</strong>, <strong>prefixing</strong>, <strong>escaping output</strong> and <strong>sanitising input</strong>. These are what interviewers check in a code test.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: PHP inside a WordPress request</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="PHP inside a WordPress request">
+<defs><marker id="w6" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Browser asks for a page</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">The web server hands the request</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">to PHP (PHP-FPM or a module).</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w6)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">PHP runs WordPress</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Loads wp-config.php, core,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">active plugins, then the theme.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w6)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Your code runs on hooks</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Functions in functions.php and</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">plugins run at set points.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w6)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Data from MySQL</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">WP_Query and $wpdb read posts,</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">meta and options from the DB.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w6)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Escape, then echo</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">esc_html(), esc_attr(), esc_url()</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">make output safe.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w6)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">HTML sent back</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">PHP finishes; the browser only</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">ever sees HTML, CSS and JS.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The basics in one block</h2>
+<pre><code>&lt;?php
+$name   = 'Acme Ltd';                 // string
+$count  = 3;                          // int
+$active = true;                       // bool
+$tags   = array( 'news', 'events' );  // list (or ['news', 'events'])
+$event  = array(                      // associative array
+    'title' =&gt; 'Summer fair',
+    'price' =&gt; 0,
+);
+
+echo 'Hello ' . $name;               // . joins strings
+echo "We have {$count} tags";         // variables work in double quotes
+
+function acme_price_label( int $price ): string {
+    return $price === 0 ? 'Free' : '£' . $price;
+}
+
+foreach ( $tags as $tag ) {
+    echo $tag;
+}
+
+if ( $active &amp;&amp; count( $tags ) &gt; 1 ) {
+    // ...
+} elseif ( ! $active ) {
+    // ...
+} else {
+    // ...
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Things that trip people up</h2>
+      <table>
+        <tr><th>Topic</th><th>What to know</th></tr>
+        <tr><td><code>==</code> vs <code>===</code></td><td><code>===</code> also checks the type. Use it by default; WordPress coding standards prefer strict comparisons.</td></tr>
+        <tr><td>Yoda conditions</td><td>WordPress style puts the constant first: <code>if ( 'draft' === $status )</code>. A missing <code>=</code> then gives an error, not a silent bug.</td></tr>
+        <tr><td><code>??</code></td><td>Null coalescing: <code>$q = $_GET['q'] ?? '';</code> avoids "undefined index" warnings.</td></tr>
+        <tr><td><code>isset()</code> / <code>empty()</code></td><td><code>empty()</code> treats <code>0</code>, <code>'0'</code> and <code>''</code> as empty, so be careful with numbers.</td></tr>
+        <tr><td>Scope</td><td>Functions can't see outside variables unless passed in. Avoid <code>global</code> except for WordPress's own (<code>global $wpdb;</code>).</td></tr>
+        <tr><td>Fatal errors</td><td>Redeclaring a function name, or a typo in a file, can take the whole site down ("critical error"). Test locally with <code>WP_DEBUG</code> on.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Modern PHP you will see</h2>
+<pre><code>// Named arguments (PHP 8.0+)
+wp_enqueue_script( 'acme', $url, deps: array(), ver: '1.0' );
+
+// match (PHP 8.0+): strict and returns a value
+$label = match ( $status ) {
+    'publish' =&gt; 'Live',
+    'draft'   =&gt; 'Draft',
+    default   =&gt; 'Other',
+};
+
+// Nullsafe operator (PHP 8.0+)
+$email = $user?-&gt;user_email;
+
+// Arrow function (PHP 7.4+)
+$titles = array_map( fn( $p ) =&gt; $p-&gt;post_title, $posts );</code></pre>
+      <p class="small">If a plugin must still support older PHP, check its <code>Requires PHP</code> header before using newer syntax.</p>
+    </section>
+
+    <section class="card">
+      <h2>A little OOP</h2>
+<pre><code>namespace Acme\Events;
+
+class Plugin {
+    public function __construct( private string $version ) {}
+
+    public function register(): void {
+        add_action( 'init', array( $this, 'register_types' ) );
+    }
+
+    public function register_types(): void {
+        // register_post_type( ... );
+    }
+}
+
+( new Plugin( '1.0.0' ) )-&gt;register();</code></pre>
+      <p class="small">Note the callback <code>array( $this, 'register_types' )</code>: that's how you hook a class method. Namespaces (or prefixes) stop name clashes.</p>
+    </section>
+
+    <section class="card">
+      <h2>WordPress PHP habits</h2>
+      <h3>The Loop</h3>
+<pre><code>if ( have_posts() ) :
+    while ( have_posts() ) :
+        the_post();
+        the_title( '&lt;h2&gt;', '&lt;/h2&gt;' );
+        the_excerpt();
+    endwhile;
+else :
+    echo '&lt;p&gt;' . esc_html__( 'Nothing found.', 'acme' ) . '&lt;/p&gt;';
+endif;</code></pre>
+      <h3>Escape output, sanitise input</h3>
+      <table>
+        <tr><th>Function</th><th>Use for</th></tr>
+        <tr><td><code>esc_html()</code></td><td>Text inside HTML</td></tr>
+        <tr><td><code>esc_attr()</code></td><td>Values inside an HTML attribute</td></tr>
+        <tr><td><code>esc_url()</code></td><td>Links and src values</td></tr>
+        <tr><td><code>wp_kses_post()</code></td><td>HTML you allow, like post content</td></tr>
+        <tr><td><code>sanitize_text_field()</code></td><td>Cleaning a text value from a form</td></tr>
+        <tr><td><code>absint()</code></td><td>Turning input into a positive whole number</td></tr>
+        <tr><td><code>$wpdb-&gt;prepare()</code></td><td>Any SQL with user values in it</td></tr>
+      </table>
+      <h3>Translation-ready strings</h3>
+      <p><code>__( 'Text', 'acme' )</code> returns a translatable string; <code>esc_html__()</code> also escapes it; <code>_e()</code> echoes it. The second argument is your text domain.</p>
+      <h3>Debugging</h3>
+<pre><code>// wp-config.php on a local or staging site only
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );      // writes wp-content/debug.log
+define( 'WP_DEBUG_DISPLAY', false ); // don't show errors to visitors
+
+error_log( print_r( $event, true ) ); // dump a value to the log</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The site shows 'There has been a critical error on this website'"</h3>
+      <p><strong>Cause:</strong> a PHP fatal error, often a duplicate function name or a typo after editing functions.php. <strong>Fix:</strong> check the error email WordPress sends (recovery mode link) or <code>debug.log</code>, then fix or remove the bad code via SFTP or the host's file manager.</p>
+      <h3>"Our host says we must upgrade PHP"</h3>
+      <p><strong>Cause:</strong> the site runs a PHP branch that is end of life. <strong>Fix:</strong> back up, clone to staging, switch PHP there, test with <code>WP_DEBUG_LOG</code> on, update or replace plugins that error, then switch live.</p>
+      <h3>"A search box shows a JavaScript pop-up when someone types code into it"</h3>
+      <p><strong>Cause:</strong> the search term is echoed without escaping (an XSS hole). <strong>Fix:</strong> output it with <code>esc_html( get_search_query() )</code> or <code>esc_attr()</code> in attributes.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Echoing anything from <code>$_GET</code> / <code>$_POST</code> without sanitising it on input and escaping it on output.</li>
+        <li>Building SQL strings with variables instead of <code>$wpdb-&gt;prepare()</code>.</li>
+        <li>Leaving <code>WP_DEBUG_DISPLAY</code> on in production, which shows file paths to visitors.</li>
+        <li>Unprefixed function names in functions.php that clash with a plugin.</li>
+        <li>Editing PHP in the WordPress dashboard's file editor on a live site. One typo locks you out.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Associative array</dt><dd>An array with named keys, used everywhere in WordPress for arguments.</dd>
+        <dt>Strict comparison (===)</dt><dd>Compares value and type.</dd>
+        <dt>The Loop</dt><dd>The standard while ( have_posts() ) pattern that outputs posts.</dd>
+        <dt>Escaping</dt><dd>Making data safe at the moment you output it.</dd>
+        <dt>Sanitising</dt><dd>Cleaning input before you save or use it.</dd>
+        <dt>Text domain</dt><dd>The unique ID for a theme's or plugin's translations.</dd>
+        <dt>WP_DEBUG</dt><dd>A wp-config.php constant that turns on PHP error reporting.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I'm comfortable reading and writing PHP: arrays, functions, the Loop and a bit of OOP with namespaces. I follow WordPress habits: prefix everything, use strict comparisons, sanitise input and escape output with esc_html, esc_attr and esc_url. I learned PHP as a part-time WordPress developer, and my MSc work in Python and C# helps me write cleaner, typed code."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What's the difference between sanitising and escaping?</dt>
+        <dd>Sanitising cleans input before it's saved or used. Escaping makes data safe at the moment it's output, for its context: HTML, attribute or URL.</dd>
+        <dt>Why use $wpdb->prepare()?</dt>
+        <dd>It safely inserts values into SQL with placeholders, which prevents SQL injection.</dd>
+        <dt>How do you debug a white screen or critical error?</dt>
+        <dd>Turn on WP_DEBUG and WP_DEBUG_LOG on staging, read debug.log, and disable plugins or switch theme to find the cause.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which function should wrap a link before it goes in href?</p>
+        <button class="opt">esc_html()</button><button class="opt" data-right>esc_url()</button><button class="opt">sanitize_text_field()</button>
+        <div class="why">esc_url() cleans and escapes URLs for output.</div>
+      </div>
+      <div class="q">
+        <p>2. What does $q = $_GET['q'] ?? ''; do?</p>
+        <button class="opt">Errors if q is missing</button><button class="opt" data-right>Uses '' if q is missing</button><button class="opt">Always sets ''</button>
+        <div class="why">?? returns the right side when the left is null or not set.</div>
+      </div>
+      <div class="q">
+        <p>3. What does WordPress currently recommend for PHP?</p>
+        <button class="opt">7.4 or greater</button><button class="opt" data-right>8.3 or greater</button><button class="opt">Any version</button>
+        <div class="why">WordPress's requirements page recommends PHP 8.3 or greater.</div>
+      </div>
+      <div class="q">
+        <p>4. How do you hook a class method?</p>
+        <button class="opt">'Class::method'</button><button class="opt" data-right>array( $this, 'method' )</button><button class="opt">new method()</button>
+        <div class="why">Pass an array of the object and the method name as the callback.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP, open the site's <code>wp-config.php</code> and turn on <code>WP_DEBUG</code>, <code>WP_DEBUG_LOG</code> and <code>WP_DEBUG_DISPLAY</code> false.</li>
+        <li>In your child theme's <code>functions.php</code>, write <code>acme_price_label()</code> from this lesson and call it with <code>error_log()</code>. Read the result in <code>debug.log</code>.</li>
+        <li>Make a template that prints <code>$_GET['q'] ?? ''</code> with <code>esc_html()</code>. Try <code>?q=&lt;b&gt;hi&lt;/b&gt;</code> and see the tags shown as text.</li>
+        <li>Rewrite a small <code>if/elseif</code> as a <code>match</code> expression.</li>
+        <li>Optional: install PHP_CodeSniffer with the WordPress Coding Standards in VS Code and fix the warnings it shows.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://wordpress.org/about/requirements/">WordPress.org – Requirements</a></li>
+        <li><a href="https://www.php.net/supported-versions.php">PHP.net – Supported versions</a></li>
+        <li><a href="https://www.php.net/manual/en/langref.php">PHP.net – Language reference</a></li>
+        <li><a href="https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/">WordPress Coding Standards – PHP</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/">Common APIs Handbook – Security</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Advanced Administration – Debugging in WordPress</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-05-custom-post-types.html">← Day 5: Custom post types</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
