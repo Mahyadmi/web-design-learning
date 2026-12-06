@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 25: Troubleshooting WordPress: errors and debug mode · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-25-troubleshooting-wordpress">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 25</p>
+      <h1>Troubleshooting WordPress: errors and debug mode</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">Support</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Troubleshooting is a method, not luck: <strong>reproduce</strong> the problem, <strong>read the error</strong>, <strong>isolate</strong> the cause (plugin, theme, server, cache), <strong>fix</strong> it on staging, then <strong>confirm</strong>.</p>
+      <p>WordPress gives you good tools: <strong>debug logging</strong>, <strong>recovery mode</strong> emails for fatal errors, <strong>Site Health</strong>, and Query Monitor. Most problems come down to a plugin conflict, a PHP error, a cache, permalinks or the server running out of memory.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a troubleshooting method</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a troubleshooting method">
+<defs><marker id="w25" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Reproduce</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Which page, which user, which</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">browser? When did it start?</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w25)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Read the error</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Browser console, debug.log,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">server error log, recovery email.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w25)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Isolate</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Disable plugins, switch to a</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">default theme, clear caches.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w25)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Find the cause</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Re-enable one at a time until</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">it breaks again.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w25)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Fix on staging</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Update, patch, roll back or</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">replace; never guess on live.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w25)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Confirm and record</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Test, tell the client, note</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">the cause and fix.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Your toolkit</h2>
+      <table>
+        <tr><th>Tool</th><th>Use</th></tr>
+        <tr><td><code>WP_DEBUG</code> + <code>WP_DEBUG_LOG</code></td><td>Write PHP errors to <code>wp-content/debug.log</code> (keep <code>WP_DEBUG_DISPLAY</code> false on live)</td></tr>
+        <tr><td>Recovery mode</td><td>On a fatal error, WordPress emails the admin a special link to log in and pause the broken plugin or theme</td></tr>
+        <tr><td>Tools → Site Health</td><td>PHP version, missing modules, loopback/REST problems, Info tab to copy for support</td></tr>
+        <tr><td>Query Monitor plugin</td><td>PHP errors, slow queries, hooks, HTTP calls, template used</td></tr>
+        <tr><td>Health Check &amp; Troubleshooting plugin</td><td>Troubleshooting mode: disable plugins and switch theme <em>just for you</em>, while visitors see the normal site</td></tr>
+        <tr><td>Browser DevTools</td><td>Console (JS errors), Network (failed requests, status codes)</td></tr>
+        <tr><td>WP-CLI</td><td><code>wp plugin deactivate --all</code> when you're locked out of wp-admin</td></tr>
+        <tr><td>Host logs</td><td>PHP error log and web server access/error logs</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Common errors and first fixes</h2>
+      <table>
+        <tr><th>Symptom</th><th>Likely cause</th><th>First steps</th></tr>
+        <tr><td>"There has been a critical error on this website"</td><td>PHP fatal error</td><td>Recovery email link or debug.log; deactivate the named plugin/theme</td></tr>
+        <tr><td>White screen</td><td>Fatal error with display off; memory</td><td>debug.log; raise <code>WP_MEMORY_LIMIT</code>; disable plugins via SFTP (rename the folder) or WP-CLI</td></tr>
+        <tr><td>500 Internal Server Error</td><td>Bad .htaccess, PHP error, server config</td><td>Server error log; rename .htaccess and re-save permalinks</td></tr>
+        <tr><td>404 on every post but home works</td><td>Rewrite rules</td><td>Settings → Permalinks → Save</td></tr>
+        <tr><td>"Error establishing a database connection"</td><td>Wrong DB details, DB server down, corrupt tables</td><td>Check wp-config.php values; ask the host; <code>wp db check</code></td></tr>
+        <tr><td>Stuck in maintenance mode</td><td>An update was interrupted</td><td>Delete the <code>.maintenance</code> file in the root</td></tr>
+        <tr><td>Changes don't show</td><td>Caching</td><td>Clear plugin, server, CDN and browser caches; test in private window</td></tr>
+        <tr><td>Block editor "Updating failed"</td><td>REST API blocked (security plugin, firewall) or JSON error</td><td>Site Health; Network tab; check <code>/wp-json/</code></td></tr>
+        <tr><td>Mixed content warnings</td><td>http:// links on an https site</td><td><code>wp search-replace</code> http → https; fix hard-coded URLs</td></tr>
+        <tr><td>Can't upload images</td><td>File size limits, permissions, missing image library</td><td><code>upload_max_filesize</code>, folder permissions, Site Health</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Reading a PHP error</h2>
+<pre><code>PHP Fatal error:  Uncaught Error: Call to undefined function acme_price_label()
+in /var/www/html/wp-content/themes/acme-child/functions.php:42
+Stack trace: …</code></pre>
+      <p>Read it from the left: <strong>type</strong> (Fatal, Warning, Notice, Deprecated), <strong>message</strong>, <strong>file</strong> and <strong>line</strong>. The file path tells you which theme or plugin is responsible. Warnings and deprecations don't break the site but should be fixed before the next PHP upgrade.</p>
+    </section>
+
+    <section class="card">
+      <h2>Locked out? Disable plugins without wp-admin</h2>
+<pre><code># With WP-CLI
+wp plugin deactivate --all
+wp plugin activate woocommerce     # then re-activate one by one
+
+# With SFTP / file manager
+#   rename wp-content/plugins  →  plugins-off   (deactivates all)
+#   rename it back, then rename single plugin folders to find the culprit</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Asking for (and giving) good support</h2>
+      <ul>
+        <li>Steps to reproduce, expected vs actual result, URL, browser/device, screenshots.</li>
+        <li>WordPress, PHP and plugin versions (Site Health → Info → Copy site info).</li>
+        <li>The exact error message and when it started (after an update?).</li>
+        <li>Write up the fix in the ticket so the next person can find it.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The site shows a critical error after the client updated plugins"</h3>
+      <p><strong>Fix:</strong> use the recovery-mode email or debug.log to find the plugin, deactivate it, restore the previous version, and test the update on staging before trying again.</p>
+      <h3>"All our blog posts give 404 after migrating"</h3>
+      <p><strong>Cause:</strong> rewrite rules or .htaccess missing on the new server. <strong>Fix:</strong> re-save permalinks; check the server allows .htaccess (Apache) or has the right Nginx rules.</p>
+      <h3>"The editor says 'Updating failed. The response is not a valid JSON response'"</h3>
+      <p><strong>Cause:</strong> REST API blocked by a firewall/security plugin, or PHP output (a notice) breaking the JSON. <strong>Fix:</strong> check Site Health and the Network tab response, then fix the rule or the PHP notice.</p>
+      <h3>"The site is slow only in wp-admin"</h3>
+      <p><strong>Fix:</strong> Query Monitor to find slow queries or external HTTP calls (licence checks, APIs); check object cache and the heartbeat API.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Changing several things at once, so you don't know what fixed it.</li>
+        <li>Debugging on live with <code>WP_DEBUG_DISPLAY</code> on.</li>
+        <li>Forgetting caches: testing a fix while seeing a cached page.</li>
+        <li>Deleting plugins (and their data) when deactivating would do.</li>
+        <li>Not writing down the cause and fix.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Fatal error</dt><dd>A PHP error that stops the page from running.</dd>
+        <dt>debug.log</dt><dd>The file where WordPress writes PHP errors when logging is on.</dd>
+        <dt>Recovery mode</dt><dd>A safe login link sent after a fatal error.</dd>
+        <dt>Plugin conflict</dt><dd>Two plugins (or a plugin and theme) that break each other.</dd>
+        <dt>Troubleshooting mode</dt><dd>Health Check's per-user plugin/theme switch-off.</dd>
+        <dt>Mixed content</dt><dd>http resources loaded on an https page.</dd>
+        <dt>.maintenance</dt><dd>A temporary file that puts the site in maintenance mode during updates.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I troubleshoot methodically: reproduce the problem, read the actual error in debug.log or the console, isolate it by disabling plugins or switching theme, then fix on staging and confirm. I use Site Health, Query Monitor, recovery mode and WP-CLI when wp-admin is down. That approach comes straight from nearly ten years of first and second line IT support, and it works the same for WordPress."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>A client sees a white screen. What do you do?</dt>
+        <dd>Check the recovery email and debug.log, then disable plugins via WP-CLI or by renaming the folder, switch to a default theme if needed, check memory limits and logs, and re-enable one at a time.</dd>
+        <dt>How do you find a plugin conflict without affecting visitors?</dt>
+        <dd>Use Health Check's troubleshooting mode, or reproduce on staging and disable plugins one by one.</dd>
+        <dt>Error establishing a database connection: causes?</dt>
+        <dd>Wrong credentials in wp-config.php, the database server down or overloaded, or corrupted tables.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Where does WP_DEBUG_LOG write by default?</p>
+        <button class="opt">wp-admin/error.log</button><button class="opt" data-right>wp-content/debug.log</button><button class="opt">The browser console</button>
+        <div class="why">wp-content/debug.log.</div>
+      </div>
+      <div class="q">
+        <p>2. All posts 404 but home works. First fix?</p>
+        <button class="opt">Reinstall WordPress</button><button class="opt" data-right>Re-save permalinks</button><button class="opt">Clear the browser</button>
+        <div class="why">Re-saving regenerates rewrite rules.</div>
+      </div>
+      <div class="q">
+        <p>3. Site stuck in maintenance mode. Delete…</p>
+        <button class="opt">wp-config.php</button><button class="opt" data-right>.maintenance</button><button class="opt">.htaccess</button>
+        <div class="why">The interrupted update left .maintenance.</div>
+      </div>
+      <div class="q">
+        <p>4. Which plugin disables plugins only for you?</p>
+        <button class="opt">Query Monitor</button><button class="opt" data-right>Health Check &amp; Troubleshooting</button><button class="opt">WP Super Cache</button>
+        <div class="why">Its troubleshooting mode affects only your session.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>On a LocalWP site, turn on debug logging. Add a deliberate typo to your child theme's functions.php and see the critical error and the log entry. Fix it.</li>
+        <li>Trigger the recovery-mode email (LocalWP's Mailpit will catch it) and use the link.</li>
+        <li>Install Health Check &amp; Troubleshooting and enter troubleshooting mode; check the site in a private window still looks normal.</li>
+        <li>Use WP-CLI to deactivate all plugins and reactivate them one by one.</li>
+        <li>Write a one-page troubleshooting checklist for your GitHub, in the same style as an IT support knowledge base article.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Advanced Administration – Debugging in WordPress</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/wordpress/common-errors/">Advanced Administration – Common WordPress errors</a></li>
+        <li><a href="https://wordpress.org/documentation/article/site-health-screen/">WordPress.org Documentation – Site Health screen</a></li>
+        <li><a href="https://wordpress.org/plugins/health-check/">WordPress.org – Health Check & Troubleshooting plugin</a></li>
+        <li><a href="https://wordpress.org/plugins/query-monitor/">WordPress.org – Query Monitor plugin</a></li>
+        <li><a href="https://developer.wordpress.org/cli/commands/plugin/">WP-CLI – wp plugin</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-24-technical-seo-ga4.html">← Day 24: SEO and GA4</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
