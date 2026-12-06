@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 18: Forms, validation and spam protection · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-18-forms-validation">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 18</p>
+      <h1>Forms, validation and spam protection</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">HTML</span><span class="badge">Security</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Forms are where sites earn money: enquiries, bookings, sign-ups. A good form has <strong>labels</strong>, the <strong>right input types</strong>, <strong>clear errors</strong>, and <strong>validation on both sides</strong>: in the browser for speed, and on the server for safety.</p>
+      <p>Stop spam with layers (a honeypot, a CAPTCHA such as Cloudflare Turnstile or reCAPTCHA, rate limits), and make sure emails actually arrive with <strong>SMTP</strong> and SPF/DKIM. In the UK, only collect what you need and explain how it's used (UK GDPR).</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a form submission</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a form submission">
+<defs><marker id="w18" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">User fills the form</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Labels, input types and</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">autocomplete help them.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w18)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Browser validation</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">required, type=email, pattern;</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">instant, but can be bypassed.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w18)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Spam checks</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Honeypot, CAPTCHA token,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">nonce and rate limit.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w18)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Server validation</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Sanitise and validate every</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">field again in PHP.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w18)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Store or send</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Save the entry and/or email it</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">via authenticated SMTP.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w18)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Clear confirmation</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Thank-you message; errors</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">explained next to each field.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Good form HTML</h2>
+<pre><code>&lt;form method="post" action="/contact/" novalidate&gt;
+  &lt;div&gt;
+    &lt;label for="name"&gt;Full name&lt;/label&gt;
+    &lt;input id="name" name="name" autocomplete="name" required&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input id="email" name="email" type="email" autocomplete="email" required&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label for="phone"&gt;Phone (optional)&lt;/label&gt;
+    &lt;input id="phone" name="phone" type="tel" autocomplete="tel"&gt;
+  &lt;/div&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Preferred contact&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="pref" value="email" checked&gt; Email&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="pref" value="phone"&gt; Phone&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;!-- Honeypot: hidden from people, bots often fill it --&gt;
+  &lt;div class="hp" aria-hidden="true"&gt;
+    &lt;label for="website"&gt;Website&lt;/label&gt;
+    &lt;input id="website" name="website" tabindex="-1" autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit"&gt;Send enquiry&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <table>
+        <tr><th>Input type</th><th>Benefit</th></tr>
+        <tr><td><code>email</code>, <code>tel</code>, <code>url</code>, <code>number</code></td><td>The right phone keyboard and basic format checks</td></tr>
+        <tr><td><code>date</code></td><td>A native date picker</td></tr>
+        <tr><td><code>autocomplete</code> values</td><td>Browsers and password managers fill fields; also a WCAG requirement (1.3.5)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Validation: both sides</h2>
+      <p><strong>Browser:</strong> attributes like <code>required</code>, <code>minlength</code>, <code>pattern</code> and the Constraint Validation API give instant feedback. Many teams add <code>novalidate</code> and show their own accessible messages using <code>input.validity</code>.</p>
+<pre><code>form.addEventListener( 'submit', ( e ) =&gt; {
+    const email = form.elements.email;
+    if ( ! email.validity.valid ) {
+        e.preventDefault();
+        showError( email, 'Enter an email address, like name@example.com' );
+        email.focus();
+    }
+} );</code></pre>
+      <p><strong>Server:</strong> never trust the browser; anyone can send a request directly.</p>
+<pre><code>if ( ! isset( $_POST['acme_nonce'] ) || ! wp_verify_nonce( $_POST['acme_nonce'], 'acme_contact' ) ) {
+    wp_die( 'Invalid request' );
+}
+if ( ! empty( $_POST['website'] ) ) {
+    exit; // honeypot filled: almost certainly a bot
+}
+$name  = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+if ( '' === $name || ! is_email( $email ) ) {
+    // return to the form with errors
+}
+wp_mail( get_option( 'admin_email' ), 'New enquiry', "From: $name &lt;$email&gt;" );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Error messages that help</h2>
+      <ul>
+        <li>Show the error next to the field <strong>and</strong> a summary at the top for long forms.</li>
+        <li>Say how to fix it: "Enter a UK postcode, like ST1 1HP", not "Invalid input".</li>
+        <li>Link the message to the field with <code>aria-describedby</code>, set <code>aria-invalid="true"</code>, and don't rely on red colour alone.</li>
+        <li>Keep what the user typed when the page reloads.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Spam protection layers</h2>
+      <table>
+        <tr><th>Layer</th><th>Notes</th></tr>
+        <tr><td>Honeypot</td><td>Invisible field; free and friction-free. Stops simple bots.</td></tr>
+        <tr><td>CAPTCHA</td><td>Cloudflare Turnstile, Google reCAPTCHA or hCaptcha. Verify the token on the server. Check it doesn't create an accessibility barrier.</td></tr>
+        <tr><td>Nonce + time check</td><td>Rejects forms posted without loading the page, or submitted in under a couple of seconds.</td></tr>
+        <tr><td>Rate limiting</td><td>Limit submissions per IP; often done by the host or a firewall.</td></tr>
+        <tr><td>Content filter</td><td>Akismet or keyword rules for comments and forms.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>In WordPress, and the rules</h2>
+      <ul>
+        <li>Most sites use a form plugin (Contact Form 7, Gravity Forms, WPForms, Fluent Forms, or Jetpack Forms). Know how to configure notifications, confirmations and spam settings.</li>
+        <li><strong>Email delivery:</strong> <code>wp_mail()</code> uses PHP mail by default, which often lands in spam. Use an SMTP plugin with a proper sending service and set SPF, DKIM and DMARC DNS records.</li>
+        <li><strong>UK GDPR:</strong> collect only what you need, say why on or near the form, link the privacy notice, decide how long entries are kept, and don't pre-tick marketing consent boxes.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"We're getting 50 spam enquiries a day"</h3>
+      <p><strong>Fix:</strong> add a honeypot and Cloudflare Turnstile (or the form plugin's built-in anti-spam), verify server-side, and add Akismet. Check the entries log to confirm real messages still arrive.</p>
+      <h3>"Customers say they never get our confirmation email"</h3>
+      <p><strong>Cause:</strong> PHP mail without SPF/DKIM is rejected or marked as spam. <strong>Fix:</strong> an SMTP plugin with a transactional email service, correct DNS records, and a test with a mail-tester tool.</p>
+      <h3>"The booking form clears everything when one field is wrong"</h3>
+      <p><strong>Fix:</strong> validate in the browser first, and on the server re-fill submitted values (escaped) and show errors next to fields.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Validating only in JavaScript.</li>
+        <li>Placeholders instead of labels, and errors shown only in red.</li>
+        <li>Hiding a honeypot with <code>display:none</code> but leaving it focusable or announced.</li>
+        <li>Using <code>wp_mail()</code> without SMTP and assuming emails arrive.</li>
+        <li>Collecting date of birth or phone numbers "just in case".</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Client-side validation</dt><dd>Checks in the browser for quick feedback.</dd>
+        <dt>Server-side validation</dt><dd>Checks on the server that can't be bypassed.</dd>
+        <dt>Honeypot</dt><dd>A hidden field bots fill in but people don't.</dd>
+        <dt>CAPTCHA</dt><dd>A test to tell people from bots, e.g. Turnstile or reCAPTCHA.</dd>
+        <dt>SMTP</dt><dd>The protocol for sending email through a proper mail server.</dd>
+        <dt>SPF / DKIM / DMARC</dt><dd>DNS records that prove email from your domain is genuine.</dd>
+        <dt>autocomplete attribute</dt><dd>Tells browsers what a field is so it can be filled automatically.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I build forms with proper labels, the right input types and autocomplete, and clear error messages linked to each field. I validate in the browser for speed and always again on the server, with a nonce and sanitising in WordPress. For spam I layer a honeypot, a CAPTCHA like Turnstile and Akismet, and I make sure emails go out over SMTP with SPF and DKIM set. My IT background helps with the email and DNS side."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Why validate on both client and server?</dt>
+        <dd>Client-side is for user experience; it can be bypassed, so the server must validate and sanitise everything for security.</dd>
+        <dt>Form emails go to spam. What do you do?</dt>
+        <dd>Send via authenticated SMTP or a transactional service, set SPF, DKIM and DMARC, use a matching From address, and test deliverability.</dd>
+        <dt>How do you make form errors accessible?</dt>
+        <dd>Text messages next to fields, linked with aria-describedby, aria-invalid on the field, an error summary for long forms, and focus moved to the first error.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which input type gives a phone keypad on mobile?</p>
+        <button class="opt">text</button><button class="opt" data-right>tel</button><button class="opt">number</button>
+        <div class="why">type=tel shows the phone keypad.</div>
+      </div>
+      <div class="q">
+        <p>2. A honeypot field should be…</p>
+        <button class="opt">Visible and required</button><button class="opt" data-right>Hidden from people, filled by bots</button><button class="opt">A CAPTCHA</button>
+        <div class="why">If it's filled, the submission is probably spam.</div>
+      </div>
+      <div class="q">
+        <p>3. Which WordPress function cleans an email address?</p>
+        <button class="opt">esc_html()</button><button class="opt" data-right>sanitize_email()</button><button class="opt">wp_kses()</button>
+        <div class="why">sanitize_email(), then is_email() to validate.</div>
+      </div>
+      <div class="q">
+        <p>4. Emails from WordPress land in spam. Most likely fix?</p>
+        <button class="opt">Shorter subject</button><button class="opt" data-right>SMTP with SPF/DKIM</button><button class="opt">Turn off HTTPS</button>
+        <div class="why">Authenticated sending and DNS records fix most deliverability issues.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>Build the contact form from this lesson in plain HTML. Test it on your phone to see the keyboards change.</li>
+        <li>Add JavaScript validation with accessible error messages using <code>aria-describedby</code>.</li>
+        <li>In LocalWP, install a free form plugin, recreate the form, and turn on its honeypot/anti-spam option.</li>
+        <li>Submit a test and open LocalWP's Mailpit to see the email.</li>
+        <li>Look up the SPF and DMARC records for a domain you control (or any company) with a free DNS lookup tool and note what they say.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation">MDN – Client-side form validation</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input">MDN – The input element and its types</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/forms/">W3C WAI – Forms tutorial</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_verify_nonce/">Code Reference – wp_verify_nonce()</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_mail/">Code Reference – wp_mail()</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/">Common APIs Handbook – Security</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-17-fetch-json-apis.html">← Day 17: fetch and APIs</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
