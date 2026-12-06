@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 27: Design basics: colour, type and spacing · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-27-design-systems">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 27</p>
+      <h1>Design basics: colour, type and spacing</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">Design</span><span class="badge">CSS</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>You don't need to be a designer to make sites look professional. Most "it looks off" problems come from <strong>too many colours</strong>, <strong>too many font sizes</strong>, <strong>random spacing</strong> and <strong>weak contrast</strong>.</p>
+      <p>Fix them with a small <strong>design system</strong>: a limited colour palette, a type scale, a spacing scale and reusable components, all stored as tokens (theme.json or CSS variables) so the site stays consistent.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a tiny design system</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a tiny design system">
+<defs><marker id="w27" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Colour palette</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Brand, ink, background, muted,</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">plus success and error.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w27)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Type scale</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Two fonts max; sizes from a</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">ratio, e.g. 1.25 per step.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w27)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Spacing scale</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">4/8px steps: 4, 8, 16, 24,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">32, 48, 64.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w27)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Components</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Buttons, cards, forms, nav</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">built from the tokens.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w27)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Tokens in code</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">theme.json presets or CSS</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">custom properties.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w27)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Consistent site</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Editors pick from the system;</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">the site stays on-brand.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Colour</h2>
+      <table>
+        <tr><th>Role</th><th>Example</th><th>Use</th></tr>
+        <tr><td>Brand / primary</td><td>#7a3fd1</td><td>Buttons, links, key highlights</td></tr>
+        <tr><td>Ink (text)</td><td>#1b2333</td><td>Body text: dark, not pure black</td></tr>
+        <tr><td>Background / surface</td><td>#ffffff / #f6f7fb</td><td>Page and cards</td></tr>
+        <tr><td>Muted</td><td>#5b6476</td><td>Secondary text (check 4.5:1!)</td></tr>
+        <tr><td>Success / warning / error</td><td>green / amber / red</td><td>Messages, always with text or icons too</td></tr>
+      </table>
+      <ul>
+        <li>The 60-30-10 idea: mostly neutral background, some secondary colour, a little accent.</li>
+        <li>Make tints and shades of the brand colour for hovers and backgrounds instead of adding new hues.</li>
+        <li>Check every text/background pair for contrast (4.5:1 body, 3:1 large text and UI parts).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Typography</h2>
+      <ul>
+        <li>One or two typefaces: one for headings, one for body (or one family in different weights).</li>
+        <li>Body text at least 16px (1rem), line-height about 1.5, line length about 45–75 characters (<code>max-width: 65ch</code>).</li>
+        <li>A <strong>type scale</strong>: multiply by a ratio such as 1.25 for each step.</li>
+        <li>Use weight and size for hierarchy, not all caps or many colours.</li>
+      </ul>
+<pre><code>:root {
+  --step-0: 1rem;      /* 16px body */
+  --step-1: 1.25rem;   /* 20px */
+  --step-2: 1.563rem;  /* 25px */
+  --step-3: 1.953rem;  /* 31px */
+  --step-4: 2.441rem;  /* 39px */
+}
+body { font: 400 var(--step-0)/1.5 "Inter", system-ui, sans-serif; }
+h1 { font-size: clamp(var(--step-3), 1.5rem + 2vw, var(--step-4)); line-height: 1.15; }
+p  { max-width: 65ch; }</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Spacing and layout</h2>
+      <ul>
+        <li>Use a spacing scale (multiples of 4 or 8px). Every gap comes from it.</li>
+        <li><strong>Proximity:</strong> related things closer together; more space between sections than inside them.</li>
+        <li><strong>Alignment:</strong> line things up on a grid; avoid centring long paragraphs.</li>
+        <li>White space is not wasted space: it makes content easier to scan.</li>
+      </ul>
+<pre><code>// theme.json (excerpt): spacing presets editors can pick
+"spacing": {
+  "spacingSizes": [
+    { "slug": "20", "size": "0.5rem", "name": "Small" },
+    { "slug": "40", "size": "1rem",   "name": "Medium" },
+    { "slug": "60", "size": "2rem",   "name": "Large" },
+    { "slug": "80", "size": "4rem",   "name": "Section" }
+  ]
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Components and states</h2>
+      <table>
+        <tr><th>Component</th><th>States to design</th></tr>
+        <tr><td>Button</td><td>Default, hover, focus, active, disabled; primary vs secondary</td></tr>
+        <tr><td>Link</td><td>Underlined in body text, visited, focus</td></tr>
+        <tr><td>Form field</td><td>Empty, filled, focus, error, disabled</td></tr>
+        <tr><td>Card</td><td>With and without image, long and short titles</td></tr>
+        <tr><td>Notice</td><td>Info, success, warning, error</td></tr>
+      </table>
+      <p class="small">In WordPress, lock this into theme.json: palette, font sizes, spacing, and default element styles, and turn off custom colours if the client should only use the brand palette (<code>"custom": false</code>).</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The site looks 'cheap' but we can't say why"</h3>
+      <p><strong>Cause:</strong> usually inconsistent spacing, too many font sizes and colours. <strong>Fix:</strong> audit, define a palette, type scale and spacing scale, and apply them through theme.json.</p>
+      <h3>"Editors keep using random colours"</h3>
+      <p><strong>Fix:</strong> in theme.json set the brand palette and disable custom colours and gradients so the picker only shows on-brand choices.</p>
+      <h3>"Text is hard to read on our hero photos"</h3>
+      <p><strong>Fix:</strong> a dark overlay or a solid text panel, bigger and bolder text, and a contrast check against the busiest part of the image.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using pure black text on pure white everywhere (harsh) or light grey text (fails contrast).</li>
+        <li>Three or more typefaces.</li>
+        <li>Spacing values picked by eye: 13px here, 17px there.</li>
+        <li>Full-width paragraphs on desktop with 150+ characters per line.</li>
+        <li>Designing only the default button state, forgetting focus and disabled.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Design system</dt><dd>Shared rules, tokens and components for a consistent product.</dd>
+        <dt>Type scale</dt><dd>A set of font sizes built from a ratio.</dd>
+        <dt>Spacing scale</dt><dd>A limited set of spacing values.</dd>
+        <dt>Visual hierarchy</dt><dd>Making important things stand out by size, weight, colour and position.</dd>
+        <dt>Whitespace</dt><dd>Empty space that separates and groups content.</dd>
+        <dt>Tint / shade</dt><dd>A colour mixed with white / black.</dd>
+        <dt>Measure</dt><dd>The length of a line of text.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I'm not a visual designer, but I know how to keep a site consistent: a small palette with checked contrast, a type scale, a spacing scale, and components with all their states. In WordPress I put those tokens in theme.json so editors stay on-brand. When a designer provides a Figma file, I turn their styles and components into the same tokens."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>How do you keep a WordPress site visually consistent?</dt>
+        <dd>Define palette, type sizes and spacing in theme.json, lock custom colours if needed, build patterns from those presets, and use the same components everywhere.</dd>
+        <dt>What makes text readable?</dt>
+        <dd>16px+ body size, line-height around 1.5, 45–75 characters per line, good contrast, and clear hierarchy.</dd>
+        <dt>What states does a button need?</dt>
+        <dd>Default, hover, focus (visible), active and disabled, and primary/secondary styles.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. A comfortable line length is about…</p>
+        <button class="opt">20–30 characters</button><button class="opt" data-right>45–75 characters</button><button class="opt">120+ characters</button>
+        <div class="why">max-width around 65ch works well.</div>
+      </div>
+      <div class="q">
+        <p>2. A common spacing scale uses multiples of…</p>
+        <button class="opt">3 or 7</button><button class="opt" data-right>4 or 8</button><button class="opt">10 or 15</button>
+        <div class="why">4/8px steps are standard.</div>
+      </div>
+      <div class="q">
+        <p>3. To stop editors picking off-brand colours in a block theme…</p>
+        <button class="opt">Remove the colour panel with CSS</button><button class="opt" data-right>Set custom: false in theme.json color settings</button><button class="opt">Use a page builder</button>
+        <div class="why">theme.json can disable custom colours.</div>
+      </div>
+      <div class="q">
+        <p>4. Minimum body text size to aim for?</p>
+        <button class="opt">12px</button><button class="opt" data-right>16px (1rem)</button><button class="opt">20px</button>
+        <div class="why">16px is a sensible minimum on the web.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Pick a local business site and screenshot it. List every colour, font size and spacing value you can spot in DevTools.</li>
+        <li>In Figma, create colour and text styles (or variables) for a small system: 5 colours, 5 type steps, 6 spacing steps.</li>
+        <li>Design a button with all states and a card component.</li>
+        <li>Translate the system into a theme.json for your Day 3 child theme (palette, font sizes, spacing sizes).</li>
+        <li>Rebuild one page using only those presets and compare it with the original.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/themes/global-settings-and-styles/">Theme Handbook – Global settings and styles (theme.json)</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/">Block Editor Handbook – theme.json reference</a></li>
+        <li><a href="https://web.dev/learn/design/typography">web.dev – Learn Design: Typography</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals">MDN – Fundamental text and font styling</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C – Understanding Contrast (Minimum)</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-26-ux-wireframes-figma.html">← Day 26: UX and Figma</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
