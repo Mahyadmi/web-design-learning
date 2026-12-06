@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 21: WordPress security and hardening · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-21-wordpress-security">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 21</p>
+      <h1>WordPress security and hardening</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">Security</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Most hacked WordPress sites are hacked through <strong>out-of-date plugins and themes</strong>, <strong>weak or reused passwords</strong>, or <strong>nulled (pirated) plugins</strong>, not through WordPress core.</p>
+      <p>Security is layers: keep everything updated, use strong passwords and <strong>2FA</strong>, give people the <strong>lowest role</strong> they need, use HTTPS, a firewall and backups, and lock down files. Know what to do if a site <em>is</em> hacked.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: layers of defence</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="layers of defence">
+<defs><marker id="w21" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Updates</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Core, plugins, themes and PHP</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">kept current; remove unused.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w21)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Accounts</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Strong unique passwords, 2FA,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">least-privilege roles.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w21)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Hosting and HTTPS</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Good host, TLS, isolated sites,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">supported PHP version.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w21)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Firewall and limits</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">WAF, login rate limiting,</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">bot protection.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w21)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Hardening</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">DISALLOW_FILE_EDIT, file</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">permissions, no debug on live.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w21)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Backups + monitoring</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Off-site backups, uptime and</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">file-change alerts.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The essentials</h2>
+      <table>
+        <tr><th>Area</th><th>Do this</th></tr>
+        <tr><td>Updates</td><td>Update core, plugins and themes promptly (staging first for big ones). Delete inactive plugins and themes; they can still be attacked.</td></tr>
+        <tr><td>Sources</td><td>Only install from WordPress.org or reputable vendors. Never "nulled" premium plugins; they often contain malware.</td></tr>
+        <tr><td>Passwords and 2FA</td><td>Long unique passwords from a password manager; 2FA for every admin (e.g. the Two Factor plugin).</td></tr>
+        <tr><td>Roles</td><td>Editors don't need Administrator. Remove old users and agencies' accounts.</td></tr>
+        <tr><td>HTTPS</td><td>A TLS certificate (free from Let's Encrypt via most hosts); force HTTPS, especially for wp-admin.</td></tr>
+        <tr><td>Firewall</td><td>A WAF at the host or CDN (e.g. Cloudflare) or a security plugin; rate-limit logins.</td></tr>
+        <tr><td>PHP</td><td>A supported PHP branch; WordPress recommends 8.3+.</td></tr>
+        <tr><td>Backups</td><td>Automatic, off-site, tested (Day 22).</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Hardening wp-config.php and files</h2>
+<pre><code>// wp-config.php
+define( 'DISALLOW_FILE_EDIT', true );  // remove the theme/plugin file editor
+define( 'WP_DEBUG', false );           // never show errors on live
+define( 'FORCE_SSL_ADMIN', true );     // admin over HTTPS only
+// Unique keys and salts from https://api.wordpress.org/secret-key/1.1/salt/</code></pre>
+<pre><code># Typical permissions (owner = your user, group = web server)
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
+chmod 440 wp-config.php     # or 400, depending on the host</code></pre>
+      <p class="small">The official hardening guide also suggests changing the default <code>wp_</code> table prefix on new installs and requiring HTTPS for admin. These help, but updates and strong accounts matter far more.</p>
+    </section>
+
+    <section class="card">
+      <h2>Code security recap</h2>
+      <p>Your own code must follow Day 6 and 7: check capabilities, use nonces, sanitise input, escape output, and use <code>$wpdb-&gt;prepare()</code>. The most common plugin vulnerabilities are XSS, CSRF, SQL injection and broken access control (missing <code>current_user_can()</code>).</p>
+    </section>
+
+    <section class="card">
+      <h2>If a site is hacked</h2>
+      <ol>
+        <li><strong>Contain:</strong> maintenance mode or take it offline; tell the client.</li>
+        <li><strong>Preserve:</strong> copy the files, database and server logs for investigation.</li>
+        <li><strong>Find the entry point:</strong> vulnerable plugin? Stolen password? Check logs and a malware scanner (Wordfence, Sucuri or the host's scanner).</li>
+        <li><strong>Clean:</strong> replace core, plugins and themes with fresh copies; remove unknown files, admin users and suspicious code in the database.</li>
+        <li><strong>Reset:</strong> all passwords (WordPress, hosting, SFTP, database), salts and API keys.</li>
+        <li><strong>Patch</strong> the hole, restore from a clean backup if that's quicker, then monitor.</li>
+        <li><strong>Report:</strong> if personal data may have been accessed, the business may need to report it to the ICO within 72 hours.</li>
+        <li>Request a review in Google Search Console if the site was flagged.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Our site redirects visitors to a spam site, but only on mobile"</h3>
+      <p><strong>Cause:</strong> injected redirect code, often in a plugin file, .htaccess or the database. <strong>Fix:</strong> follow the clean-up steps, scan files and database, find and update the vulnerable plugin, reset all passwords.</p>
+      <h3>"We get thousands of failed logins a day"</h3>
+      <p><strong>Fix:</strong> 2FA for all admins, login rate limiting or a WAF rule, no "admin" username, and check that XML-RPC is blocked if not needed.</p>
+      <h3>"A freelancer who left still has admin access"</h3>
+      <p><strong>Fix:</strong> remove or downgrade the account, reassign their content, change shared passwords and keys, and review hosting and SFTP access too.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Leaving deactivated plugins installed.</li>
+        <li>Using nulled premium themes or plugins.</li>
+        <li>Everyone sharing one admin login.</li>
+        <li>Backups stored only on the same server.</li>
+        <li>Relying on a security plugin alone while ignoring updates.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Hardening</dt><dd>Reducing a site's attack surface with settings and permissions.</dd>
+        <dt>WAF</dt><dd>Web application firewall: filters malicious requests.</dd>
+        <dt>2FA</dt><dd>Two-factor authentication: a password plus a code or key.</dd>
+        <dt>Least privilege</dt><dd>Giving each account only the access it needs.</dd>
+        <dt>Brute force</dt><dd>Trying many passwords until one works.</dd>
+        <dt>Nulled plugin</dt><dd>A pirated premium plugin, often with malware.</dd>
+        <dt>Salts</dt><dd>Random keys in wp-config.php that secure cookies.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"Most WordPress hacks come from outdated plugins and weak passwords, so I focus there: regular updates, removing unused plugins, 2FA and least-privilege roles. I also harden wp-config, keep debug off on live, use a firewall and keep tested off-site backups. In my IT role I handled user accounts, permissions and backups for a company, so I think about access control and recovery from day one."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What are the main causes of WordPress hacks?</dt>
+        <dd>Vulnerable or outdated plugins and themes, weak or reused passwords, nulled software, and insecure hosting.</dd>
+        <dt>What would you do first if a client's site was hacked?</dt>
+        <dd>Contain it, keep copies and logs, find the entry point, clean or restore from a clean backup, reset all credentials, patch, and check whether a data breach needs reporting.</dd>
+        <dt>What does DISALLOW_FILE_EDIT do?</dt>
+        <dd>Removes the built-in theme and plugin file editor, so a stolen admin login can't directly edit PHP files.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Most common cause of WordPress compromises?</p>
+        <button class="opt">Core bugs</button><button class="opt" data-right>Outdated plugins/themes</button><button class="opt">Slow hosting</button>
+        <div class="why">Plugins and themes are the main attack surface.</div>
+      </div>
+      <div class="q">
+        <p>2. Typical file permission for wp-config.php?</p>
+        <button class="opt">777</button><button class="opt">644 or 755</button><button class="opt" data-right>400 or 440</button>
+        <div class="why">Readable only by you and the web server.</div>
+      </div>
+      <div class="q">
+        <p>3. A deactivated plugin…</p>
+        <button class="opt">is safe</button><button class="opt" data-right>can still be exploited</button><button class="opt">is automatically removed</button>
+        <div class="why">Its files are still there; delete it.</div>
+      </div>
+      <div class="q">
+        <p>4. Personal data breach in the UK: report to the ICO within…</p>
+        <button class="opt">24 hours</button><button class="opt" data-right>72 hours where required</button><button class="opt">30 days</button>
+        <div class="why">72 hours when the breach is reportable.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>On your LocalWP site, add <code>DISALLOW_FILE_EDIT</code> and check the Theme File Editor menu has gone.</li>
+        <li>Install the <strong>Two Factor</strong> plugin and set up an authenticator app for your admin.</li>
+        <li>Open Tools → Site Health and fix any security-related recommendations.</li>
+        <li>Go through Users and make a test Editor account; log in as it and see what it can't do.</li>
+        <li>Write a one-page "security checklist" for a small-business client and add it to your GitHub.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/advanced-administration/security/hardening/">Advanced Administration – Hardening WordPress</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/security/brute-force/">Advanced Administration – Brute force attacks</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/resources/faq/my-site-was-hacked/">Advanced Administration – FAQ: my site was hacked</a></li>
+        <li><a href="https://wordpress.org/plugins/two-factor/">WordPress.org – Two Factor plugin</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/">Common APIs Handbook – Security</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/report-a-breach/">ICO – Personal data breaches</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-20-local-staging-deploy.html">← Day 20: Deploying</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
