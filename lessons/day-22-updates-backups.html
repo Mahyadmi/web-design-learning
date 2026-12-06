@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 22: Updates, backups and maintenance plans · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-22-updates-backups">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 22</p>
+      <h1>Updates, backups and maintenance plans</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">WordPress</span><span class="badge">Site care</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Many agencies earn steady income from <strong>care plans</strong>: monthly updates, backups, monitoring and small fixes. It's also the work most junior WordPress roles start with.</p>
+      <p>The routine: <strong>back up</strong>, <strong>update</strong> (staging first for risky updates), <strong>test</strong>, <strong>report</strong>. Follow the <strong>3-2-1 rule</strong> for backups, and remember a backup only counts if you've tested restoring it.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a monthly care routine</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a monthly care routine">
+<defs><marker id="w22" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Check backups</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Latest backup exists, is</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">off-site and restorable.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w22)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Review updates</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Read changelogs; flag major</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">versions and WooCommerce.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w22)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Update on staging</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Risky updates first; run</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">visual and functional tests.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w22)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Update live</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">After a fresh backup; then</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">clear caches.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w22)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Test key journeys</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Home, forms, checkout,</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">login, mobile.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w22)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Report</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">What changed, uptime, speed,</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">issues and recommendations.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Updates</h2>
+      <table>
+        <tr><th>Type</th><th>Risk</th><th>Approach</th></tr>
+        <tr><td>Core minor/security (e.g. 6.x.1)</td><td>Low</td><td>Auto-updated by default; apply quickly.</td></tr>
+        <tr><td>Core major (e.g. 6.x → 7.0)</td><td>Medium</td><td>Test on staging; check theme and key plugins.</td></tr>
+        <tr><td>Plugin patch/minor</td><td>Low–medium</td><td>Can auto-update for trusted plugins (enable per plugin since 5.5).</td></tr>
+        <tr><td>Plugin major, page builders, WooCommerce, membership/LMS</td><td>High</td><td>Staging first; read the changelog; run database updates.</td></tr>
+        <tr><td>Theme</td><td>Medium</td><td>Safe if customisations live in a child theme or Site Editor.</td></tr>
+        <tr><td>PHP version</td><td>High</td><td>Staging + debug log; update plugins first.</td></tr>
+      </table>
+<pre><code># WP-CLI makes this fast
+wp core check-update
+wp plugin list --update=available
+wp plugin update --all --dry-run
+wp plugin update woocommerce
+wp core update-db</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Backups: the 3-2-1 rule</h2>
+      <p><strong>3</strong> copies of the data, on <strong>2</strong> different kinds of storage, with <strong>1</strong> off-site.</p>
+      <table>
+        <tr><th>What</th><th>Why</th></tr>
+        <tr><td>Database</td><td>All posts, settings, users, orders. Back up most often.</td></tr>
+        <tr><td><code>wp-content</code></td><td>Uploads, themes, plugins.</td></tr>
+        <tr><td><code>wp-config.php</code> and server config</td><td>Needed to rebuild.</td></tr>
+      </table>
+      <ul>
+        <li>Frequency should match how often content changes: daily for most sites; real-time or hourly for busy shops.</li>
+        <li>Store off-site (cloud storage like an S3 bucket, not the same server) and keep several days or weeks of history.</li>
+        <li><strong>Test restores</strong> on staging every few months. An untested backup is a hope, not a plan.</li>
+        <li>Backups contain personal data: encrypt them and limit who can access them.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Monitoring</h2>
+      <table>
+        <tr><th>Monitor</th><th>Tools (examples)</th></tr>
+        <tr><td>Uptime</td><td>Jetpack Monitor, UptimeRobot, host monitoring</td></tr>
+        <tr><td>Security / file changes</td><td>Wordfence, Sucuri, host scanner</td></tr>
+        <tr><td>Speed</td><td>PageSpeed Insights, Search Console Core Web Vitals report</td></tr>
+        <tr><td>Errors</td><td>PHP error log, WooCommerce → Status → Logs</td></tr>
+        <tr><td>SSL and domain expiry</td><td>Registrar reminders, uptime tool SSL checks</td></tr>
+        <tr><td>Health</td><td>Tools → Site Health</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>What a care plan usually includes</h2>
+      <ul>
+        <li>Monthly (or weekly) updates with testing, and daily off-site backups.</li>
+        <li>Uptime and security monitoring with response times agreed.</li>
+        <li>A set amount of support time (e.g. 1 hour of small changes).</li>
+        <li>A short monthly report: updates done, backups, uptime, speed, recommendations.</li>
+        <li>Clear limits: what's out of scope (redesigns, new features) and emergency rates.</li>
+      </ul>
+      <p class="small">Tools like ManageWP, MainWP or WP Umbrella manage many sites from one dashboard.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The site broke after last night's auto-update"</h3>
+      <p><strong>Fix:</strong> find the plugin (Site Health, error log, recovery-mode email), roll it back (WP-CLI <code>wp plugin install name --version=x.y --force</code> or restore), report it to the developer, and turn off auto-update for that plugin until fixed.</p>
+      <h3>"Our host says they back us up, so we don't need to"</h3>
+      <p><strong>Explain:</strong> host backups are often on the same infrastructure, kept for a short time, and hard to restore selectively. Add your own off-site backups and test them.</p>
+      <h3>"What do we actually get for the monthly fee?"</h3>
+      <p><strong>Fix:</strong> send a clear monthly report: updates applied, backups taken and tested, uptime, speed scores, security scans, and recommendations.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Clicking "update all" on live with no backup.</li>
+        <li>Backups saved only on the same server.</li>
+        <li>Never testing a restore.</li>
+        <li>Auto-updating complex plugins like WooCommerce extensions without checks.</li>
+        <li>Ignoring PHP updates until the host forces them.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Care plan</dt><dd>A paid monthly website maintenance service.</dd>
+        <dt>3-2-1 backup rule</dt><dd>3 copies, 2 media types, 1 off-site.</dd>
+        <dt>RPO</dt><dd>Recovery point objective: how much data you can afford to lose.</dd>
+        <dt>RTO</dt><dd>Recovery time objective: how fast you must be back online.</dd>
+        <dt>Changelog</dt><dd>A list of changes in each version of software.</dd>
+        <dt>Uptime monitor</dt><dd>A service that checks a site regularly and alerts if it's down.</dd>
+        <dt>Recovery mode</dt><dd>A WordPress feature that emails a link to fix a fatal error.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"For site care I follow a routine: confirm a fresh off-site backup, read changelogs, update risky plugins on staging first, then update live, test the key journeys and send a short report. In my IT specialist role I was responsible for backups and keeping systems updated, so I know the value of tested restores and the 3-2-1 rule."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>How do you update a busy WooCommerce site safely?</dt>
+        <dd>Back up, test the updates on a fresh staging copy, read changelogs, update live at a quiet time, run database updates, clear caches and test checkout.</dd>
+        <dt>What makes a good backup strategy?</dt>
+        <dd>Automatic, frequent enough for the site, off-site, with history, encrypted, and restore-tested regularly.</dd>
+        <dt>A plugin update broke the site. What now?</dt>
+        <dd>Use recovery mode or the error log to identify it, roll back or restore, then report and fix properly on staging.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. In 3-2-1, the '1' means…</p>
+        <button class="opt">One daily backup</button><button class="opt" data-right>One copy off-site</button><button class="opt">One restore test</button>
+        <div class="why">At least one copy must be off-site.</div>
+      </div>
+      <div class="q">
+        <p>2. Which updates are automatic by default?</p>
+        <button class="opt">All plugins</button><button class="opt" data-right>Core minor and security releases</button><button class="opt">Themes</button>
+        <div class="why">Minor core updates auto-apply by default; plugins can be opted in.</div>
+      </div>
+      <div class="q">
+        <p>3. Best place to test a major update?</p>
+        <button class="opt">Live at night</button><button class="opt" data-right>Staging</button><button class="opt">Local without content</button>
+        <div class="why">Staging with recent live data.</div>
+      </div>
+      <div class="q">
+        <p>4. A backup only counts when…</p>
+        <button class="opt">It's large</button><button class="opt" data-right>It's been restored successfully</button><button class="opt">It's on the server</button>
+        <div class="why">Test restores.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (35 min)</h2>
+      <ol class="steps">
+        <li>On your LocalWP site, install an older version of a small plugin, then use <code>wp plugin list --update=available</code> and update it with WP-CLI.</li>
+        <li>Install a free backup plugin (e.g. UpdraftPlus) and back up to a free cloud storage account.</li>
+        <li>Delete a test post, then restore the backup into a LocalWP clone and check the post is back.</li>
+        <li>Set up a free uptime monitor for your GitHub Pages portfolio.</li>
+        <li>Write a one-page monthly care report template and add it to your portfolio repo.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/advanced-administration/security/backup/">Advanced Administration – WordPress backups</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/upgrade/upgrading/">Advanced Administration – Configuring automatic background updates</a></li>
+        <li><a href="https://wordpress.org/documentation/article/plugins-themes-auto-updates/">WordPress.org Documentation – Plugin and theme auto-updates</a></li>
+        <li><a href="https://developer.wordpress.org/cli/commands/plugin/update/">WP-CLI – wp plugin update</a></li>
+        <li><a href="https://wordpress.org/documentation/article/site-health-screen/">WordPress.org Documentation – Site Health screen</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-21-wordpress-security.html">← Day 21: Security</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
