@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 28: Shopify, Webflow and other platforms · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-28-shopify-other-cms">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 28</p>
+      <h1>Shopify, Webflow and other platforms</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">Shopify</span><span class="badge">Platforms</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>WordPress runs a large share of the web, but job adverts often mention <strong>Shopify</strong>, <strong>Webflow</strong>, <strong>Squarespace</strong> or <strong>Wix</strong> too. They're <strong>hosted platforms</strong>: less control, less maintenance, monthly fees.</p>
+      <p>Shopify is the one most worth learning: its themes use <strong>Liquid</strong> templates, <strong>JSON templates</strong>, <strong>sections</strong> and <strong>blocks</strong>, very like block themes. The skills you've learned (HTML, CSS, JS, UX, SEO, accessibility) carry over to every platform.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a Shopify theme page</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a Shopify theme page">
+<defs><marker id="w28" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Layout</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">layout/theme.liquid wraps every</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">page: head, header, footer.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w28)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">JSON template</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">templates/product.json lists</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">which sections appear.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w28)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Sections</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">sections/*.liquid: reusable</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">modules with settings.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w28)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Blocks</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Merchants add, remove and</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">reorder blocks inside sections.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w28)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Liquid + store data</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">{{ product.title }} and loops</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">over products and collections.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w28)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Theme editor</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Merchants customise visually;</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">you ship code with Shopify CLI.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Platforms compared</h2>
+      <table>
+        <tr><th>Platform</th><th>Best for</th><th>Developer work</th></tr>
+        <tr><td>WordPress (self-hosted)</td><td>Flexible sites, content, custom features, WooCommerce</td><td>PHP, themes, plugins, hosting and care</td></tr>
+        <tr><td>Shopify</td><td>E-commerce of any size; hosted, secure checkout</td><td>Liquid themes, apps, theme customisation</td></tr>
+        <tr><td>Webflow</td><td>Design-led marketing sites; visual CSS control</td><td>Visual building with real CSS concepts, CMS collections, custom code embeds</td></tr>
+        <tr><td>Squarespace / Wix</td><td>Small DIY sites</td><td>Setup, templates, small code snippets</td></tr>
+        <tr><td>Headless (e.g. Next.js + a CMS)</td><td>Apps, high performance, multi-channel content</td><td>JavaScript frameworks and APIs</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Shopify theme structure</h2>
+<pre><code>theme/
+├── layout/      theme.liquid (the wrapper)
+├── templates/   product.json, collection.json, index.json…
+├── sections/    hero.liquid, featured-collection.liquid…
+├── blocks/      theme blocks reusable across sections
+├── snippets/    small reusable Liquid partials
+├── assets/      CSS, JS, images
+├── config/      settings_schema.json, settings_data.json
+└── locales/     translations</code></pre>
+      <p>Online Store 2.0 themes support sections on every page. The newest themes, including Shopify's <strong>Horizon</strong> family, use <strong>theme blocks</strong> that can be reused and nested across sections.</p>
+    </section>
+
+    <section class="card">
+      <h2>Liquid in five minutes</h2>
+<pre><code>{% comment %} sections/featured-product.liquid {% endcomment %}
+&lt;section class="featured"&gt;
+  &lt;h2&gt;{{ section.settings.heading | escape }}&lt;/h2&gt;
+  {% for product in collections['best-sellers'].products limit: 4 %}
+    &lt;a href="{{ product.url }}"&gt;
+      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+      &lt;h3&gt;{{ product.title }}&lt;/h3&gt;
+      &lt;p&gt;{{ product.price | money }}&lt;/p&gt;
+    &lt;/a&gt;
+  {% endfor %}
+&lt;/section&gt;
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best sellers" }
+  ],
+  "presets": [ { "name": "Featured products" } ]
+}
+{% endschema %}</code></pre>
+      <table>
+        <tr><th>Syntax</th><th>Meaning</th></tr>
+        <tr><td><code>{{ }}</code></td><td>Output a value</td></tr>
+        <tr><td><code>{% %}</code></td><td>Logic: if, for, assign, render</td></tr>
+        <tr><td><code>| filter</code></td><td>Change output: <code>money</code>, <code>escape</code>, <code>image_url</code></td></tr>
+        <tr><td><code>{% schema %}</code></td><td>Settings that appear in the theme editor</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Working on a Shopify store</h2>
+      <ul>
+        <li>Install <strong>Shopify CLI</strong>; <code>shopify theme dev</code> previews your local theme against a store; <code>shopify theme push</code> uploads it.</li>
+        <li>Use a free <strong>development store</strong> from a Shopify Partner account to practise.</li>
+        <li>Always duplicate the live theme before editing; publish when approved.</li>
+        <li><code>shopify theme check</code> lints for errors and performance issues.</li>
+        <li>Extra features usually come from <strong>apps</strong>; custom apps need the Shopify APIs (GraphQL).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How to choose for a client</h2>
+      <table>
+        <tr><th>Client says</th><th>Usually suggest</th></tr>
+        <tr><td>"We sell products and don't want to manage hosting or security."</td><td>Shopify</td></tr>
+        <tr><td>"We have lots of content, need custom features, and want to own everything."</td><td>WordPress</td></tr>
+        <tr><td>"Our designers want pixel control over a marketing site."</td><td>Webflow</td></tr>
+        <tr><td>"Just a simple brochure site I can edit myself, small budget."</td><td>Squarespace, Wix or a simple WordPress block theme</td></tr>
+      </table>
+      <p class="small">Think about total cost (subscriptions, apps, transaction fees, maintenance), who will edit it, and how easily they can move away later.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Add a 'Free UK delivery' banner above the product price on Shopify"</h3>
+      <p><strong>Fix:</strong> duplicate the theme, add a block or snippet to the product section with a text setting, test in the theme editor, then publish.</p>
+      <h3>"Should we move from WooCommerce to Shopify?"</h3>
+      <p><strong>Fix:</strong> compare costs, features, apps, SEO redirects and who maintains it; plan product/customer/order migration and 301 redirects before switching.</p>
+      <h3>"Our Webflow site needs a form that sends to our CRM"</h3>
+      <p><strong>Fix:</strong> use the CRM's embed or a webhook/integration service from Webflow's form settings; test data arrives and add spam protection.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Editing a live Shopify theme directly instead of a duplicate.</li>
+        <li>Installing many apps that each add scripts and slow the store.</li>
+        <li>Recommending a platform because it's the one you know, not what fits the client.</li>
+        <li>Forgetting 301 redirects when moving platforms.</li>
+        <li>Thinking hosted platforms need no SEO or accessibility work.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Hosted platform</dt><dd>The provider runs the servers, security and updates.</dd>
+        <dt>Liquid</dt><dd>Shopify's template language.</dd>
+        <dt>Section</dt><dd>A customisable module in a Shopify theme.</dd>
+        <dt>Theme block</dt><dd>A reusable content piece that merchants add inside sections.</dd>
+        <dt>Online Store 2.0</dt><dd>Shopify themes with sections on every page.</dd>
+        <dt>Shopify CLI</dt><dd>The command-line tool for theme and app development.</dd>
+        <dt>Headless CMS</dt><dd>A content system that only provides content via an API.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"My main platform is WordPress, but the fundamentals carry over. I understand Shopify's theme structure (layout, JSON templates, sections and blocks in Liquid), which is very similar to WordPress block themes, and I'd use Shopify CLI and a duplicated theme for changes. I'd recommend a platform based on the client's needs, budget and who will maintain it, not on habit."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>WordPress or Shopify for a new online shop?</dt>
+        <dd>Shopify for a store that wants hosted, low-maintenance e-commerce; WooCommerce for content-heavy sites, custom features or full ownership. It depends on budget, products and who maintains it.</dd>
+        <dt>What is Liquid?</dt>
+        <dd>Shopify's template language: {{ }} outputs values, {% %} handles logic, and filters format data, with section schemas creating editor settings.</dd>
+        <dt>How do you safely change a Shopify theme?</dt>
+        <dd>Duplicate the live theme, develop with Shopify CLI against the duplicate, preview, run theme check, then publish.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Shopify's template language is…</p>
+        <button class="opt">Twig</button><button class="opt" data-right>Liquid</button><button class="opt">Blade</button>
+        <div class="why">Liquid.</div>
+      </div>
+      <div class="q">
+        <p>2. In Liquid, {{ product.title }} …</p>
+        <button class="opt">runs logic</button><button class="opt" data-right>outputs a value</button><button class="opt">defines settings</button>
+        <div class="why">Double braces output; {% %} is logic.</div>
+      </div>
+      <div class="q">
+        <p>3. Where are a Shopify section's editor settings defined?</p>
+        <button class="opt">config.yml</button><button class="opt" data-right>{% schema %} in the section</button><button class="opt">theme.json</button>
+        <div class="why">The schema tag defines settings and presets.</div>
+      </div>
+      <div class="q">
+        <p>4. Safest way to edit a live Shopify theme?</p>
+        <button class="opt">Edit code in the live theme</button><button class="opt" data-right>Duplicate it and work on the copy</button><button class="opt">Use an app</button>
+        <div class="why">Work on a duplicate and publish when ready.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>Create a free Shopify Partner account and a development store.</li>
+        <li>Open the default theme in the code editor (or with Shopify CLI) and find <code>layout/theme.liquid</code>, a JSON template and a section.</li>
+        <li>Duplicate the theme and add a small custom section with a heading setting, like the example.</li>
+        <li>Add the section to the home page in the theme editor.</li>
+        <li>Write a short comparison table of WordPress vs Shopify vs Webflow for your portfolio README.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://shopify.dev/docs/storefronts/themes/architecture">Shopify.dev – Theme architecture</a></li>
+        <li><a href="https://shopify.dev/docs/api/liquid">Shopify.dev – Liquid reference</a></li>
+        <li><a href="https://shopify.dev/docs/storefronts/themes/best-practices/templates-sections-blocks">Shopify.dev – Building with sections and blocks</a></li>
+        <li><a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/versions">Shopify Help – Theme architecture versions</a></li>
+        <li><a href="https://shopify.dev/docs/storefronts/themes/tools/cli">Shopify.dev – Shopify CLI for themes</a></li>
+        <li><a href="https://university.webflow.com/">Webflow University</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-27-design-systems.html">← Day 27: Design basics</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
