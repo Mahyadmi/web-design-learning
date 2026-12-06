@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 4: Hooks: actions and filters · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-04-hooks-actions-filters">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 4</p>
+      <h1>Hooks: actions and filters</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">WordPress</span><span class="badge">PHP</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>Hooks</strong> are how you change WordPress without editing core files. At set points, WordPress says "anyone want to join in?" and runs every function attached there.</p>
+      <p>An <strong>action</strong> lets you <em>do something</em> at that moment (add a script, send an email). A <strong>filter</strong> hands you a value, you change it and <strong>return</strong> it (a title, the excerpt length). Almost every theme and plugin is built from hooks.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: how a hook runs</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="how a hook runs">
+<defs><marker id="w4" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">You register a callback</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">add_action( &#x27;init&#x27;, &#x27;my_fn&#x27; );</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">or add_filter( &#x27;the_title&#x27;, ... );</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w4)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">WordPress keeps going</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">It loads plugins, the theme and</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">builds the page as normal.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w4)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">It reaches a hook point</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">do_action( &#x27;init&#x27; ) or</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">apply_filters( &#x27;the_title&#x27;, $t )</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w4)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Callbacks run in order</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Lowest priority number first.</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">Default priority is 10.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w4)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Action: just runs</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Echo, save, enqueue, send.</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">Nothing is returned.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w4)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Filter: returns a value</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">The changed value goes on to</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">the next callback, then the page.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Actions vs filters</h2>
+      <table>
+        <tr><th></th><th>Action</th><th>Filter</th></tr>
+        <tr><td>Purpose</td><td>Do something at a moment</td><td>Change a value</td></tr>
+        <tr><td>Register with</td><td><code>add_action()</code></td><td><code>add_filter()</code></td></tr>
+        <tr><td>Fired by</td><td><code>do_action()</code></td><td><code>apply_filters()</code></td></tr>
+        <tr><td>Must return?</td><td>No</td><td><strong>Yes</strong>, always</td></tr>
+        <tr><td>Side effects</td><td>Expected (output, database writes)</td><td>Avoid them; work only on the value</td></tr>
+      </table>
+<pre><code>add_action( string $hook_name, callable $callback,
+            int $priority = 10, int $accepted_args = 1 );
+add_filter( string $hook_name, callable $callback,
+            int $priority = 10, int $accepted_args = 1 );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>An action example</h2>
+<pre><code>// Load a stylesheet and script on the front end.
+add_action( 'wp_enqueue_scripts', 'acme_assets' );
+
+function acme_assets() {
+    wp_enqueue_style( 'acme', get_theme_file_uri( 'assets/acme.css' ), array(), '1.0' );
+    wp_enqueue_script( 'acme', get_theme_file_uri( 'assets/acme.js' ), array(), '1.0', true );
+}</code></pre>
+      <p class="small">The last <code>true</code> loads the script in the footer. Never hard-code <code>&lt;script&gt;</code> tags into header.php; enqueue them so caching and dependencies work.</p>
+    </section>
+
+    <section class="card">
+      <h2>A filter example</h2>
+<pre><code>// Shorter automatic excerpts: 25 words instead of the default 55.
+add_filter( 'excerpt_length', 'acme_excerpt_length' );
+
+function acme_excerpt_length( $length ) {
+    return 25;
+}
+
+// Two arguments: the title and the post ID.
+add_filter( 'the_title', 'acme_flag_drafts', 10, 2 );
+
+function acme_flag_drafts( $title, $post_id ) {
+    if ( 'draft' === get_post_status( $post_id ) ) {
+        $title = '[Draft] ' . $title;
+    }
+    return $title; // always return, even when unchanged
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Priority and arguments</h2>
+      <ul>
+        <li><strong>Priority</strong> decides order. Lower numbers run first. Use 20 or 99 to run after most others; use 5 to run early.</li>
+        <li><strong>Accepted args</strong> says how many values your callback receives. If a hook passes 2 and you need the second, you must set it to 2.</li>
+        <li>Callbacks with the same priority run in the order they were added.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Hooks you will use all the time</h2>
+      <table>
+        <tr><th>Hook</th><th>Type</th><th>Use it to</th></tr>
+        <tr><td><code>init</code></td><td>Action</td><td>Register post types, taxonomies, blocks, shortcodes</td></tr>
+        <tr><td><code>after_setup_theme</code></td><td>Action</td><td>Add theme support, register menus</td></tr>
+        <tr><td><code>wp_enqueue_scripts</code></td><td>Action</td><td>Load front-end CSS and JS</td></tr>
+        <tr><td><code>admin_enqueue_scripts</code></td><td>Action</td><td>Load admin CSS and JS</td></tr>
+        <tr><td><code>wp_head</code> / <code>wp_footer</code></td><td>Action</td><td>Print tags in the head or before &lt;/body&gt;</td></tr>
+        <tr><td><code>save_post</code></td><td>Action</td><td>Run code when a post is saved</td></tr>
+        <tr><td><code>pre_get_posts</code></td><td>Action</td><td>Change the main query (e.g. posts per page on an archive)</td></tr>
+        <tr><td><code>the_content</code></td><td>Filter</td><td>Change post content before it's shown</td></tr>
+        <tr><td><code>body_class</code></td><td>Filter</td><td>Add CSS classes to &lt;body&gt;</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Removing and creating hooks</h2>
+<pre><code>// Remove a callback: same hook, same function, same priority.
+remove_action( 'wp_head', 'wp_generator' );
+
+// Removing a parent theme's callback: wait until it has been added.
+add_action( 'after_setup_theme', function () {
+    remove_action( 'wp_footer', 'parent_footer_credit', 20 );
+}, 20 );
+
+// Your own hooks let others extend your code.
+do_action( 'acme_before_card', $post_id );
+$label = apply_filters( 'acme_card_label', 'Read more', $post_id );</code></pre>
+      <p class="small">Prefix your function and hook names (e.g. <code>acme_</code>) so they don't clash with WordPress or other plugins.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Change 'Read more' to 'Continue reading' everywhere"</h3>
+      <p><strong>Cause:</strong> the text comes from a filter such as <code>excerpt_more</code> or a theme-specific one. <strong>Fix:</strong> add a filter in a child theme or small plugin that returns the new text, instead of editing the theme's files.</p>
+      <h3>"Add Google Analytics without editing header.php"</h3>
+      <p><strong>Fix:</strong> hook a function on <code>wp_head</code> that prints the tag (or enqueue the script on <code>wp_enqueue_scripts</code>). It survives theme updates. Check cookie consent rules first.</p>
+      <h3>"Show 12 products per page on the shop archive, not 10"</h3>
+      <p><strong>Fix:</strong> use <code>pre_get_posts</code>, check <code>! is_admin() &amp;&amp; $query-&gt;is_main_query()</code> and the archive type, then <code>$query-&gt;set( 'posts_per_page', 12 )</code>. Don't run a second query in the template.</p>
+      <h3>"My remove_action does nothing"</h3>
+      <p><strong>Cause:</strong> it ran before the original <code>add_action</code>, or the priority doesn't match. <strong>Fix:</strong> remove it on a later hook (e.g. <code>after_setup_theme</code> or <code>init</code>) with the exact same priority.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Forgetting to <code>return</code> in a filter. The value becomes empty and titles or content vanish.</li>
+        <li>Echoing output inside a filter. It appears in the wrong place; return the string instead.</li>
+        <li>Leaving <code>$accepted_args</code> at 1 and then trying to use a second argument.</li>
+        <li>Changing every query in <code>pre_get_posts</code>, including admin screens. Check <code>is_admin()</code> and <code>is_main_query()</code>.</li>
+        <li>Using unprefixed function names like <code>add_scripts()</code>. They clash with other code and cause fatal errors.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Hook</dt><dd>A named point where WordPress lets your code run.</dd>
+        <dt>Action</dt><dd>A hook for doing something; callbacks return nothing.</dd>
+        <dt>Filter</dt><dd>A hook for changing a value; callbacks must return it.</dd>
+        <dt>Callback</dt><dd>The function you attach to a hook.</dd>
+        <dt>Priority</dt><dd>A number that sets the run order; lower runs first; default 10.</dd>
+        <dt>Accepted args</dt><dd>How many values the hook passes to your callback.</dd>
+        <dt>Enqueue</dt><dd>Registering a script or style so WordPress prints it correctly.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"Hooks are how I customise WordPress without touching core or parent theme files. Actions let me run code at a moment, like enqueueing assets on wp_enqueue_scripts. Filters let me change a value and return it, like the excerpt length. I always prefix my function names, return the value in filters, and check is_main_query() when I use pre_get_posts."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What's the difference between an action and a filter?</dt>
+        <dd>An action runs code at a point and returns nothing. A filter receives a value, changes it and must return it.</dd>
+        <dt>How do you load a script properly in WordPress?</dt>
+        <dd>Call wp_enqueue_script() inside a callback on the wp_enqueue_scripts hook, with dependencies and a version number, rather than hard-coding a script tag.</dd>
+        <dt>Why might remove_action not work?</dt>
+        <dd>It ran before the callback was added, or the hook name, function or priority doesn't match exactly.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. What is the default priority for add_action?</p>
+        <button class="opt">1</button><button class="opt" data-right>10</button><button class="opt">100</button>
+        <div class="why">The default is 10. Lower numbers run earlier.</div>
+      </div>
+      <div class="q">
+        <p>2. Your filter forgets to return. What happens?</p>
+        <button class="opt">Nothing changes</button><button class="opt" data-right>The value becomes null/empty</button><button class="opt">WordPress uses the original</button>
+        <div class="why">The returned value replaces the original, so returning nothing empties it.</div>
+      </div>
+      <div class="q">
+        <p>3. Which hook should load front-end CSS?</p>
+        <button class="opt">init</button><button class="opt" data-right>wp_enqueue_scripts</button><button class="opt">the_content</button>
+        <div class="why">Enqueue front-end styles and scripts on wp_enqueue_scripts.</div>
+      </div>
+      <div class="q">
+        <p>4. A hook passes 2 values but you only receive 1. Why?</p>
+        <button class="opt">Priority too low</button><button class="opt" data-right>accepted_args is still 1</button><button class="opt">Filters only pass one value</button>
+        <div class="why">Set the fourth argument of add_action/add_filter to 2.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP or WordPress Playground, open your child theme from Day 3 (or create one).</li>
+        <li>In its <code>functions.php</code>, add a filter on <code>excerpt_length</code> returning 20. Check a blog archive.</li>
+        <li>Add an action on <code>wp_footer</code> that echoes a small paragraph. Check it appears at the bottom.</li>
+        <li>Add a filter on <code>body_class</code> that adds <code>acme-site</code> to the array. Check the &lt;body&gt; tag with your browser's dev tools.</li>
+        <li>Install <strong>Query Monitor</strong> and open its <strong>Hooks &amp; Actions</strong> panel. Find your three callbacks and their priorities.</li>
+        <li>Commit the theme to GitHub with a comment above each hook explaining what it does.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/plugins/hooks/">Plugin Handbook – Hooks</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/add_action/">Code Reference – add_action()</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/add_filter/">Code Reference – add_filter()</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_script/">Code Reference – wp_enqueue_script()</a></li>
+        <li><a href="https://developer.wordpress.org/reference/hooks/pre_get_posts/">Code Reference – pre_get_posts</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-03-template-hierarchy.html">← Day 3: Template hierarchy</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
