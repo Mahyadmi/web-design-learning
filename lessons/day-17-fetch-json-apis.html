@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 17: fetch, JSON and third-party APIs · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-17-fetch-json-apis">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 17</p>
+      <h1>fetch, JSON and third-party APIs</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">JavaScript</span><span class="badge">APIs</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><code>fetch()</code> is the browser's built-in way to call an API. It returns a <strong>Promise</strong>; with <code>async</code>/<code>await</code> you write it like normal code. Most APIs send <strong>JSON</strong>, which <code>response.json()</code> turns into JavaScript objects.</p>
+      <p>Two rules matter in real projects: <strong>always handle errors</strong> (fetch doesn't throw on 404 or 500), and <strong>never put secret API keys in browser code</strong>. Call secret APIs from the server, for example a WordPress REST endpoint.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: calling an API safely</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="calling an API safely">
+<defs><marker id="w17" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">User action</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Search box submitted or</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">page loads a widget.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w17)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">fetch() the API</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">await fetch(url, options)</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">with method, headers, body.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w17)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Check response.ok</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">fetch only rejects on network</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">errors; 404/500 still resolve.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w17)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Parse JSON</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">const data = await res.json()</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">gives objects and arrays.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w17)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Render safely</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Build elements, use textContent;</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">show loading and empty states.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w17)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Handle failure</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">try/catch shows a friendly</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">message and logs the details.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>A GET request with proper error handling</h2>
+<pre><code>async function loadPosts() {
+    const list = document.querySelector( '#posts' );
+    list.setAttribute( 'aria-busy', 'true' );
+    try {
+        const res = await fetch( '/wp-json/wp/v2/posts?per_page=3' );
+        if ( ! res.ok ) {
+            throw new Error( `HTTP ${ res.status }` );
+        }
+        const posts = await res.json();
+        list.replaceChildren( ...posts.map( ( p ) =&gt; {
+            const li = document.createElement( 'li' );
+            const a = document.createElement( 'a' );
+            a.href = p.link;
+            a.textContent = p.title.rendered;
+            li.append( a );
+            return li;
+        } ) );
+    } catch ( err ) {
+        list.textContent = 'Sorry, posts could not be loaded.';
+        console.error( err );
+    } finally {
+        list.removeAttribute( 'aria-busy' );
+    }
+}
+loadPosts();</code></pre>
+      <p class="small">WordPress's <code>title.rendered</code> can contain HTML entities like <code>&amp;#8217;</code>; decode them or use <code>_fields</code> and a custom endpoint that returns plain text.</p>
+    </section>
+
+    <section class="card">
+      <h2>Sending data</h2>
+<pre><code>const res = await fetch( '/wp-json/acme/v1/enquiries', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'X-WP-Nonce': acmeSettings.nonce, // passed from PHP with wp_localize_script or wp_add_inline_script
+    },
+    body: JSON.stringify( { name: 'Sam', message: 'Hello' } ),
+} );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>JSON in one table</h2>
+      <table>
+        <tr><th>JSON</th><th>JavaScript</th></tr>
+        <tr><td><code>{ "name": "Sam" }</code></td><td>object</td></tr>
+        <tr><td><code>[1, 2, 3]</code></td><td>array</td></tr>
+        <tr><td><code>"text"</code>, <code>42</code>, <code>true</code>, <code>null</code></td><td>string, number, boolean, null</td></tr>
+        <tr><td>Keys must be in double quotes; no comments; no trailing commas</td><td><code>JSON.parse()</code> / <code>JSON.stringify()</code> convert</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>HTTP status codes to know</h2>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>200 / 201</td><td>OK / Created</td></tr>
+        <tr><td>204</td><td>OK, no content</td></tr>
+        <tr><td>301 / 302</td><td>Moved permanently / temporarily</td></tr>
+        <tr><td>400</td><td>Bad request (your data is wrong)</td></tr>
+        <tr><td>401 / 403</td><td>Not logged in / not allowed</td></tr>
+        <tr><td>404</td><td>Not found</td></tr>
+        <tr><td>429</td><td>Too many requests (rate limited)</td></tr>
+        <tr><td>500 / 503</td><td>Server error / unavailable</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Third-party APIs: CORS and keys</h2>
+      <ul>
+        <li><strong>CORS</strong>: a browser only lets your page read another domain's response if that server sends <code>Access-Control-Allow-Origin</code> allowing your site. A CORS error is fixed on the <em>server</em>, or by calling the API from your own backend.</li>
+        <li><strong>API keys</strong>: anything in front-end JavaScript is public. Keep secret keys on the server (e.g. in <code>wp-config.php</code> as a constant) and expose a small WordPress REST endpoint that calls the API with <code>wp_remote_get()</code>.</li>
+        <li><strong>Browser keys</strong> that are meant to be public (e.g. some map keys) should be restricted to your domain in the provider's console.</li>
+        <li><strong>Cache</strong> results with transients (<code>set_transient()</code>) to stay under rate limits and speed up pages.</li>
+      </ul>
+<pre><code>// Server side: call a weather API with a secret key, cache 30 minutes
+function acme_weather() {
+    $cached = get_transient( 'acme_weather' );
+    if ( false !== $cached ) {
+        return $cached;
+    }
+    $res = wp_remote_get( 'https://api.example.com/weather?city=Stoke&amp;key=' . ACME_WEATHER_KEY );
+    if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
+        return null;
+    }
+    $data = json_decode( wp_remote_retrieve_body( $res ), true );
+    set_transient( 'acme_weather', $data, 30 * MINUTE_IN_SECONDS );
+    return $data;
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Show live Google reviews / Instagram posts on the home page"</h3>
+      <p><strong>Fix:</strong> use the provider's official API from the server with the key in wp-config.php, cache with a transient, and output safely. Check the provider's terms for display rules.</p>
+      <h3>"Console says 'blocked by CORS policy'"</h3>
+      <p><strong>Cause:</strong> the API doesn't allow your domain. <strong>Fix:</strong> call it from your server (a WordPress endpoint) instead of the browser, or ask the API owner to allow your origin.</p>
+      <h3>"The store finder sometimes shows nothing"</h3>
+      <p><strong>Cause:</strong> code assumed success; a 429 or 500 produced no data. <strong>Fix:</strong> check <code>res.ok</code>, show an error message, retry later, and cache results.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Assuming <code>fetch</code> throws on 404/500. It doesn't; check <code>res.ok</code>.</li>
+        <li>Putting secret API keys in JavaScript or a public GitHub repo.</li>
+        <li>Rendering API data with <code>innerHTML</code>.</li>
+        <li>No loading or empty state, so users think the page is broken.</li>
+        <li>Calling a rate-limited API on every page view without caching.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>API</dt><dd>An interface that lets one program talk to another.</dd>
+        <dt>fetch()</dt><dd>The browser function for making HTTP requests.</dd>
+        <dt>Promise</dt><dd>An object for a value that will arrive later.</dd>
+        <dt>async / await</dt><dd>Syntax for writing promise-based code in a straight line.</dd>
+        <dt>JSON</dt><dd>A text format for data: objects, arrays, strings, numbers, booleans, null.</dd>
+        <dt>CORS</dt><dd>Browser rules about reading responses from other origins.</dd>
+        <dt>Transient</dt><dd>A cached value in WordPress with an expiry time.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I call APIs with fetch and async/await, always check response.ok and handle errors with a friendly message. Secret keys stay on the server: in WordPress I'd call the API with wp_remote_get, cache it in a transient and expose a small REST endpoint. I've built and consumed JSON APIs in my MSc, including FastAPI services in my dissertation project."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Does fetch reject on a 404?</dt>
+        <dd>No. It only rejects on network failure. You must check res.ok or res.status.</dd>
+        <dt>How do you fix a CORS error?</dt>
+        <dd>The API server must allow your origin. If you don't control it, call the API from your own server and have the browser call your endpoint.</dd>
+        <dt>Where should API keys live?</dt>
+        <dd>On the server, in environment variables or wp-config.php, never in front-end code or Git.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. fetch() returns…</p>
+        <button class="opt">JSON</button><button class="opt" data-right>A Promise</button><button class="opt">A string</button>
+        <div class="why">Await it to get a Response object.</div>
+      </div>
+      <div class="q">
+        <p>2. Which turns an object into JSON text?</p>
+        <button class="opt">JSON.parse()</button><button class="opt" data-right>JSON.stringify()</button><button class="opt">res.json()</button>
+        <div class="why">stringify converts to text; parse converts back.</div>
+      </div>
+      <div class="q">
+        <p>3. Status 401 means…</p>
+        <button class="opt">Not found</button><button class="opt" data-right>Not authenticated</button><button class="opt">Server error</button>
+        <div class="why">401 = not logged in or bad credentials; 403 = logged in but not allowed.</div>
+      </div>
+      <div class="q">
+        <p>4. A secret API key in front-end JS is…</p>
+        <button class="opt">Safe if minified</button><button class="opt" data-right>Public to anyone</button><button class="opt">Hidden by HTTPS</button>
+        <div class="why">Anyone can read it in DevTools.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>On your LocalWP site, add a small HTML block or template with <code>&lt;ul id="posts"&gt;</code> and the loadPosts() script from this lesson.</li>
+        <li>Break the URL on purpose and check your error message appears.</li>
+        <li>Pick a free public API with no key (for example a UK Police data or postcode lookup API) and display one result with fetch.</li>
+        <li>Write a server-side version with <code>wp_remote_get()</code> and a transient, exposed via a custom REST route from Day 9.</li>
+        <li>Open DevTools → Network and compare the first and second loads to see the cache working.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN – Using the Fetch API</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON">MDN – Working with JSON</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">MDN – CORS</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN – HTTP response status codes</a></li>
+        <li><a href="https://developer.wordpress.org/apis/making-http-requests/">WordPress Common APIs – HTTP API</a></li>
+        <li><a href="https://developer.wordpress.org/apis/transients/">WordPress Common APIs – Transients</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-16-js-dom-events.html">← Day 16: DOM and events</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
