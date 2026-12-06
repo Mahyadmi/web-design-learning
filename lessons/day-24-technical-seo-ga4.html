@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 24: Technical SEO and Google Analytics 4 · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-24-technical-seo-ga4">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 24</p>
+      <h1>Technical SEO and Google Analytics 4</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">SEO</span><span class="badge">Analytics</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>Technical SEO</strong> makes sure search engines can <strong>crawl</strong>, <strong>index</strong> and <strong>understand</strong> a site: clean URLs, titles and descriptions, a sitemap, sensible robots rules, canonical tags, structured data, speed and mobile-friendliness.</p>
+      <p><strong>Google Analytics 4 (GA4)</strong> measures what visitors do with <strong>events</strong>; the important ones are marked as <strong>key events</strong>. In the UK, analytics cookies normally need consent, so set up a cookie banner and Google's <strong>Consent Mode</strong>.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: from crawl to report</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="from crawl to report">
+<defs><marker id="w24" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Crawl</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Googlebot follows links and</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">the sitemap; robots.txt rules.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w24)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Index</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Page stored unless noindex,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">duplicate or low quality.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w24)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Understand</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Title, headings, structured</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">data and internal links.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w24)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Rank and show</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Search result with title,</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">description and rich results.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w24)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Visit + consent</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Banner asks; Consent Mode</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">tells Google tags what&#x27;s allowed.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w24)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Measure</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">GA4 events and key events;</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">Search Console for search data.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Technical SEO checklist</h2>
+      <table>
+        <tr><th>Item</th><th>WordPress how-to</th></tr>
+        <tr><td>Indexing allowed</td><td>Settings → Reading: "Discourage search engines" <strong>unticked</strong> on live.</td></tr>
+        <tr><td>Clean URLs</td><td>Settings → Permalinks: Post name. Set up 301 redirects when URLs change.</td></tr>
+        <tr><td>Title and meta description</td><td>Unique per page; set with an SEO plugin (Yoast, Rank Math, The SEO Framework) or the theme.</td></tr>
+        <tr><td>XML sitemap</td><td>Core makes <code>/wp-sitemap.xml</code>; SEO plugins replace it. Submit in Search Console.</td></tr>
+        <tr><td>robots.txt</td><td>Don't block CSS/JS or pages you want indexed. Add a <code>Sitemap:</code> line.</td></tr>
+        <tr><td>Canonical tags</td><td>One preferred URL for duplicate versions (WordPress adds them on single posts and pages).</td></tr>
+        <tr><td>HTTPS and one domain</td><td>Redirect http and www/non-www to one version.</td></tr>
+        <tr><td>Headings and links</td><td>One h1, descriptive internal links, no broken links.</td></tr>
+        <tr><td>Images</td><td>Descriptive file names and alt text.</td></tr>
+        <tr><td>Speed and mobile</td><td>Day 13 and Day 23.</td></tr>
+        <tr><td>Structured data</td><td>JSON-LD for organisation, local business, products, articles, FAQs.</td></tr>
+      </table>
+<pre><code># robots.txt
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://example.com/wp-sitemap.xml</code></pre>
+      <p class="small">robots.txt stops <em>crawling</em>, not indexing. To keep a page out of results, use a <code>noindex</code> meta tag and let it be crawled. Sitemaps can hold up to 50,000 URLs or 50 MB; Google ignores <code>priority</code> and <code>changefreq</code> and only trusts accurate <code>lastmod</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Structured data (JSON-LD)</h2>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Acme Plumbing",
+  "url": "https://example.com",
+  "telephone": "+44 1782 000000",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Stoke-on-Trent",
+    "postalCode": "ST1 1HP",
+    "addressCountry": "GB"
+  }
+}
+&lt;/script&gt;</code></pre>
+      <p class="small">Test with Google's Rich Results Test. Only mark up content that's visible on the page.</p>
+    </section>
+
+    <section class="card">
+      <h2>Google Search Console</h2>
+      <ul>
+        <li>Verify the domain (DNS record is best), submit the sitemap.</li>
+        <li><strong>Pages</strong> report: why URLs aren't indexed. <strong>URL Inspection</strong>: test one URL and request indexing.</li>
+        <li><strong>Performance</strong>: queries, clicks, impressions and position.</li>
+        <li><strong>Core Web Vitals</strong> and security/manual action reports.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>GA4 basics</h2>
+      <table>
+        <tr><th>Concept</th><th>Meaning</th></tr>
+        <tr><td>Property and data stream</td><td>The GA4 account for a site; the web stream gives a Measurement ID (G-XXXX).</td></tr>
+        <tr><td>Events</td><td>Everything is an event: <code>page_view</code>, <code>scroll</code>, <code>click</code>, <code>form_submit</code>, custom ones.</td></tr>
+        <tr><td>Enhanced measurement</td><td>Automatic events like scrolls, outbound clicks, site search, file downloads.</td></tr>
+        <tr><td>Key events</td><td>Events that matter to the business (formerly "conversions"): e.g. <code>generate_lead</code>, <code>purchase</code>. Marked in Admin → Key events.</td></tr>
+        <tr><td>Google Tag Manager</td><td>Manage tags and triggers without editing code each time.</td></tr>
+      </table>
+<pre><code>// Consent Mode defaults: must run before the Google tag config
+gtag( 'consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+} );
+// After the user accepts analytics in your banner:
+gtag( 'consent', 'update', { analytics_storage: 'granted' } );
+
+// A custom event when an enquiry form is sent
+gtag( 'event', 'generate_lead', { form_name: 'contact' } );</code></pre>
+      <p class="small">UK PECR rules mean non-essential cookies such as analytics normally need consent. The ICO is updating its guidance after the Data (Use and Access) Act 2025, so check its current cookie guidance for each project.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Our new site has vanished from Google"</h3>
+      <p><strong>Cause:</strong> often "Discourage search engines" left on from staging, or missing redirects from old URLs. <strong>Fix:</strong> untick it, add 301 redirects old → new, submit the sitemap and use URL Inspection.</p>
+      <h3>"We want to know how many enquiries come from the website"</h3>
+      <p><strong>Fix:</strong> send a <code>generate_lead</code> event on successful form submission (thank-you page or JS event), mark it as a key event in GA4, and check it in DebugView.</p>
+      <h3>"Analytics shows far fewer visitors since we added a cookie banner"</h3>
+      <p><strong>Explain:</strong> people who decline aren't tracked. Consent Mode (advanced) can model some gaps. It's the legal cost of compliance.</p>
+      <h3>"Show our star ratings in Google"</h3>
+      <p><strong>Fix:</strong> valid Product or LocalBusiness review markup only where reviews are on the page and allowed by Google's rules; test with the Rich Results Test. Rich results aren't guaranteed.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Blocking a page in robots.txt and expecting it to be removed from Google.</li>
+        <li>Duplicate titles like "Home" on many pages.</li>
+        <li>Changing URLs without 301 redirects.</li>
+        <li>Loading GA4 before consent, or twice (theme and plugin).</li>
+        <li>Marking every event as a key event, so reports are meaningless.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Crawling</dt><dd>Search engines fetching pages by following links.</dd>
+        <dt>Indexing</dt><dd>Storing a page so it can appear in results.</dd>
+        <dt>Canonical</dt><dd>The preferred URL among duplicates.</dd>
+        <dt>301 redirect</dt><dd>A permanent redirect that passes ranking signals.</dd>
+        <dt>Structured data</dt><dd>Machine-readable info about a page, usually JSON-LD with schema.org.</dd>
+        <dt>Key event</dt><dd>A GA4 event marked as important to the business.</dd>
+        <dt>Consent Mode</dt><dd>Google's way for tags to respect the user's cookie choices.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"For technical SEO I check indexing settings, clean permalinks, unique titles and descriptions, the sitemap in Search Console, redirects, canonicals and structured data, and I use Search Console to find indexing problems. For GA4 I set up key events like form leads with a consent banner and Consent Mode, because UK rules require consent for analytics cookies. I built and looked after company websites in my previous role, so I've seen how small technical mistakes affect visibility."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>robots.txt vs noindex?</dt>
+        <dd>robots.txt controls crawling; noindex controls indexing. To keep a page out of results, allow crawling and add noindex.</dd>
+        <dt>How do you migrate a site without losing rankings?</dt>
+        <dd>Map old URLs to new, 301-redirect each, keep content and titles, update internal links, submit the new sitemap and monitor Search Console.</dd>
+        <dt>How would you track form submissions in GA4?</dt>
+        <dd>Fire an event (e.g. generate_lead) on success via gtag or Tag Manager, mark it as a key event, test in DebugView, and respect consent.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. WordPress's built-in sitemap is at…</p>
+        <button class="opt">/sitemap.html</button><button class="opt" data-right>/wp-sitemap.xml</button><button class="opt">/feed/</button>
+        <div class="why">Core generates /wp-sitemap.xml (since 5.5).</div>
+      </div>
+      <div class="q">
+        <p>2. Does Google use the sitemap priority tag?</p>
+        <button class="opt">Yes, strongly</button><button class="opt" data-right>No, it ignores it</button><button class="opt">Only for products</button>
+        <div class="why">Google ignores priority and changefreq.</div>
+      </div>
+      <div class="q">
+        <p>3. In GA4, important actions are called…</p>
+        <button class="opt">Goals</button><button class="opt" data-right>Key events</button><button class="opt">Hits</button>
+        <div class="why">Key events, previously called conversions.</div>
+      </div>
+      <div class="q">
+        <p>4. Consent Mode defaults must run…</p>
+        <button class="opt">After the page loads</button><button class="opt" data-right>Before the Google tag config/events</button><button class="opt">Only on the thank-you page</button>
+        <div class="why">Order matters; defaults come first.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>On your LocalWP site, open <code>/wp-sitemap.xml</code> and <code>/robots.txt</code> and read them.</li>
+        <li>Install an SEO plugin, set a title and description for two pages, and view the page source to see the tags.</li>
+        <li>Add the LocalBusiness JSON-LD from this lesson to a test page and run it through the Rich Results Test (code mode).</li>
+        <li>Create a free GA4 property and add it to your GitHub Pages portfolio with a simple consent banner and Consent Mode defaults.</li>
+        <li>Fire a test event and see it in GA4 DebugView. Add your portfolio to Search Console and submit a sitemap.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central – SEO starter guide</a></li>
+        <li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">Google Search Central – Build and submit a sitemap</a></li>
+        <li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google Search Central – Introduction to robots.txt</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google Search Central – Structured data</a></li>
+        <li><a href="https://support.google.com/analytics/answer/13965727">Google Analytics Help – About key events</a></li>
+        <li><a href="https://developers.google.com/tag-platform/security/guides/consent">Google Tag Platform – Set up consent mode</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/">ICO – Cookies and similar technologies</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-23-speed-core-web-vitals.html">← Day 23: Speed</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
