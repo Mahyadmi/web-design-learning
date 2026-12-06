@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 8: Building a custom block · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-08-custom-blocks">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 8</p>
+      <h1>Building a custom block</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">JavaScript</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Blocks are the building pieces of the editor. A custom block is a plugin with a <strong>block.json</strong> file (its metadata), some <strong>JavaScript/React</strong> for the editor, and either saved HTML (a <strong>static</strong> block) or a PHP render file (a <strong>dynamic</strong> block).</p>
+      <p>You don't set up the build yourself: <code>npx @wordpress/create-block</code> scaffolds the plugin, and <code>npm run start</code> / <code>npm run build</code> compile it. The skills are the same as normal React, plus a few WordPress components.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: from scaffold to block</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="from scaffold to block">
+<defs><marker id="w8" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Scaffold</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">npx @wordpress/create-block@latest</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">creates a ready plugin.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w8)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">block.json</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Name, title, attributes and</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">which files to load.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w8)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">edit.js</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">React code for the editor:</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">what the author sees and edits.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w8)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">save.js or render.php</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Static: HTML saved in content.</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">Dynamic: PHP builds it each view.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w8)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Build</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">npm run start (watch) or</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">npm run build (production).</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w8)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Register on init</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">PHP reads build/ and registers</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">the block; it&#x27;s in the inserter.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Scaffold a block</h2>
+<pre><code># In wp-content/plugins (Node.js and npm installed)
+npx @wordpress/create-block@latest acme-callout
+cd acme-callout
+npm run start     # rebuilds every time you save
+# later:
+npm run build     # optimised files for production</code></pre>
+      <p>You need Node.js 22.13 or newer. Add <code>--variant=dynamic</code> to get a <code>render.php</code> instead of <code>save.js</code>. Then activate the new plugin.</p>
+      <table>
+        <tr><th>File</th><th>Role</th></tr>
+        <tr><td><code>src/block.json</code></td><td>The block's metadata. The single source of truth.</td></tr>
+        <tr><td><code>src/index.js</code></td><td>Calls <code>registerBlockType()</code> with edit and save.</td></tr>
+        <tr><td><code>src/edit.js</code> (or <code>.jsx</code>)</td><td>The editor view (a React component).</td></tr>
+        <tr><td><code>src/save.js</code> (or <code>.jsx</code>)</td><td>Static blocks: the HTML stored in post content.</td></tr>
+        <tr><td><code>src/render.php</code></td><td>Dynamic blocks: PHP that outputs the HTML on each view.</td></tr>
+        <tr><td><code>src/style.scss</code> / <code>editor.scss</code></td><td>Front-end and editor styles.</td></tr>
+        <tr><td><code>build/</code></td><td>Compiled output that WordPress actually loads.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>block.json</h2>
+<pre><code>{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acme/callout",
+  "title": "Callout",
+  "category": "text",
+  "icon": "megaphone",
+  "attributes": {
+    "message": { "type": "string", "source": "html", "selector": "p" }
+  },
+  "supports": { "color": { "background": true, "text": true }, "spacing": { "padding": true } },
+  "textdomain": "acme-callout",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}</code></pre>
+      <ul>
+        <li><strong>name</strong> is <code>namespace/block-name</code> and must match the JavaScript registration.</li>
+        <li><strong>attributes</strong> are the block's data. Here the message is read from the saved <code>&lt;p&gt;</code>.</li>
+        <li><strong>supports</strong> switches on core controls (colour, spacing, typography) for free, and they follow theme.json presets.</li>
+        <li>A dynamic block adds <code>"render": "file:./render.php"</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>edit and save</h2>
+<pre><code>// edit.js
+import { useBlockProps, RichText } from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+
+export default function Edit( { attributes, setAttributes } ) {
+    return (
+        &lt;div { ...useBlockProps() }&gt;
+            &lt;RichText
+                tagName="p"
+                value={ attributes.message }
+                onChange={ ( message ) =&gt; setAttributes( { message } ) }
+                placeholder={ __( 'Write your callout…', 'acme-callout' ) }
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+
+// save.js
+import { useBlockProps, RichText } from '@wordpress/block-editor';
+
+export default function save( { attributes } ) {
+    return (
+        &lt;div { ...useBlockProps.save() }&gt;
+            &lt;RichText.Content tagName="p" value={ attributes.message } /&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+      <p class="small"><code>useBlockProps()</code> adds the wrapper's class names and the styles from <code>supports</code>. Settings that aren't inline usually go in the sidebar with <code>InspectorControls</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Static vs dynamic</h2>
+      <table>
+        <tr><th></th><th>Static</th><th>Dynamic</th></tr>
+        <tr><td>Output made by</td><td><code>save.js</code>, stored in post content</td><td><code>render.php</code>, on every page view</td></tr>
+        <tr><td>Good for</td><td>Content the author writes: callouts, cards</td><td>Live data: latest posts, prices, a date</td></tr>
+        <tr><td>Changing markup later</td><td>Old posts show "unexpected content" unless you add a <strong>deprecation</strong></td><td>Just change the PHP; every page updates</td></tr>
+      </table>
+<pre><code>&lt;?php // render.php ($attributes, $content and $block are available)
+?&gt;
+&lt;p &lt;?php echo get_block_wrapper_attributes(); ?&gt;&gt;
+    &lt;?php echo esc_html( '© ' . gmdate( 'Y' ) ); ?&gt;
+&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Registering in PHP</h2>
+<pre><code>// One block, works on older versions too.
+add_action( 'init', function () {
+    register_block_type( __DIR__ . '/build' );
+} );
+
+// Several blocks, WordPress 6.8+: one call using the generated manifest.
+add_action( 'init', function () {
+    wp_register_block_types_from_metadata_collection(
+        __DIR__ . '/build',
+        __DIR__ . '/build/blocks-manifest.php'
+    );
+} );</code></pre>
+      <p class="small">Point at <code>build/</code>, not <code>src/</code>: the build copies block.json there. Newer scaffolds already include this code.</p>
+    </section>
+
+    <section class="card">
+      <h2>Before writing a block, check the alternatives</h2>
+      <table>
+        <tr><th>Need</th><th>Often enough</th></tr>
+        <tr><td>A reusable layout of existing blocks</td><td>A <strong>pattern</strong> (no JavaScript)</td></tr>
+        <tr><td>A different look for a core block</td><td>A <strong>block style</strong> or theme.json</td></tr>
+        <tr><td>A core block with preset settings</td><td>A <strong>block variation</strong></td></tr>
+        <tr><td>Show a custom field</td><td><strong>Block Bindings</strong> (Day 5)</td></tr>
+        <tr><td>New behaviour or data</td><td>A custom block</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"We want a branded 'Top tip' box our editors can drop into posts"</h3>
+      <p><strong>Fix:</strong> a static callout block with RichText, colour support limited to the brand palette, and a default style. Editors insert it like any core block.</p>
+      <h3>"Our block shows 'This block contains unexpected or invalid content'"</h3>
+      <p><strong>Cause:</strong> the <code>save()</code> output changed after posts were saved. <strong>Fix:</strong> add a <code>deprecated</code> entry with the old save function so old content migrates, or make the block dynamic.</p>
+      <h3>"Show the next three events on the home page"</h3>
+      <p><strong>Fix:</strong> a dynamic block whose <code>render.php</code> runs a <code>WP_Query</code> for <code>acme_event</code>. It's always up to date. (Check first whether a Query Loop block is enough.)</p>
+      <h3>"My block isn't in the inserter"</h3>
+      <p><strong>Cause:</strong> the plugin isn't active, <code>npm run build</code> wasn't run, or registration points at <code>src/</code>. <strong>Fix:</strong> build, register <code>build/</code> on <code>init</code>, and check the browser console for JS errors.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Changing <code>save()</code> markup without a deprecation, which breaks existing posts.</li>
+        <li>Committing <code>node_modules/</code> to Git. Commit <code>src/</code>, <code>package.json</code> and (for a plugin release) <code>build/</code>.</li>
+        <li>Rebuilding colour and spacing controls by hand instead of using <code>supports</code>.</li>
+        <li>Forgetting to escape attributes in <code>render.php</code>.</li>
+        <li>Writing a custom block when a pattern or block style would do. More code means more upkeep.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>block.json</dt><dd>The block's metadata file: name, attributes, supports and assets.</dd>
+        <dt>Attribute</dt><dd>A piece of data a block stores, like its message or a colour.</dd>
+        <dt>Static block</dt><dd>A block whose HTML is saved in post content by save().</dd>
+        <dt>Dynamic block</dt><dd>A block rendered by PHP each time the page loads.</dd>
+        <dt>useBlockProps</dt><dd>A hook that adds the block wrapper's classes and styles.</dd>
+        <dt>Deprecation</dt><dd>An old version of save() kept so older content still validates.</dd>
+        <dt>@wordpress/scripts</dt><dd>The build tool (webpack and Babel) behind npm run start/build.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"A custom block is a plugin with block.json as the source of truth, React for the editor, and either a save function or a PHP render file. I scaffold with create-block, use supports so colours and spacing follow the theme's presets, and choose dynamic rendering when the content must stay up to date. I've used JavaScript and React-style components in my MSc web and mobile module, and I'm building practice blocks to add to my GitHub."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Static or dynamic block: how do you choose?</dt>
+        <dd>Static when the author writes the content and it rarely changes; dynamic when it shows live data or the markup may change, because PHP renders it on every view.</dd>
+        <dt>What does block.json do?</dt>
+        <dd>It defines the block's name, attributes, supports and asset files in one place, so PHP and JavaScript register the same block and WordPress can load assets only when needed.</dd>
+        <dt>What causes 'invalid content' errors?</dt>
+        <dd>The saved HTML no longer matches what save() produces. Fix it with a deprecation or by making the block dynamic.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which command scaffolds a new block plugin?</p>
+        <button class="opt">npm init block</button><button class="opt" data-right>npx @wordpress/create-block@latest</button><button class="opt">wp block new</button>
+        <div class="why">create-block generates the whole plugin with the build set up.</div>
+      </div>
+      <div class="q">
+        <p>2. Where does a dynamic block's HTML come from?</p>
+        <button class="opt">save.js</button><button class="opt" data-right>render.php on each view</button><button class="opt">theme.json</button>
+        <div class="why">Dynamic blocks render on the server each time.</div>
+      </div>
+      <div class="q">
+        <p>3. What's the current block.json apiVersion used by create-block?</p>
+        <button class="opt">1</button><button class="opt">2</button><button class="opt" data-right>3</button>
+        <div class="why">New blocks use apiVersion 3.</div>
+      </div>
+      <div class="q">
+        <p>4. register_block_type() should point to…</p>
+        <button class="opt">src/</button><button class="opt" data-right>build/</button><button class="opt">node_modules/</button>
+        <div class="why">The build step puts the compiled files and block.json in build/.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>Install Node.js (version 22.13 or newer). In LocalWP, open the site shell and go to <code>wp-content/plugins</code>.</li>
+        <li>Run <code>npx @wordpress/create-block@latest acme-callout</code>, then <code>cd acme-callout</code> and <code>npm run start</code>.</li>
+        <li>Activate the plugin, insert the block in a post, and see the scaffolded text.</li>
+        <li>Change <code>edit.js</code> and <code>save.js</code> to use RichText as in this lesson. Add <code>color</code> and <code>spacing</code> to <code>supports</code>.</li>
+        <li>Save a post, then change the save markup. See the invalid-content warning, then undo it (or add a deprecation).</li>
+        <li>Run <code>npm run build</code> and push the plugin (without node_modules) to GitHub.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/block-editor/getting-started/tutorial/">Block Editor Handbook – Tutorial: build your first block</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/getting-started/fundamentals/registration-of-a-block/">Block Editor Handbook – Registration of a block</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/">Block Editor Handbook – Metadata in block.json</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/packages/packages-create-block/">Block Editor Handbook – create-block package</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/block-api/block-deprecation/">Block Editor Handbook – Deprecation</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-07-build-a-plugin.html">← Day 7: Your first plugin</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
