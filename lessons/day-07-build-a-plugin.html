@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 7: Building your first plugin · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-07-build-a-plugin">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 7</p>
+      <h1>Building your first plugin</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">Plugins</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A plugin is just a PHP file (or folder) in <code>wp-content/plugins/</code> with a <strong>header comment</strong>. The only required line is <code>Plugin Name</code>. From there you use hooks to add features.</p>
+      <p>Good plugins are <strong>prefixed</strong>, <strong>secure</strong> (check capabilities, use nonces, sanitise input, escape output), clean up after themselves, and keep settings in the <strong>Options API</strong>. Rule of thumb: design goes in the theme, features go in a plugin.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a plugin's life</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a plugin&#x27;s life">
+<defs><marker id="w7" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Create the folder</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">wp-content/plugins/acme-notice/</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">with acme-notice.php inside.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w7)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Add the header</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Plugin Name is the only</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">required field.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w7)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Activate</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">register_activation_hook runs</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">once: set options, flush rules.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w7)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Hooks do the work</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Actions and filters add</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">features on every request.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w7)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Deactivate</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">register_deactivation_hook:</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">pause, but keep data.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w7)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Uninstall</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">uninstall.php removes the</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">plugin&#x27;s options and data.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The plugin header</h2>
+<pre><code>&lt;?php
+/**
+ * Plugin Name:       Acme Notice
+ * Description:       Shows a site-wide notice bar.
+ * Version:           1.0.0
+ * Requires at least: 6.5
+ * Requires PHP:      8.1
+ * Author:            Mahyad Mirzabagheri
+ * License:           GPLv2 or later
+ * Text Domain:       acme-notice
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // stop direct access to the file
+}</code></pre>
+      <table>
+        <tr><th>Field</th><th>Meaning</th></tr>
+        <tr><td>Plugin Name</td><td>The only required field.</td></tr>
+        <tr><td>Requires at least / Requires PHP</td><td>WordPress won't activate the plugin on older versions.</td></tr>
+        <tr><td>Requires Plugins</td><td>Comma-separated WordPress.org slugs it depends on, e.g. <code>woocommerce</code>.</td></tr>
+        <tr><td>Text Domain</td><td>The ID used for translations; usually the folder name.</td></tr>
+        <tr><td>Update URI</td><td>Stops a private plugin being overwritten by a WordPress.org plugin with a similar name.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>A sensible folder layout</h2>
+<pre><code>acme-notice/
+├── acme-notice.php      main file: header, constants, hooks
+├── includes/            PHP classes and functions
+├── assets/              CSS, JS, images
+├── languages/           translation files
+├── uninstall.php        clean-up when deleted
+└── readme.txt           needed only for WordPress.org</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>The feature: a notice bar with a setting</h2>
+<pre><code>// 1. Show the notice on the front end.
+add_action( 'wp_body_open', 'acme_notice_render' );
+
+function acme_notice_render() {
+    $text = get_option( 'acme_notice_text', '' );
+    if ( '' === $text ) {
+        return;
+    }
+    echo '&lt;div class="acme-notice"&gt;' . esc_html( $text ) . '&lt;/div&gt;';
+}
+
+// 2. Register the setting (sanitised on save).
+add_action( 'admin_init', function () {
+    register_setting( 'acme_notice', 'acme_notice_text', array(
+        'type'              =&gt; 'string',
+        'sanitize_callback' =&gt; 'sanitize_text_field',
+        'default'           =&gt; '',
+    ) );
+} );
+
+// 3. Add a page under Settings.
+add_action( 'admin_menu', function () {
+    add_options_page( 'Acme Notice', 'Acme Notice', 'manage_options',
+        'acme-notice', 'acme_notice_page' );
+} );
+
+function acme_notice_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    ?&gt;
+    &lt;div class="wrap"&gt;
+      &lt;h1&gt;Acme Notice&lt;/h1&gt;
+      &lt;form method="post" action="options.php"&gt;
+        &lt;?php settings_fields( 'acme_notice' ); // adds the nonce ?&gt;
+        &lt;input type="text" name="acme_notice_text" class="regular-text"
+          value="&lt;?php echo esc_attr( get_option( 'acme_notice_text' ) ); ?&gt;"&gt;
+        &lt;?php submit_button(); ?&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    &lt;?php
+}</code></pre>
+      <p class="small"><code>wp_body_open</code> fires just after the &lt;body&gt; tag in themes that support it (all default themes do). The Settings API handles saving, the nonce and the sanitising for you.</p>
+    </section>
+
+    <section class="card">
+      <h2>Security checklist for every plugin</h2>
+      <table>
+        <tr><th>Check</th><th>How</th></tr>
+        <tr><td>Can this user do it?</td><td><code>current_user_can( 'manage_options' )</code> (or a more specific capability)</td></tr>
+        <tr><td>Did the request come from our form?</td><td>Nonce: <code>wp_nonce_field()</code> in the form, <code>check_admin_referer()</code> or <code>wp_verify_nonce()</code> on save</td></tr>
+        <tr><td>Is the input clean?</td><td><code>sanitize_text_field()</code>, <code>absint()</code>, <code>sanitize_email()</code>…</td></tr>
+        <tr><td>Is the output safe?</td><td><code>esc_html()</code>, <code>esc_attr()</code>, <code>esc_url()</code>, as late as possible</td></tr>
+        <tr><td>Is SQL safe?</td><td><code>$wpdb-&gt;prepare()</code> for any custom query</td></tr>
+        <tr><td>Direct file access?</td><td><code>defined( 'ABSPATH' ) || exit;</code> at the top</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Activation, deactivation, uninstall</h2>
+<pre><code>register_activation_hook( __FILE__, 'acme_notice_activate' );
+function acme_notice_activate() {
+    add_option( 'acme_notice_text', '' );
+}
+
+register_deactivation_hook( __FILE__, 'acme_notice_deactivate' );
+function acme_notice_deactivate() {
+    // Clear scheduled events, flush rewrite rules. Keep user data.
+}
+
+// uninstall.php (runs only when the user deletes the plugin)
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+    exit;
+}
+delete_option( 'acme_notice_text' );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Plugin or theme?</h2>
+      <table>
+        <tr><th>Put it in a plugin</th><th>Put it in the theme</th></tr>
+        <tr><td>Custom post types, shortcodes, integrations, settings, tracking code</td><td>Layout, templates, colours, fonts, theme support</td></tr>
+        <tr><td>Anything the client still needs after a redesign</td><td>Anything that only matters for this design</td></tr>
+      </table>
+      <p class="small">A <strong>must-use plugin</strong> (a PHP file in <code>wp-content/mu-plugins/</code>) loads automatically and can't be deactivated from the dashboard; agencies use it for site-critical code.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Add a banner for our Christmas closing dates that we can edit ourselves"</h3>
+      <p><strong>Fix:</strong> the notice-bar plugin from this lesson: a Settings page with one sanitised option, shown on <code>wp_body_open</code>. The client edits the text; no code changes.</p>
+      <h3>"Our snippets disappeared when we changed theme"</h3>
+      <p><strong>Cause:</strong> functional code (tracking, shortcodes) lived in the theme's functions.php. <strong>Fix:</strong> move it into a small site plugin or mu-plugin so it's independent of the design.</p>
+      <h3>"Deleting your plugin left junk in the database"</h3>
+      <p><strong>Cause:</strong> no uninstall routine. <strong>Fix:</strong> add <code>uninstall.php</code> that deletes the plugin's options, custom tables and transients (and only those).</p>
+      <h3>"A security scanner flagged our custom plugin"</h3>
+      <p><strong>Cause:</strong> a form that saves without a nonce or capability check, or output without escaping. <strong>Fix:</strong> add <code>current_user_can()</code>, a nonce, sanitising and escaping as in the checklist.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Deleting user data on <em>deactivation</em>. Deactivate should pause; only uninstall should clean up.</li>
+        <li>Saving form data with no nonce or capability check (CSRF and privilege problems).</li>
+        <li>Loading the plugin's CSS and JS on every admin page instead of only on its own screen.</li>
+        <li>One big file with unprefixed functions. Use a prefix or namespace and split into includes.</li>
+        <li>Storing many small options separately. Group related settings into one array option.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Plugin header</dt><dd>The comment block at the top of the main plugin file.</dd>
+        <dt>Options API</dt><dd>get_option(), update_option() and friends for storing settings.</dd>
+        <dt>Settings API</dt><dd>register_setting() and settings_fields(), which handle saving forms safely.</dd>
+        <dt>Nonce</dt><dd>A short-lived token that proves a request came from your form.</dd>
+        <dt>Capability</dt><dd>A permission such as manage_options or edit_posts.</dd>
+        <dt>Activation hook</dt><dd>Code that runs once when the plugin is activated.</dd>
+        <dt>Must-use plugin</dt><dd>A plugin in mu-plugins/ that always loads and can't be deactivated.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I keep features out of the theme and put them in small, focused plugins, so they survive a redesign. A plugin of mine has a proper header, prefixed functions, a settings page built with the Settings API, and an uninstall routine. Every form checks the user's capability and a nonce, sanitises input and escapes output. I'm building small practice plugins like a notice bar on GitHub to show this."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What's the only required field in a plugin header?</dt>
+        <dd>Plugin Name. Others, like Version, Requires PHP and Text Domain, are strongly recommended.</dd>
+        <dt>What is a nonce and why use one?</dt>
+        <dd>A token tied to the user, action and time that proves the request came from your form. It protects against CSRF. Always pair it with a capability check.</dd>
+        <dt>Deactivation vs uninstall?</dt>
+        <dd>Deactivation pauses the plugin and should keep data. Uninstall (uninstall.php or register_uninstall_hook) runs when it's deleted and removes its data.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which header field is required?</p>
+        <button class="opt">Version</button><button class="opt" data-right>Plugin Name</button><button class="opt">Author</button>
+        <div class="why">Plugin Name is the only required field.</div>
+      </div>
+      <div class="q">
+        <p>2. Where should you delete a plugin's options?</p>
+        <button class="opt">Deactivation hook</button><button class="opt" data-right>uninstall.php</button><button class="opt">On every page load</button>
+        <div class="why">Only remove data when the user deletes the plugin.</div>
+      </div>
+      <div class="q">
+        <p>3. What does settings_fields() add to a form?</p>
+        <button class="opt">A submit button</button><button class="opt" data-right>The option group and a nonce</button><button class="opt">A capability check</button>
+        <div class="why">It outputs hidden fields, including the nonce, for the Settings API.</div>
+      </div>
+      <div class="q">
+        <p>4. What should run before saving admin form data?</p>
+        <button class="opt">esc_html()</button><button class="opt" data-right>current_user_can() and a nonce check</button><button class="opt">flush_rewrite_rules()</button>
+        <div class="why">Check permission and the nonce first; then sanitise.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP or WordPress Playground, create <code>wp-content/plugins/acme-notice/acme-notice.php</code> with the header from this lesson.</li>
+        <li>Add the notice-bar code. Activate the plugin and set a message under Settings → Acme Notice.</li>
+        <li>Add a small CSS file in <code>assets/</code> and enqueue it on <code>wp_enqueue_scripts</code> only when the notice has text.</li>
+        <li>Add <code>uninstall.php</code>. Delete the plugin and check (e.g. with WP-CLI <code>wp option get acme_notice_text</code>, or a database tool in LocalWP) that the option is gone.</li>
+        <li>Install the free <strong>Plugin Check</strong> plugin and run it on your plugin. Fix what it reports.</li>
+        <li>Push it to GitHub with a README and screenshot.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/plugins/plugin-basics/header-requirements/">Plugin Handbook – Header requirements</a></li>
+        <li><a href="https://developer.wordpress.org/plugins/plugin-basics/best-practices/">Plugin Handbook – Best practices</a></li>
+        <li><a href="https://developer.wordpress.org/plugins/plugin-basics/activation-deactivation-hooks/">Plugin Handbook – Activation / deactivation hooks</a></li>
+        <li><a href="https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/">Plugin Handbook – Uninstall methods</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/">Common APIs Handbook – Security</a></li>
+        <li><a href="https://developer.wordpress.org/plugins/settings/settings-api/">Plugin Handbook – Settings API</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-06-php-essentials.html">← Day 6: PHP essentials</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
