@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 26: UX basics and wireframing in Figma · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-26-ux-wireframes-figma">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 26</p>
+      <h1>UX basics and wireframing in Figma</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">UX</span><span class="badge">Figma</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>UX</strong> (user experience) is about making a site easy and pleasant to use for <strong>real people with real goals</strong>: find a phone number, book a slot, buy a product. Good UX starts before design, with users' tasks and content.</p>
+      <p>A <strong>wireframe</strong> is a simple grey-box plan of a page that settles structure before colours and photos. <strong>Figma</strong> is the industry tool for wireframes, designs and clickable prototypes, and its free Starter plan is enough to learn and build portfolio pieces.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a lean UX process</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a lean UX process">
+<defs><marker id="w26" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Understand</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Who are the users? What do</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">they need to do? Business goal?</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w26)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Plan content</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Sitemap and page priorities;</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">real text, not lorem ipsum.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w26)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Wireframe</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Grey boxes in Figma: layout,</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">hierarchy, mobile first.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w26)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Prototype</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Link frames so people can</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">click through the journey.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w26)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Test</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">5 users, real tasks; watch</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">where they get stuck.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w26)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Design and build</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Apply the visual design, then</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">build in WordPress.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>UX principles to apply every time</h2>
+      <table>
+        <tr><th>Principle</th><th>In practice</th></tr>
+        <tr><td>Clear purpose</td><td>Each page has one main job and one main call to action.</td></tr>
+        <tr><td>Visual hierarchy</td><td>The most important thing is the biggest/boldest and comes first.</td></tr>
+        <tr><td>Familiar patterns</td><td>Logo top-left links home; nav at the top; basket icon top-right. Don't surprise people.</td></tr>
+        <tr><td>Less effort</td><td>Fewer form fields, clear labels, sensible defaults.</td></tr>
+        <tr><td>Feedback</td><td>Buttons react, forms confirm, errors explain.</td></tr>
+        <tr><td>Consistency</td><td>Same styles and words for the same things across the site.</td></tr>
+        <tr><td>Accessible by default</td><td>Contrast, text size, focus, plain English (Day 15).</td></tr>
+        <tr><td>Mobile first</td><td>Most visitors are on phones: design the small screen first.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Research on a small budget</h2>
+      <ul>
+        <li><strong>Talk to the client and a few customers</strong>: what do people ask on the phone? That's what the site must answer.</li>
+        <li><strong>Look at data</strong>: GA4 top pages and searches, Search Console queries.</li>
+        <li><strong>Check competitors</strong>: what do they do well or badly?</li>
+        <li>Write 2–3 <strong>user goals</strong>: "As a homeowner with a broken boiler, I want to call someone today."</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>From sitemap to wireframe</h2>
+<pre><code>Home
+├── Services
+│   ├── Boiler repair
+│   └── Bathroom fitting
+├── Areas we cover
+├── Reviews
+├── About
+└── Contact (phone, form, map)</code></pre>
+      <p>Then wireframe the key pages, phone size first (e.g. a 390px-wide frame), with real headings and button text. Keep it grey: the discussion should be about <em>what</em> goes where, not colours.</p>
+    </section>
+
+    <section class="card">
+      <h2>Figma essentials</h2>
+      <table>
+        <tr><th>Feature</th><th>What it's for</th></tr>
+        <tr><td>Frames</td><td>Artboards for screens (choose phone or desktop presets).</td></tr>
+        <tr><td>Auto layout</td><td>Like Flexbox: items stack with gaps and padding and resize together.</td></tr>
+        <tr><td>Components and variants</td><td>Reusable buttons, cards and nav; change once, update everywhere.</td></tr>
+        <tr><td>Styles and variables</td><td>Saved colours, text styles and spacing: your design tokens.</td></tr>
+        <tr><td>Prototype tab</td><td>Link frames with interactions to make a clickable demo.</td></tr>
+        <tr><td>Comments</td><td>Collect client feedback on the design.</td></tr>
+        <tr><td>Inspect / Dev Mode</td><td>Developers read sizes and CSS values (Dev Mode needs a paid seat).</td></tr>
+      </table>
+      <p class="small">Figma's free Starter plan has unlimited drafts with limits on shared team files and some features; check the current plan details on Figma's site. FigJam is good for sitemaps and user flows.</p>
+    </section>
+
+    <section class="card">
+      <h2>Quick usability testing</h2>
+      <ol>
+        <li>Write 3–5 realistic tasks: "Find out if they cover Stafford and request a quote."</li>
+        <li>Ask about 5 people from the target group to try them on the prototype while thinking aloud.</li>
+        <li>Don't help; note where they hesitate or fail.</li>
+        <li>Fix the biggest problems, then test again.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"People call us to ask things that are on the website"</h3>
+      <p><strong>Cause:</strong> the information is buried. <strong>Fix:</strong> find the top questions, put answers in clear headings near the top, and test with a few customers.</p>
+      <h3>"We want everything on the home page"</h3>
+      <p><strong>Fix:</strong> agree the main user goals and one primary call to action; wireframe a hierarchy and show how other content is one tap away.</p>
+      <h3>"Can we see the site before you build it?"</h3>
+      <p><strong>Fix:</strong> share a clickable Figma prototype of key pages on mobile and desktop and gather comments there before any code.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Designing desktop first and squeezing it onto phones later.</li>
+        <li>Using lorem ipsum, so real content doesn't fit.</li>
+        <li>Jumping to colours and photos before structure is agreed.</li>
+        <li>Hiding key info (phone, prices) in sliders or tabs.</li>
+        <li>Testing only with the client, not real users.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>UX</dt><dd>User experience: how easy and pleasant a product is to use.</dd>
+        <dt>UI</dt><dd>User interface: the visual layer: buttons, type, colours.</dd>
+        <dt>Wireframe</dt><dd>A low-detail layout plan of a page.</dd>
+        <dt>Prototype</dt><dd>A clickable mock-up used to test a journey.</dd>
+        <dt>Information architecture</dt><dd>How content is organised and labelled.</dd>
+        <dt>Call to action (CTA)</dt><dd>The main thing you want the user to do.</dd>
+        <dt>Auto layout</dt><dd>Figma's Flexbox-like layout feature.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I start from users' goals and content, then wireframe mobile first in Figma before any visual design, so structure is agreed early. I use components and auto layout, which map neatly onto blocks and Flexbox when I build in WordPress. Even a quick test with five people on a clickable prototype finds the biggest problems cheaply."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Why wireframe before designing?</dt>
+        <dd>It settles structure, priorities and content cheaply, so feedback is about what goes where, not colours.</dd>
+        <dt>How would you improve a site's UX on a small budget?</dt>
+        <dd>Look at analytics and support questions, define key tasks, fix hierarchy and calls to action, simplify forms, and test with a handful of real users.</dd>
+        <dt>UX vs UI?</dt>
+        <dd>UX is the whole experience and how well it works; UI is the visual and interactive layer people see and touch.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. How many users usually find most big usability issues in a quick test?</p>
+        <button class="opt">1</button><button class="opt" data-right>About 5</button><button class="opt">100</button>
+        <div class="why">Small tests of around five users reveal the main problems.</div>
+      </div>
+      <div class="q">
+        <p>2. Figma's auto layout behaves most like…</p>
+        <button class="opt">CSS Grid areas</button><button class="opt" data-right>Flexbox</button><button class="opt">Floats</button>
+        <div class="why">Direction, gap, padding: just like Flexbox.</div>
+      </div>
+      <div class="q">
+        <p>3. A wireframe should focus on…</p>
+        <button class="opt">Brand colours</button><button class="opt" data-right>Layout and hierarchy</button><button class="opt">Animations</button>
+        <div class="why">Keep it grey and structural.</div>
+      </div>
+      <div class="q">
+        <p>4. Best content for wireframes?</p>
+        <button class="opt">Lorem ipsum</button><button class="opt" data-right>Real or realistic content</button><button class="opt">No text</button>
+        <div class="why">Real content shows what really fits.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>Create a free Figma account (Starter plan) and a new design file in your drafts.</li>
+        <li>Pick a local business (e.g. a Stoke-on-Trent plumber). Write 3 user goals and a sitemap in FigJam or a text file.</li>
+        <li>Wireframe the home page in a 390px-wide phone frame using auto layout: header, hero with CTA, services, reviews, contact.</li>
+        <li>Make a Button component with primary/secondary variants and reuse it.</li>
+        <li>Add a desktop version and link a simple prototype: Home → Contact. Share the view link in your portfolio README.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview">Figma Help – Starter plan overview</a></li>
+        <li><a href="https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout">Figma Help – Guide to auto layout</a></li>
+        <li><a href="https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma">Figma Help – Guide to components</a></li>
+        <li><a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing">GOV.UK Service Manual – Using moderated usability testing</a></li>
+        <li><a href="https://web.dev/learn/design">web.dev – Learn Design</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-25-troubleshooting-wordpress.html">← Day 25: Troubleshooting</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
