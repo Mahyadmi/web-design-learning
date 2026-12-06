@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 16: JavaScript: the DOM and events · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-16-js-dom-events">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 16</p>
+      <h1>JavaScript: the DOM and events</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">JavaScript</span><span class="badge">DOM</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>The <strong>DOM</strong> (Document Object Model) is the browser's live tree of the page. JavaScript can <strong>find</strong> elements, <strong>change</strong> them and <strong>listen</strong> for events like clicks, key presses and form submits.</p>
+      <p>That's what makes menus open, tabs switch and forms check themselves. Keep it simple: select with <code>querySelector</code>, react with <code>addEventListener</code>, change classes and attributes, and let CSS do the visual work.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a click, start to finish</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a click, start to finish">
+<defs><marker id="w16" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Page loads</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">HTML parsed into the DOM tree;</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">script runs (defer or type=module).</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w16)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Select elements</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">document.querySelector(</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">&#x27;.menu-toggle&#x27;)</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w16)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Listen</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">button.addEventListener(</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">&#x27;click&#x27;, handler)</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w16)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Event fires</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">User clicks; the event bubbles</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">up through parent elements.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w16)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Update the DOM</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Toggle a class, set aria-expanded,</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">change text.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w16)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">CSS shows the change</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">The menu opens; screen readers</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">hear the new state.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Finding elements</h2>
+<pre><code>const toggle = document.querySelector( '.menu-toggle' );   // first match or null
+const links  = document.querySelectorAll( 'nav a' );       // static NodeList
+const main   = document.getElementById( 'main' );
+
+links.forEach( ( a ) =&gt; console.log( a.href ) );
+const card = toggle.closest( '.card' );                     // nearest ancestor</code></pre>
+      <p class="small">Load scripts with <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code> (or <code>type="module"</code>) so the HTML exists before your code runs. In WordPress, enqueue with the <code>strategy</code> set to <code>defer</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Changing the page</h2>
+      <table>
+        <tr><th>Task</th><th>Code</th></tr>
+        <tr><td>Change text safely</td><td><code>el.textContent = 'Saved';</code></td></tr>
+        <tr><td>Add/remove/toggle a class</td><td><code>el.classList.toggle( 'is-open' );</code></td></tr>
+        <tr><td>Set an attribute</td><td><code>el.setAttribute( 'aria-expanded', 'true' );</code></td></tr>
+        <tr><td>Read data-* values</td><td><code>el.dataset.productId</code> for <code>data-product-id</code></td></tr>
+        <tr><td>Create and add an element</td><td><code>const li = document.createElement( 'li' ); list.append( li );</code></td></tr>
+        <tr><td>Remove</td><td><code>el.remove();</code></td></tr>
+        <tr><td>Show/hide</td><td><code>el.hidden = true;</code></td></tr>
+      </table>
+      <p class="small">Avoid <code>innerHTML</code> with any user or API data: it can run injected scripts (XSS). Use <code>textContent</code> or build elements.</p>
+    </section>
+
+    <section class="card">
+      <h2>An accessible menu toggle</h2>
+<pre><code>&lt;button class="menu-toggle" aria-expanded="false" aria-controls="site-menu"&gt;Menu&lt;/button&gt;
+&lt;ul id="site-menu" hidden&gt;…&lt;/ul&gt;</code></pre>
+<pre><code>const btn  = document.querySelector( '.menu-toggle' );
+const menu = document.getElementById( btn.getAttribute( 'aria-controls' ) );
+
+btn.addEventListener( 'click', () =&gt; {
+    const open = btn.getAttribute( 'aria-expanded' ) === 'true';
+    btn.setAttribute( 'aria-expanded', String( ! open ) );
+    menu.hidden = open;
+} );
+
+document.addEventListener( 'keydown', ( e ) =&gt; {
+    if ( e.key === 'Escape' &amp;&amp; ! menu.hidden ) {
+        menu.hidden = true;
+        btn.setAttribute( 'aria-expanded', 'false' );
+        btn.focus();
+    }
+} );</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Events you'll use</h2>
+      <table>
+        <tr><th>Event</th><th>Fires when</th></tr>
+        <tr><td><code>click</code></td><td>Clicked, or Enter/Space on a button</td></tr>
+        <tr><td><code>input</code> / <code>change</code></td><td>Field value changes (every key / on commit)</td></tr>
+        <tr><td><code>submit</code></td><td>A form is submitted (listen on the form, not the button)</td></tr>
+        <tr><td><code>keydown</code></td><td>A key is pressed; check <code>e.key</code></td></tr>
+        <tr><td><code>DOMContentLoaded</code></td><td>HTML parsed (not needed with <code>defer</code>)</td></tr>
+        <tr><td><code>scroll</code> / <code>resize</code></td><td>Fire often; prefer IntersectionObserver or CSS where possible</td></tr>
+      </table>
+      <h3>Event delegation</h3>
+<pre><code>// One listener for many (even future) buttons
+document.querySelector( '.product-list' ).addEventListener( 'click', ( e ) =&gt; {
+    const btn = e.target.closest( '[data-add-to-basket]' );
+    if ( ! btn ) return;
+    e.preventDefault();
+    console.log( 'Add', btn.dataset.productId );
+} );</code></pre>
+      <p class="small"><code>e.preventDefault()</code> stops the default action (following a link, submitting a form). <code>e.stopPropagation()</code> stops bubbling; rarely needed.</p>
+    </section>
+
+    <section class="card">
+      <h2>Modern JS reminders</h2>
+<pre><code>const price = 20;                 // const by default, let if it changes
+const label = `£${ price }.00`;   // template literal
+const { name, id } = product;     // destructuring
+const total = items.reduce( ( sum, i ) =&gt; sum + i.price, 0 );
+const city = user?.address?.city ?? 'Unknown'; // optional chaining + nullish</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The mobile menu button does nothing"</h3>
+      <p><strong>Cause:</strong> the script runs in the head before the button exists, so <code>querySelector</code> returns null. <strong>Fix:</strong> load it with <code>defer</code> and check the console for errors.</p>
+      <h3>"Add to basket buttons on 'Load more' products don't work"</h3>
+      <p><strong>Cause:</strong> listeners were attached only to buttons present on first load. <strong>Fix:</strong> event delegation on the parent list.</p>
+      <h3>"Our FAQ accordion isn't keyboard friendly"</h3>
+      <p><strong>Fix:</strong> use <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> (no JS needed), or real buttons with <code>aria-expanded</code>.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using <code>innerHTML</code> with untrusted data.</li>
+        <li>Attaching click handlers to divs instead of buttons.</li>
+        <li>Styling with <code>el.style</code> everywhere instead of toggling classes.</li>
+        <li>Not checking for <code>null</code> before using an element, so one missing element breaks every script on the page.</li>
+        <li>Loading jQuery just to toggle a class.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>DOM</dt><dd>The browser's live object tree of the page.</dd>
+        <dt>Node / Element</dt><dd>An item in the DOM; elements are the HTML tags.</dd>
+        <dt>Event listener</dt><dd>A function that runs when an event happens.</dd>
+        <dt>Bubbling</dt><dd>An event travelling up from the target to its ancestors.</dd>
+        <dt>Event delegation</dt><dd>One listener on a parent handling events from many children.</dd>
+        <dt>defer</dt><dd>A script attribute that runs the script after the HTML is parsed.</dd>
+        <dt>XSS</dt><dd>Cross-site scripting: injected script running in another user's browser.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I use plain JavaScript for most interface work: querySelector to find elements, addEventListener for events, and classList and ARIA attributes to change state, with CSS doing the visuals. I use event delegation for lists that change, and textContent instead of innerHTML for any outside data. I used JavaScript in my MSc web and mobile app development module, and I've used it on the websites I built in my previous role."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What is event delegation and why use it?</dt>
+        <dd>One listener on a parent that checks e.target. It works for elements added later and uses less memory than many listeners.</dd>
+        <dt>textContent vs innerHTML?</dt>
+        <dd>textContent sets plain text safely. innerHTML parses HTML, so untrusted data can inject scripts.</dd>
+        <dt>Why use defer?</dt>
+        <dd>The script downloads in parallel but runs after the HTML is parsed, so elements exist and the page isn't blocked.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. What does querySelector return if nothing matches?</p>
+        <button class="opt">undefined</button><button class="opt" data-right>null</button><button class="opt">an empty array</button>
+        <div class="why">It returns null, so check before using it.</div>
+      </div>
+      <div class="q">
+        <p>2. Which stops a link from navigating?</p>
+        <button class="opt">e.stopPropagation()</button><button class="opt" data-right>e.preventDefault()</button><button class="opt">return true</button>
+        <div class="why">preventDefault() stops the default action.</div>
+      </div>
+      <div class="q">
+        <p>3. A data-product-id attribute is read with…</p>
+        <button class="opt" data-right>el.dataset.productId</button><button class="opt">el.data.product_id</button><button class="opt">el.productId</button>
+        <div class="why">dataset converts dashed names to camelCase.</div>
+      </div>
+      <div class="q">
+        <p>4. Listen for a form being sent on…</p>
+        <button class="opt">the submit button's click</button><button class="opt" data-right>the form's submit event</button><button class="opt">window load</button>
+        <div class="why">submit fires for clicks and Enter key presses.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Make a page with a header, a menu toggle button and a list of links. Build the accessible toggle from this lesson.</li>
+        <li>Add Escape-to-close and check it with the keyboard only.</li>
+        <li>Build a list of 3 product cards with <code>data-product-id</code> and use event delegation to log the ID on click.</li>
+        <li>Add a button that creates a fourth card with <code>createElement</code>; check its button still works.</li>
+        <li>Open DevTools → Elements and watch <code>aria-expanded</code> change as you click. Commit to GitHub.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">MDN – Introduction to the DOM</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events">MDN – Introduction to events</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling">MDN – Event bubbling</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList">MDN – Element.classList</a></li>
+        <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">W3C WAI – Disclosure (show/hide) pattern</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_script/">Code Reference – wp_enqueue_script()</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-15-accessibility-wcag.html">← Day 15: Accessibility</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
