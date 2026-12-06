@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 23: Speed, caching and Core Web Vitals · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-23-speed-core-web-vitals">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 23</p>
+      <h1>Speed, caching and Core Web Vitals</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">Performance</span><span class="badge">WordPress</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Speed affects sales, search rankings and how a site feels. Google measures real-user experience with three <strong>Core Web Vitals</strong>: <strong>LCP</strong> (loading, good ≤ 2.5 s), <strong>INP</strong> (responsiveness, good ≤ 200 ms) and <strong>CLS</strong> (visual stability, good ≤ 0.1), checked at the 75th percentile of visits.</p>
+      <p>Most WordPress sites get fast with the same steps: good hosting, <strong>page caching</strong>, a <strong>CDN</strong>, properly sized <strong>images</strong>, fewer plugins and scripts, and fixing layout shifts.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: where page time goes</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="where page time goes">
+<defs><marker id="w23" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Server response (TTFB)</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">PHP + database build the page.</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">Page cache skips this.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w23)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">HTML and CSS</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Render-blocking CSS and fonts</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">delay the first paint.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w23)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Largest element (LCP)</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Usually the hero image or</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">heading: make it load first.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w23)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">JavaScript</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Big scripts block clicks</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">and taps: hurts INP.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w23)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Late content (CLS)</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Images, ads and banners without</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">space reserved shift the page.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w23)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Fast, stable page</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">All three vitals in the</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">&#x27;good&#x27; range for real users.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>The three Core Web Vitals</h2>
+      <table>
+        <tr><th>Metric</th><th>Measures</th><th>Good / poor</th><th>Common WordPress fixes</th></tr>
+        <tr><td>LCP</td><td>When the main content appears</td><td>≤ 2.5 s / &gt; 4 s</td><td>Page cache, fast host, compressed hero image, preload it, don't lazy-load it</td></tr>
+        <tr><td>INP</td><td>How quickly the page responds to clicks, taps and keys</td><td>≤ 200 ms / &gt; 500 ms</td><td>Less JavaScript, fewer plugins/trackers, defer scripts, break up long tasks</td></tr>
+        <tr><td>CLS</td><td>How much the layout jumps</td><td>≤ 0.1 / &gt; 0.25</td><td>width/height on images, reserve space for ads and embeds, careful font loading</td></tr>
+      </table>
+      <p class="small">INP replaced FID as a Core Web Vital in 2024. Lighthouse can't measure INP in the lab, so it shows Total Blocking Time (TBT) as a guide.</p>
+    </section>
+
+    <section class="card">
+      <h2>Field vs lab data</h2>
+      <table>
+        <tr><th>Type</th><th>Source</th><th>Use</th></tr>
+        <tr><td>Field (real users)</td><td>Chrome UX Report via PageSpeed Insights, Search Console Core Web Vitals report</td><td>What Google uses; the truth</td></tr>
+        <tr><td>Lab (simulated)</td><td>Lighthouse, DevTools Performance panel</td><td>Debugging and testing fixes before release</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Caching layers</h2>
+      <table>
+        <tr><th>Layer</th><th>What it stores</th><th>Examples</th></tr>
+        <tr><td>Page cache</td><td>Finished HTML pages</td><td>Host caching, WP Super Cache, W3 Total Cache, LiteSpeed Cache</td></tr>
+        <tr><td>Object cache</td><td>Database query results in memory</td><td>Redis or Memcached with a drop-in</td></tr>
+        <tr><td>Browser cache</td><td>CSS, JS, images on the visitor's device</td><td>Cache-Control headers</td></tr>
+        <tr><td>CDN</td><td>Files (and sometimes pages) near the visitor</td><td>Cloudflare, host CDN</td></tr>
+        <tr><td>OPcache</td><td>Compiled PHP</td><td>Enabled on good hosts</td></tr>
+      </table>
+      <p class="small">Don't page-cache logged-in users, basket, checkout or account pages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Images: the biggest easy win</h2>
+<pre><code>&lt;!-- Hero image: load it early, never lazy --&gt;
+&lt;img src="hero-1200.webp"
+     srcset="hero-800.webp 800w, hero-1200.webp 1200w, hero-2000.webp 2000w"
+     sizes="100vw" width="1200" height="600"
+     fetchpriority="high" alt="Plumber fixing a boiler"&gt;
+
+&lt;!-- Below the fold: lazy-load --&gt;
+&lt;img src="team.webp" width="600" height="400" loading="lazy" alt="Our team"&gt;</code></pre>
+      <ul>
+        <li>Upload sensible sizes (not 6000px photos) and use WebP or AVIF. WordPress makes <code>srcset</code> sizes and adds <code>loading="lazy"</code> automatically, and tries not to lazy-load the first large image.</li>
+        <li>Always include width and height (or <code>aspect-ratio</code>) so space is reserved: fixes CLS.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Scripts, fonts and plugins</h2>
+      <ul>
+        <li>Audit plugins: each may add CSS and JS on every page. Remove what isn't needed; load the rest only where used.</li>
+        <li>Defer non-critical JavaScript; delay chat widgets and heavy trackers until interaction.</li>
+        <li>Self-host fonts, use <code>font-display: swap</code>, load only the weights you use, and preload the main one.</li>
+        <li>Swap heavy page builders and sliders for core blocks where possible.</li>
+        <li>Use a supported PHP version and enough server resources; check TTFB (aim under about 0.8 s).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"PageSpeed says our LCP is 5 seconds on mobile"</h3>
+      <p><strong>Cause:</strong> usually a huge hero image or slider, lazy-loaded, on an uncached page. <strong>Fix:</strong> page cache, a compressed WebP hero at the right size with <code>fetchpriority="high"</code>, no lazy-load on it, and a CDN.</p>
+      <h3>"The page jumps when the cookie banner and images load"</h3>
+      <p><strong>Fix:</strong> width/height on images, reserve space for embeds, and show the banner as an overlay that doesn't push content.</p>
+      <h3>"Buttons feel slow to respond"</h3>
+      <p><strong>Cause:</strong> poor INP from heavy JavaScript (builders, trackers, chat). <strong>Fix:</strong> remove or delay scripts, check the DevTools Performance panel for long tasks.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Chasing a Lighthouse score of 100 instead of improving real-user field data.</li>
+        <li>Lazy-loading the hero image.</li>
+        <li>Stacking two caching plugins that conflict.</li>
+        <li>Installing an "optimisation" plugin that combines files and breaks the site, without testing.</li>
+        <li>Caching the checkout or account pages.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>LCP</dt><dd>Largest Contentful Paint: when the main content has loaded.</dd>
+        <dt>INP</dt><dd>Interaction to Next Paint: how quickly the page responds.</dd>
+        <dt>CLS</dt><dd>Cumulative Layout Shift: how much the layout moves.</dd>
+        <dt>TTFB</dt><dd>Time to First Byte: how long the server takes to start responding.</dd>
+        <dt>Page cache</dt><dd>Saved HTML so WordPress doesn't rebuild every page.</dd>
+        <dt>CDN</dt><dd>Content Delivery Network: servers around the world serving files.</dd>
+        <dt>Field data</dt><dd>Measurements from real visitors.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I start with field data in PageSpeed Insights and Search Console, then debug with Lighthouse and DevTools. The usual WordPress fixes are page caching and a CDN, properly sized WebP images with dimensions set, a priority hint on the hero image, and fewer scripts and plugins. I know the targets: LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What are the Core Web Vitals and their 'good' thresholds?</dt>
+        <dd>LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, measured at the 75th percentile of real visits.</dd>
+        <dt>How would you speed up a slow WordPress site?</dt>
+        <dd>Measure first, then: good hosting and PHP, page cache, CDN, image optimisation, remove unused plugins and scripts, defer JS, fix fonts and layout shifts.</dd>
+        <dt>Lab vs field data?</dt>
+        <dd>Lab is a simulated test for debugging. Field is real user data from CrUX and is what Google uses.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which metric replaced FID?</p>
+        <button class="opt">CLS</button><button class="opt" data-right>INP</button><button class="opt">TTFB</button>
+        <div class="why">INP became a Core Web Vital in 2024.</div>
+      </div>
+      <div class="q">
+        <p>2. Good CLS is…</p>
+        <button class="opt" data-right>≤ 0.1</button><button class="opt">≤ 1</button><button class="opt">≤ 2.5 s</button>
+        <div class="why">0.1 or less.</div>
+      </div>
+      <div class="q">
+        <p>3. The hero image should be…</p>
+        <button class="opt">loading="lazy"</button><button class="opt" data-right>fetchpriority="high"</button><button class="opt">a PNG</button>
+        <div class="why">Prioritise the LCP image; don't lazy-load it.</div>
+      </div>
+      <div class="q">
+        <p>4. Which fixes CLS from images?</p>
+        <button class="opt">Lazy loading</button><button class="opt" data-right>width and height attributes</button><button class="opt">A CDN</button>
+        <div class="why">Dimensions let the browser reserve space.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Run PageSpeed Insights on a local business site you know and on your portfolio. Note LCP, INP and CLS (field and lab).</li>
+        <li>On your LocalWP site, add a huge image to a page and run Lighthouse in DevTools. Then resize/convert it to WebP and compare.</li>
+        <li>Install a page caching plugin, test logged out, and compare TTFB in the Network panel.</li>
+        <li>Use the DevTools Performance panel to record a click and look for long tasks.</li>
+        <li>Write a short before/after note with screenshots for your portfolio.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://web.dev/articles/vitals">web.dev – Web Vitals</a></li>
+        <li><a href="https://web.dev/articles/optimize-lcp">web.dev – Optimize LCP</a></li>
+        <li><a href="https://web.dev/articles/optimize-inp">web.dev – Optimize INP</a></li>
+        <li><a href="https://web.dev/articles/optimize-cls">web.dev – Optimize CLS</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Google Search Central – Core Web Vitals and Search</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/">Advanced Administration – Optimization</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-22-updates-backups.html">← Day 22: Updates and backups</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
