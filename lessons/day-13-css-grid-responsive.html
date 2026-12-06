@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 13: CSS Grid and mobile-first responsive design · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-13-css-grid-responsive">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 13</p>
+      <h1>CSS Grid and mobile-first responsive design</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">CSS</span><span class="badge">Responsive</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>CSS Grid</strong> lays things out in <strong>rows and columns at once</strong>. It's the tool for page layouts, galleries and card grids. One line like <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))</code> gives a responsive grid with no media queries.</p>
+      <p><strong>Mobile-first</strong> means writing the small-screen styles first and adding <code>min-width</code> media queries for bigger screens. Most UK web traffic is on phones, and it keeps CSS simpler.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: mobile-first workflow</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="mobile-first workflow">
+<defs><marker id="w13" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Viewport meta tag</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">width=device-width so phones</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">don&#x27;t zoom out the page.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w13)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Base styles = mobile</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">One column, fluid widths,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">readable text.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w13)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Grow at breakpoints</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">@media (min-width: 48rem)</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">adds columns when there&#x27;s room.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w13)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Grid for layout</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">grid-template-columns and</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">areas for the page structure.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w13)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Container queries</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Components adapt to their own</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">width, not the screen&#x27;s.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w13)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Test real sizes</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">DevTools device mode, then</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">a real phone.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Grid essentials</h2>
+<pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 24px;
+}
+.wide { grid-column: span 2; }            /* take two columns */
+.hero { grid-column: 1 / -1; }            /* full row, first to last line */</code></pre>
+      <table>
+        <tr><th>Property / unit</th><th>Meaning</th></tr>
+        <tr><td><code>fr</code></td><td>A fraction of the free space.</td></tr>
+        <tr><td><code>repeat(n, size)</code></td><td>Repeat a track size n times.</td></tr>
+        <tr><td><code>minmax(min, max)</code></td><td>A track that never goes below min or above max.</td></tr>
+        <tr><td><code>auto-fit</code> / <code>auto-fill</code></td><td>Make as many columns as fit. auto-fit stretches items to fill empty space.</td></tr>
+        <tr><td><code>grid-template-areas</code></td><td>Name regions and place items by name.</td></tr>
+        <tr><td><code>place-items: center</code></td><td>Centre content in every cell.</td></tr>
+        <tr><td><code>subgrid</code></td><td>A child grid that reuses its parent's tracks, so nested content lines up.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>The responsive card grid (no media queries)</h2>
+<pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 1.5rem;
+}</code></pre>
+      <p class="small">The <code>min(250px, 100%)</code> stops a single card overflowing a very narrow phone.</p>
+    </section>
+
+    <section class="card">
+      <h2>A mobile-first page layout</h2>
+<pre><code>.page {
+  display: grid;
+  gap: 1rem;
+  grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "footer";
+}
+header  { grid-area: header; }
+main    { grid-area: main; }
+aside   { grid-area: sidebar; }
+footer  { grid-area: footer; }
+
+@media (min-width: 48rem) {   /* about 768px and up */
+  .page {
+    grid-template-columns: 1fr 18rem;
+    grid-template-areas:
+      "header  header"
+      "main    sidebar"
+      "footer  footer";
+  }
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Responsive basics checklist</h2>
+      <table>
+        <tr><th>Do</th><th>Why</th></tr>
+        <tr><td><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></td><td>Without it phones show a tiny desktop page.</td></tr>
+        <tr><td><code>img { max-width: 100%; height: auto; }</code></td><td>Images shrink with their container.</td></tr>
+        <tr><td>Use <code>min-width</code> queries</td><td>Mobile-first: add complexity as space grows.</td></tr>
+        <tr><td>Breakpoints where the design breaks</td><td>Not for specific devices.</td></tr>
+        <tr><td><code>srcset</code> and <code>sizes</code> on images</td><td>Phones download smaller files.</td></tr>
+        <tr><td>Touch targets at least 24×24 CSS px (WCAG 2.2 AA)</td><td>Easier to tap; 44px is more comfortable.</td></tr>
+        <tr><td>Never disable zoom</td><td>Users with low vision need it.</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Container queries</h2>
+      <p>Media queries look at the screen. <strong>Container queries</strong> look at the space a component has, so the same card works in a wide main column and a narrow sidebar.</p>
+<pre><code>.card-wrap { container-type: inline-size; }
+
+@container (min-width: 30rem) {
+  .card { display: grid; grid-template-columns: 10rem 1fr; }
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"The site looks tiny on my phone"</h3>
+      <p><strong>Cause:</strong> the viewport meta tag is missing. <strong>Fix:</strong> add it to the head (in WordPress, themes do this; check custom header code).</p>
+      <h3>"Our gallery has big gaps on tablets"</h3>
+      <p><strong>Cause:</strong> fixed column counts per breakpoint. <strong>Fix:</strong> <code>repeat(auto-fit, minmax(…, 1fr))</code> so columns adjust to any width.</p>
+      <h3>"The sidebar card looks squashed but the same card is fine in the main column"</h3>
+      <p><strong>Fix:</strong> make the card's wrapper a container and switch its layout with a container query instead of a media query.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Desktop-first CSS full of <code>max-width</code> overrides that undo earlier rules.</li>
+        <li>Breakpoints for specific phone models.</li>
+        <li>Using <code>grid-template-areas</code> to reorder content far from its HTML order (keyboard users follow the HTML).</li>
+        <li>Fixed pixel widths on containers, causing sideways scrolling.</li>
+        <li>Only testing in DevTools device mode and never on a real phone.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Grid track</dt><dd>A row or column in a grid.</dd>
+        <dt>fr unit</dt><dd>A share of the free space in a grid.</dd>
+        <dt>minmax()</dt><dd>Sets a minimum and maximum size for a track.</dd>
+        <dt>auto-fit</dt><dd>Creates as many tracks as fit and stretches them to fill.</dd>
+        <dt>Breakpoint</dt><dd>A width where the layout changes.</dd>
+        <dt>Mobile-first</dt><dd>Writing small-screen styles first and adding min-width queries.</dd>
+        <dt>Container query</dt><dd>A rule based on the size of a parent container.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I build mobile-first: base styles for a phone, then min-width breakpoints where the design needs them. I use Grid for two-dimensional layouts like page structure and card grids, often with auto-fit and minmax so it's responsive without media queries, and Flexbox inside components. For reusable components I'm starting to use container queries."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Grid or Flexbox?</dt>
+        <dd>Grid for two-dimensional layouts where rows and columns line up; Flexbox for one-dimensional rows or columns where content sets the size. They work well together.</dd>
+        <dt>What does mobile-first mean in CSS?</dt>
+        <dd>Default styles target small screens; min-width media queries add layout for larger screens.</dd>
+        <dt>How do you make images responsive?</dt>
+        <dd>max-width: 100% and height: auto, plus srcset and sizes (WordPress adds these automatically) so smaller screens get smaller files.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. What does 1fr mean?</p>
+        <button class="opt">1 pixel</button><button class="opt" data-right>One fraction of free space</button><button class="opt">One full row</button>
+        <div class="why">fr shares out the remaining space.</div>
+      </div>
+      <div class="q">
+        <p>2. Mobile-first media queries usually use…</p>
+        <button class="opt">max-width</button><button class="opt" data-right>min-width</button><button class="opt">orientation</button>
+        <div class="why">Start small and add styles as width increases.</div>
+      </div>
+      <div class="q">
+        <p>3. grid-column: 1 / -1 makes an item…</p>
+        <button class="opt">Hidden</button><button class="opt" data-right>Span every column</button><button class="opt">Take one column</button>
+        <div class="why">-1 is the last grid line.</div>
+      </div>
+      <div class="q">
+        <p>4. Which responds to a component's own width?</p>
+        <button class="opt">Media query</button><button class="opt" data-right>Container query</button><button class="opt">Viewport unit</button>
+        <div class="why">Container queries use the container's size.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (40 min)</h2>
+      <ol class="steps">
+        <li>Play the free <strong>Grid Garden</strong> game for 15 minutes.</li>
+        <li>Build the mobile-first page layout from this lesson in a single HTML file. Resize the window and watch it switch.</li>
+        <li>Add a card grid with <code>repeat(auto-fit, minmax(min(250px, 100%), 1fr))</code>. Try 2, 5 and 9 cards.</li>
+        <li>Put a card in both the main area and the sidebar and add a container query.</li>
+        <li>Open the page on your phone (GitHub Pages or LocalWP's live link) and fix anything that scrolls sideways.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout">MDN – Basic concepts of grid layout</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">MDN – Responsive web design</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries">MDN – Container queries</a></li>
+        <li><a href="https://web.dev/learn/css/grid">web.dev – Learn CSS: Grid</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C – WCAG 2.2 Target Size (Minimum)</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-12-box-model-flexbox.html">← Day 12: Box model and Flexbox</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
