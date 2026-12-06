@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 20: Local, staging and live: deploying safely · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-20-local-staging-deploy">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 20</p>
+      <h1>Local, staging and live: deploying safely</h1>
+      <div class="meta"><span class="badge">25 min read</span><span class="badge">WordPress</span><span class="badge">Deployment</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Professional sites have three copies: <strong>local</strong> (your computer, for building), <strong>staging</strong> (a private copy on the server, for testing and client sign-off) and <strong>live</strong> (production).</p>
+      <p>The golden rule: <strong>code moves up</strong> (local → staging → live), <strong>content moves down</strong> (live → staging → local). Overwriting a live database with an old staging copy loses real orders and form entries. Always back up first.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: code up, content down</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="code up, content down">
+<defs><marker id="w20" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Local</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">LocalWP or Docker. Build and</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">test new code here.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w20)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Git push</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">Code goes to GitHub;</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">reviewed in a pull request.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w20)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Staging</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">Deploy code here. Test with a</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">fresh copy of live content.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w20)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Client sign-off</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">Check forms, checkout, mobile</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">and speed on staging.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w20)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Back up live</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Database + files, then deploy</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">the same code to live.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w20)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Live and monitored</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Clear caches, smoke test,</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">watch error logs.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>What moves which way</h2>
+      <table>
+        <tr><th></th><th>Direction</th><th>How</th></tr>
+        <tr><td>Theme and plugin code</td><td>Up: local → staging → live</td><td>Git + deploy (GitHub Actions, host's Git deploy, SFTP/rsync)</td></tr>
+        <tr><td>Database (posts, orders, users)</td><td>Down: live → staging → local</td><td>Host's "copy live to staging", WP-CLI export/import, migration plugin</td></tr>
+        <tr><td>Uploads</td><td>Down</td><td>rsync, or a plugin that serves images from live on staging</td></tr>
+        <tr><td>Settings changed in admin</td><td>Careful: they live in the database</td><td>Note them and redo on live, or export with Create Block Theme / plugin exports</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Local development options</h2>
+      <table>
+        <tr><th>Tool</th><th>Good for</th></tr>
+        <tr><td>LocalWP</td><td>One-click sites, Mailpit for emails, live share links, easy for beginners</td></tr>
+        <tr><td>WordPress Playground</td><td>WordPress in the browser, instant demos and testing plugins</td></tr>
+        <tr><td><code>wp-env</code> (Docker)</td><td>The official tool for plugin/block development; config in <code>.wp-env.json</code></td></tr>
+        <tr><td>DDEV / Lando (Docker)</td><td>Team setups that match the server closely</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>WP-CLI for moving sites</h2>
+<pre><code># On live: export the database
+wp db export live.sql
+
+# On staging: import, then change URLs (handles serialised data)
+wp db import live.sql
+wp search-replace 'https://example.com' 'https://staging.example.com' --all-tables --dry-run
+wp search-replace 'https://example.com' 'https://staging.example.com' --all-tables
+
+# Stop staging sending real emails / being indexed
+wp option update blog_public 0
+wp plugin deactivate some-live-only-plugin
+
+wp cache flush
+wp rewrite flush</code></pre>
+      <p class="small">Never do a plain text find-and-replace on a SQL file: WordPress stores serialised PHP arrays with string lengths, and changing the length breaks them. <code>wp search-replace</code> handles this.</p>
+    </section>
+
+    <section class="card">
+      <h2>Environment differences</h2>
+<pre><code>// wp-config.php
+define( 'WP_ENVIRONMENT_TYPE', 'staging' ); // local, development, staging or production
+
+// In code
+if ( 'production' !== wp_get_environment_type() ) {
+    // e.g. show a "STAGING" banner, disable analytics
+}</code></pre>
+      <ul>
+        <li>Protect staging with a password (host-level basic auth) and <code>noindex</code>.</li>
+        <li>Stop staging emailing real customers: use a mail-catching plugin or disable outgoing mail.</li>
+        <li>Turn off payment live mode and real integrations (CRM, webhooks) on staging.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>A deploy checklist</h2>
+      <ol>
+        <li>Backup of live database and files, and you know how to restore it.</li>
+        <li>Changes tested on staging with recent live content; client signed off.</li>
+        <li>Deploy at a quiet time (not Friday afternoon), with someone available.</li>
+        <li>Deploy code; run any database updates (WooCommerce may ask).</li>
+        <li>Clear caches: plugin, server, CDN.</li>
+        <li>Smoke test: home page, a form, checkout, login, mobile.</li>
+        <li>Watch logs and uptime for the next hour. Know how to roll back.</li>
+      </ol>
+      <p class="small">For WooCommerce or busy membership sites, never push a staging database to live: orders placed in between would be lost. Deploy code only and repeat admin changes by hand.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"We pushed staging to live and lost two days of orders"</h3>
+      <p><strong>Cause:</strong> the staging database overwrote live. <strong>Fix:</strong> restore the live backup, then re-apply code only. Adopt the code-up, content-down rule.</p>
+      <h3>"Staging links all go to the live site"</h3>
+      <p><strong>Cause:</strong> URLs weren't replaced after copying the database. <strong>Fix:</strong> <code>wp search-replace</code> with the old and new URLs (dry run first), then flush caches.</p>
+      <h3>"Our staging site appeared in Google"</h3>
+      <p><strong>Fix:</strong> password-protect it, set Discourage search engines / noindex, and remove the URLs with Search Console's removal tool.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Editing live files over FTP with no backup or version control.</li>
+        <li>Find-and-replace on a raw SQL file, breaking serialised data.</li>
+        <li>Staging sending real order emails or newsletters.</li>
+        <li>Deploying without a tested restore path.</li>
+        <li>Assuming plugin updates are safe because they worked on another site.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Local</dt><dd>A copy on your own computer for development.</dd>
+        <dt>Staging</dt><dd>A private server copy for testing before live.</dd>
+        <dt>Production</dt><dd>The live site visitors use.</dd>
+        <dt>WP-CLI</dt><dd>The command-line tool for managing WordPress.</dd>
+        <dt>Serialised data</dt><dd>PHP arrays stored as text with string lengths.</dd>
+        <dt>Smoke test</dt><dd>A quick check that key features still work after a change.</dd>
+        <dt>Rollback</dt><dd>Going back to the previous working version.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I work local, staging, live: code moves up through Git, content moves down. Before any deploy I take a backup I know I can restore, test on staging with recent live data, and smoke test after. I use WP-CLI for database moves because search-replace handles serialised data. Coming from IT, I'm used to change control and backups, so this process feels natural."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>How would you deploy a change to a WooCommerce site?</dt>
+        <dd>Test on staging with fresh live data, back up live, deploy code only (never overwrite the live database), run updates, clear caches and test checkout.</dd>
+        <dt>Why not use a text editor to replace URLs in a SQL dump?</dt>
+        <dd>Serialised data stores string lengths, so changing the text breaks it. Use wp search-replace or a migration tool.</dd>
+        <dt>How do you protect a staging site?</dt>
+        <dd>Password protection, noindex/discourage search engines, mail catching, and payments and integrations in test mode.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which direction should the database usually move?</p>
+        <button class="opt">Staging to live</button><button class="opt" data-right>Live to staging</button><button class="opt">Local to live</button>
+        <div class="why">Content moves down; code moves up.</div>
+      </div>
+      <div class="q">
+        <p>2. Which command changes URLs safely?</p>
+        <button class="opt">sed on the SQL file</button><button class="opt" data-right>wp search-replace</button><button class="opt">wp db reset</button>
+        <div class="why">It handles serialised data.</div>
+      </div>
+      <div class="q">
+        <p>3. WP_ENVIRONMENT_TYPE can be…</p>
+        <button class="opt">dev, test, prod</button><button class="opt" data-right>local, development, staging, production</button><button class="opt">on or off</button>
+        <div class="why">These four values are supported.</div>
+      </div>
+      <div class="q">
+        <p>4. First step before deploying to live?</p>
+        <button class="opt">Clear cache</button><button class="opt" data-right>Back up and know how to restore</button><button class="opt">Email the client</button>
+        <div class="why">No backup, no deploy.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (45 min)</h2>
+      <ol class="steps">
+        <li>In LocalWP, open the site shell and run <code>wp --info</code> and <code>wp plugin list</code>.</li>
+        <li>Clone your LocalWP site (LocalWP has a Clone option) to act as "staging".</li>
+        <li>On the clone, run <code>wp search-replace</code> with <code>--dry-run</code> to see how many replacements a domain change would make.</li>
+        <li>Set <code>WP_ENVIRONMENT_TYPE</code> to staging on the clone and add a mu-plugin that shows a red "STAGING" bar when it's not production.</li>
+        <li>Write your own one-page deploy checklist in your GitHub repo's README.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.wordpress.org/cli/commands/">WP-CLI – Commands</a></li>
+        <li><a href="https://developer.wordpress.org/cli/commands/search-replace/">WP-CLI – wp search-replace</a></li>
+        <li><a href="https://developer.wordpress.org/reference/functions/wp_get_environment_type/">Code Reference – wp_get_environment_type()</a></li>
+        <li><a href="https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/">Block Editor Handbook – wp-env</a></li>
+        <li><a href="https://developer.wordpress.org/advanced-administration/upgrade/migrating/">Advanced Administration – Moving WordPress</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-19-git-for-web.html">← Day 19: Git</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
