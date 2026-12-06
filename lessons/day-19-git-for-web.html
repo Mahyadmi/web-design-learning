@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 19: Git and GitHub for web projects · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-19-git-for-web">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 19</p>
+      <h1>Git and GitHub for web projects</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">Git</span><span class="badge">Workflow</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>Git</strong> tracks every change to your code so you can see history, undo mistakes and work in parallel on <strong>branches</strong>. <strong>GitHub</strong> hosts the repository, and <strong>pull requests</strong> are how teams review code before it's merged.</p>
+      <p>For WordPress, the trick is knowing <strong>what to track</strong>: your custom theme and plugins, not WordPress core, uploads or the database. Add a good <code>.gitignore</code>, and never commit secrets like <code>wp-config.php</code>.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: a feature branch workflow</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="a feature branch workflow">
+<defs><marker id="w19" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">Update main</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">git switch main</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">git pull</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w19)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">Create a branch</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">git switch -c</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">feature/footer-links</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w19)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">Commit small steps</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">git add -p, then git commit</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">with a clear message.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w19)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">Push and open a PR</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">git push -u origin &lt;branch&gt;</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">then a pull request on GitHub.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w19)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">Review and checks</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Teammate reviews; automated</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">checks (lint, tests) run.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w19)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">Merge and deploy</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Merge to main; deploy</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">to staging, then live.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Everyday commands</h2>
+      <table>
+        <tr><th>Command</th><th>Does</th></tr>
+        <tr><td><code>git clone &lt;url&gt;</code></td><td>Copy a repository to your computer</td></tr>
+        <tr><td><code>git status</code></td><td>What has changed (run it often)</td></tr>
+        <tr><td><code>git add -p</code></td><td>Stage changes piece by piece</td></tr>
+        <tr><td><code>git commit -m "Add footer links"</code></td><td>Save a snapshot with a message</td></tr>
+        <tr><td><code>git switch -c feature/x</code></td><td>Create and move to a new branch</td></tr>
+        <tr><td><code>git push -u origin feature/x</code></td><td>Upload the branch to GitHub</td></tr>
+        <tr><td><code>git pull</code></td><td>Fetch and merge the latest changes</td></tr>
+        <tr><td><code>git log --oneline</code></td><td>Short history</td></tr>
+        <tr><td><code>git diff</code></td><td>See unstaged changes</td></tr>
+        <tr><td><code>git restore file</code></td><td>Throw away local changes to a file</td></tr>
+        <tr><td><code>git revert &lt;hash&gt;</code></td><td>Undo a pushed commit safely with a new commit</td></tr>
+        <tr><td><code>git stash</code></td><td>Put work aside temporarily</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>What to commit in a WordPress project</h2>
+<pre><code># .gitignore for a repo at wp-content/ level
+/uploads/
+/upgrade/
+/cache/
+/plugins/*
+!/plugins/acme-*/          # only our own plugins
+/themes/*
+!/themes/acme-theme/       # only our theme
+node_modules/
+.env
+*.log
+.DS_Store</code></pre>
+      <table>
+        <tr><th>Track</th><th>Don't track</th></tr>
+        <tr><td>Custom theme, custom plugins, mu-plugins</td><td>WordPress core, third-party plugins (or track them deliberately via Composer)</td></tr>
+        <tr><td><code>package.json</code>, <code>composer.json</code>, source files</td><td><code>node_modules/</code>, <code>vendor/</code> (rebuild on deploy)</td></tr>
+        <tr><td>A <code>README.md</code> and sample config (<code>.env.example</code>)</td><td><code>wp-config.php</code> with real passwords, <code>.env</code>, database dumps, uploads</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Good commit messages</h2>
+<pre><code>Fix mobile menu not closing on Escape
+
+The keydown listener was attached before the menu existed.
+Move it into init() and add a focus return to the toggle.</code></pre>
+      <p>Short summary in the imperative ("Fix", "Add"), under about 50 characters; a body explaining <em>why</em> if needed. One logical change per commit.</p>
+    </section>
+
+    <section class="card">
+      <h2>Merge conflicts</h2>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+.button { background: var(--brand); }
+=======
+.button { background: #7a3fd1; }
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/buttons</code></pre>
+      <p>Git couldn't decide. Edit the file to the version you want, remove the markers, then <code>git add</code> and <code>git commit</code>. VS Code shows buttons to accept either side. Pull often to keep conflicts small.</p>
+    </section>
+
+    <section class="card">
+      <h2>GitHub features you'll use</h2>
+      <ul>
+        <li><strong>Pull requests</strong> with a description, screenshots and a linked issue.</li>
+        <li><strong>Branch protection</strong>: require a review and passing checks before merging to main.</li>
+        <li><strong>GitHub Actions</strong>: run linting (PHPCS, ESLint, Stylelint) and builds on every push; can also deploy.</li>
+        <li><strong>GitHub Pages</strong>: free hosting for static sites, like this learning site.</li>
+        <li><strong>Secrets</strong>: store deploy keys in repository secrets, never in code. If a secret is pushed, revoke it straight away; deleting the commit isn't enough.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"A developer edited files live and now the site differs from Git"</h3>
+      <p><strong>Fix:</strong> download the live theme, compare with <code>git diff</code>, commit the wanted changes on a branch, and agree that all changes go through Git and deploys only.</p>
+      <h3>"Someone pushed our database password to GitHub"</h3>
+      <p><strong>Fix:</strong> change the password immediately, then remove the file, add it to <code>.gitignore</code>, and clean history if needed. Turn on secret scanning.</p>
+      <h3>"We need to undo yesterday's release"</h3>
+      <p><strong>Fix:</strong> <code>git revert</code> the merge commit and redeploy; history stays intact and others aren't affected.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Committing <code>node_modules</code>, uploads or a whole WordPress install.</li>
+        <li>Huge commits like "updates" mixing ten changes.</li>
+        <li>Working directly on main in a team.</li>
+        <li>Using <code>git push --force</code> on a shared branch.</li>
+        <li>Committing <code>wp-config.php</code> or API keys.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Repository</dt><dd>A project folder tracked by Git, with its full history.</dd>
+        <dt>Commit</dt><dd>A saved snapshot with a message.</dd>
+        <dt>Branch</dt><dd>A separate line of work.</dd>
+        <dt>Pull request</dt><dd>A request to merge a branch, with review and discussion.</dd>
+        <dt>Merge conflict</dt><dd>When Git can't combine two changes automatically.</dd>
+        <dt>.gitignore</dt><dd>A file listing paths Git should not track.</dd>
+        <dt>Revert</dt><dd>A new commit that undoes an earlier one.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I use Git every day: feature branches, small commits with clear messages, and pull requests for review. My GitHub has my MSc dissertation and several portfolio sites, all managed through Git, and I publish this learning site with GitHub Pages. For WordPress I track only the custom theme and plugins, ignore uploads, core and node_modules, and keep secrets out of the repo."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>What do you put in Git for a WordPress site?</dt>
+        <dd>Custom themes, custom plugins and build config. Not core, uploads, the database, node_modules or wp-config.php with credentials.</dd>
+        <dt>How do you resolve a merge conflict?</dt>
+        <dd>Open the file, choose or combine the changes, remove the markers, test, then add and commit. Pulling often keeps conflicts small.</dd>
+        <dt>revert vs reset?</dt>
+        <dd>revert adds a new commit undoing a change, safe on shared branches. reset moves the branch pointer and rewrites history, so only use it on local, unpushed work.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. Which command creates and switches to a branch?</p>
+        <button class="opt">git branch -d x</button><button class="opt" data-right>git switch -c x</button><button class="opt">git checkout main</button>
+        <div class="why">switch -c creates the branch and moves to it.</div>
+      </div>
+      <div class="q">
+        <p>2. Should wp-content/uploads be in Git?</p>
+        <button class="opt">Yes, always</button><button class="opt" data-right>No, it's user content</button><button class="opt">Only images</button>
+        <div class="why">Uploads are content; back them up separately.</div>
+      </div>
+      <div class="q">
+        <p>3. Safest way to undo a pushed commit?</p>
+        <button class="opt">git reset --hard</button><button class="opt" data-right>git revert</button><button class="opt">Delete the repo</button>
+        <div class="why">revert doesn't rewrite shared history.</div>
+      </div>
+      <div class="q">
+        <p>4. You pushed an API key. First step?</p>
+        <button class="opt">Delete the commit</button><button class="opt" data-right>Revoke/rotate the key</button><button class="opt">Make the repo private</button>
+        <div class="why">Assume it's compromised; rotate it first.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <ol class="steps">
+        <li>In your LocalWP site's <code>wp-content</code> folder, run <code>git init</code> and add the <code>.gitignore</code> from this lesson (adjust names).</li>
+        <li>Commit your Day 3 child theme and Day 7 plugin. Check <code>git status</code> shows no uploads or core files.</li>
+        <li>Create a branch, change the footer text, push it to a new private GitHub repo and open a pull request.</li>
+        <li>On main, change the same line differently, then merge your branch and resolve the conflict in VS Code.</li>
+        <li>Add a <code>README.md</code> explaining how to set the project up.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://git-scm.com/doc">Git – Documentation</a></li>
+        <li><a href="https://git-scm.com/book/en/v2">Pro Git book (free)</a></li>
+        <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">GitHub Docs – About pull requests</a></li>
+        <li><a href="https://docs.github.com/en/get-started/git-basics/ignoring-files">GitHub Docs – Ignoring files</a></li>
+        <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub Docs – Removing sensitive data from a repository</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-18-forms-validation.html">← Day 18: Forms</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
