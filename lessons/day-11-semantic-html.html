@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 11: Semantic HTML · Web Design &amp; WordPress Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-11-semantic-html">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Web Design <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 11</p>
+      <h1>Semantic HTML</h1>
+      <div class="meta"><span class="badge">20 min read</span><span class="badge">HTML</span><span class="badge">Accessibility</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p><strong>Semantic HTML</strong> means using the element that describes what something <em>is</em>: <code>&lt;nav&gt;</code> for navigation, <code>&lt;button&gt;</code> for an action, <code>&lt;h2&gt;</code> for a section heading, not a <code>&lt;div&gt;</code> for everything.</p>
+      <p>It costs nothing and gives you three wins: <strong>accessibility</strong> (screen readers and keyboards work out of the box), <strong>SEO</strong> (search engines understand the page), and <strong>cleaner code</strong> that's easier to style and maintain.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture: the outline of a page</h2>
+      <svg viewBox="0 0 360 598" role="img" aria-label="the outline of a page">
+<defs><marker id="w11" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#8a94a6"/></marker></defs>
+<rect x="10" y="6" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="43" r="15" fill="#7a3fd1"/><text x="38" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text>
+<text x="64" y="32" font-size="16" font-weight="700" fill="#1b2333">header</text>
+<text x="64" y="53" font-size="14" fill="#3a4357">Site logo, title and often</text>
+<text x="64" y="71" font-size="14" fill="#3a4357">the main nav.</text>
+<path d="M180 82 L180 98" stroke="#8a94a6" stroke-width="2" marker-end="url(#w11)"/>
+<rect x="10" y="106" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="143" r="15" fill="#7a3fd1"/><text x="38" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text>
+<text x="64" y="132" font-size="16" font-weight="700" fill="#1b2333">nav</text>
+<text x="64" y="153" font-size="14" fill="#3a4357">A major set of links,</text>
+<text x="64" y="171" font-size="14" fill="#3a4357">with an aria-label if several.</text>
+<path d="M180 182 L180 198" stroke="#8a94a6" stroke-width="2" marker-end="url(#w11)"/>
+<rect x="10" y="206" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="243" r="15" fill="#7a3fd1"/><text x="38" y="248" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text>
+<text x="64" y="232" font-size="16" font-weight="700" fill="#1b2333">main</text>
+<text x="64" y="253" font-size="14" fill="#3a4357">The one main content area.</text>
+<text x="64" y="271" font-size="14" fill="#3a4357">Only one per page.</text>
+<path d="M180 282 L180 298" stroke="#8a94a6" stroke-width="2" marker-end="url(#w11)"/>
+<rect x="10" y="306" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="343" r="15" fill="#7a3fd1"/><text x="38" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text>
+<text x="64" y="332" font-size="16" font-weight="700" fill="#1b2333">article / section</text>
+<text x="64" y="353" font-size="14" fill="#3a4357">article: stands on its own.</text>
+<text x="64" y="371" font-size="14" fill="#3a4357">section: a themed part with a h2.</text>
+<path d="M180 382 L180 398" stroke="#8a94a6" stroke-width="2" marker-end="url(#w11)"/>
+<rect x="10" y="406" width="340" height="74" rx="12" fill="#f1e9fc" stroke="#7a3fd1"/>
+<circle cx="38" cy="443" r="15" fill="#7a3fd1"/><text x="38" y="448" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">5</text>
+<text x="64" y="432" font-size="16" font-weight="700" fill="#1b2333">aside</text>
+<text x="64" y="453" font-size="14" fill="#3a4357">Related extras: sidebar,</text>
+<text x="64" y="471" font-size="14" fill="#3a4357">related links, a pull quote.</text>
+<path d="M180 482 L180 498" stroke="#8a94a6" stroke-width="2" marker-end="url(#w11)"/>
+<rect x="10" y="506" width="340" height="74" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/>
+<circle cx="38" cy="543" r="15" fill="#1f8a4c"/><text x="38" y="548" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">6</text>
+<text x="64" y="532" font-size="16" font-weight="700" fill="#1b2333">footer</text>
+<text x="64" y="553" font-size="14" fill="#3a4357">Contact, legal links and</text>
+<text x="64" y="571" font-size="14" fill="#3a4357">copyright for the page or site.</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>A well-structured page</h2>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en-GB"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Plumbing services in Stoke-on-Trent | Acme&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;
+  &lt;header&gt;
+    &lt;a href="/"&gt;&lt;img src="logo.svg" alt="Acme Plumbing home"&gt;&lt;/a&gt;
+    &lt;nav aria-label="Main"&gt;
+      &lt;ul&gt;&lt;li&gt;&lt;a href="/services/"&gt;Services&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id="main"&gt;
+    &lt;h1&gt;Plumbing services&lt;/h1&gt;
+    &lt;section aria-labelledby="boilers"&gt;
+      &lt;h2 id="boilers"&gt;Boiler repairs&lt;/h2&gt;
+      &lt;p&gt;…&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 Acme Plumbing&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Pick the right element</h2>
+      <table>
+        <tr><th>Need</th><th>Use</th><th>Not</th></tr>
+        <tr><td>Something that does an action</td><td><code>&lt;button type="button"&gt;</code></td><td><code>&lt;div onclick&gt;</code></td></tr>
+        <tr><td>Something that goes to a URL</td><td><code>&lt;a href&gt;</code></td><td><code>&lt;button&gt;</code> with JS navigation</td></tr>
+        <tr><td>Headings</td><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> in order</td><td>Bold paragraphs, or skipping from h2 to h5</td></tr>
+        <tr><td>A list of items</td><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td><td>Lines with <code>&lt;br&gt;</code></td></tr>
+        <tr><td>Tabular data</td><td><code>&lt;table&gt;</code> with <code>&lt;th scope&gt;</code></td><td>A grid of divs</td></tr>
+        <tr><td>Emphasis / importance</td><td><code>&lt;em&gt;</code> / <code>&lt;strong&gt;</code></td><td><code>&lt;i&gt;</code> / <code>&lt;b&gt;</code> for meaning</td></tr>
+        <tr><td>Image with a caption</td><td><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td><td>A div with a small paragraph</td></tr>
+        <tr><td>Dates</td><td><code>&lt;time datetime="2026-12-06"&gt;</code></td><td>Plain text only</td></tr>
+        <tr><td>Show/hide extra detail</td><td><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code></td><td>A custom JS accordion</td></tr>
+        <tr><td>Form labels</td><td><code>&lt;label for="email"&gt;</code></td><td>Placeholder text alone</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Headings and alt text</h2>
+      <ul>
+        <li>One <code>&lt;h1&gt;</code> that says what the page is about. Then h2 for sections, h3 inside them. Pick levels for structure, then style with CSS.</li>
+        <li>Alt text describes the image's <em>purpose</em>: "Acme Plumbing home" for a linked logo. Decorative images get <code>alt=""</code> so screen readers skip them.</li>
+        <li>Link text should make sense on its own: "Read the boiler guide", not "click here".</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>ARIA: the last resort</h2>
+      <p>The first rule of ARIA is: if a native HTML element does the job, use it. ARIA changes what assistive technology <em>announces</em>, not how the element behaves. A <code>&lt;div role="button"&gt;</code> still needs keyboard support, focus and Enter/Space handling that a real <code>&lt;button&gt;</code> gives for free.</p>
+<pre><code>&lt;!-- Good uses of ARIA --&gt;
+&lt;nav aria-label="Footer"&gt;…&lt;/nav&gt;
+&lt;button aria-expanded="false" aria-controls="menu"&gt;Menu&lt;/button&gt;
+&lt;p id="pw-hint"&gt;At least 12 characters.&lt;/p&gt;
+&lt;input id="pw" type="password" aria-describedby="pw-hint"&gt;</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>In WordPress</h2>
+      <p>Block themes output much of this for you: the Group block can be set to <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;section&gt;</code> or <code>&lt;aside&gt;</code> under Advanced → HTML element. The Heading block lets you choose the level. Check page builders: some wrap everything in divs.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real client requests (and the fix)</h2>
+      <h3>"Our accessibility audit says 'heading levels skipped'"</h3>
+      <p><strong>Cause:</strong> headings were chosen for their size (h2 → h5). <strong>Fix:</strong> set levels by structure and change the look with CSS or the block's typography settings.</p>
+      <h3>"Screen-reader users can't open our mobile menu"</h3>
+      <p><strong>Cause:</strong> the toggle is a <code>&lt;div&gt;</code> with a click handler. <strong>Fix:</strong> make it a <code>&lt;button&gt;</code> with <code>aria-expanded</code> and <code>aria-controls</code>, updated by the script.</p>
+      <h3>"Google shows the wrong text for our page"</h3>
+      <p><strong>Cause:</strong> no clear <code>&lt;h1&gt;</code> or <code>&lt;title&gt;</code>, content hidden in divs. <strong>Fix:</strong> one descriptive h1, a unique title and meta description, and real headings for sections.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code> as buttons or links.</li>
+        <li>Several <code>&lt;h1&gt;</code>s styled as logos, or no h1 at all.</li>
+        <li>Missing <code>lang</code> on <code>&lt;html&gt;</code>, so screen readers use the wrong voice.</li>
+        <li>Alt text like "image123.jpg" or "picture of", or alt text on purely decorative images.</li>
+        <li>Adding ARIA roles that repeat or contradict the native element.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms">
+        <dt>Semantic element</dt><dd>An HTML element whose name describes its meaning, like nav or article.</dd>
+        <dt>Landmark</dt><dd>A region screen-reader users can jump to: header, nav, main, aside, footer.</dd>
+        <dt>Accessible name</dt><dd>What assistive technology reads for an element: its text, label or aria-label.</dd>
+        <dt>ARIA</dt><dd>Attributes that add accessibility information when HTML alone can't.</dd>
+        <dt>Alt text</dt><dd>A text alternative for an image.</dd>
+        <dt>Skip link</dt><dd>A link at the top that jumps keyboard users to the main content.</dd>
+      </dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <blockquote>"I write semantic HTML first: landmarks, one h1, headings in order, real buttons and links, and labels on every form field. It makes sites accessible and helps SEO before I write any CSS. I only reach for ARIA when HTML can't express something, like aria-expanded on a menu toggle."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq">
+        <dt>Why does semantic HTML matter?</dt>
+        <dd>It gives meaning that browsers, assistive tech and search engines understand: keyboard and screen-reader support, better SEO, and simpler CSS and JS.</dd>
+        <dt>Button or link?</dt>
+        <dd>A link goes somewhere (a URL). A button does something on the page (submit, open a menu).</dd>
+        <dt>When would you use ARIA?</dt>
+        <dd>Only when native HTML can't express the state or relationship, e.g. aria-expanded on a toggle or aria-label on a second nav.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q">
+        <p>1. How many main elements should a page have?</p>
+        <button class="opt" data-right>One</button><button class="opt">One per section</button><button class="opt">As many as needed</button>
+        <div class="why">There should be one visible main per page.</div>
+      </div>
+      <div class="q">
+        <p>2. A decorative divider image should have…</p>
+        <button class="opt">alt="divider"</button><button class="opt" data-right>alt=""</button><button class="opt">no alt attribute</button>
+        <div class="why">An empty alt tells screen readers to skip it; a missing alt makes some read the file name.</div>
+      </div>
+      <div class="q">
+        <p>3. Which is right for 'Open menu'?</p>
+        <button class="opt">&lt;a href="#"&gt;</button><button class="opt">&lt;div role="button"&gt;</button><button class="opt" data-right>&lt;button type="button"&gt;</button>
+        <div class="why">A button is focusable and works with Enter and Space by default.</div>
+      </div>
+      <div class="q">
+        <p>4. Which element groups a standalone blog post?</p>
+        <button class="opt">section</button><button class="opt" data-right>article</button><button class="opt">aside</button>
+        <div class="why">article is for self-contained content.</div>
+      </div>
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <ol class="steps">
+        <li>Open a page you built earlier (or your portfolio). In Chrome DevTools, open the <strong>Accessibility</strong> tab and the full-page accessibility tree.</li>
+        <li>Install the free <strong>HeadingsMap</strong> extension or use the W3C validator's outline to check heading levels.</li>
+        <li>Rewrite one section of div soup using header, nav, main, section, article and footer.</li>
+        <li>Tab through the page with only the keyboard. Every link and button should be reachable and visible when focused.</li>
+        <li>Run the page through the W3C Markup Validation Service and fix the errors.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">MDN – HTML elements reference</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Semantics#semantics_in_html">MDN – Semantics in HTML</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/page-structure/">W3C WAI – Page structure tutorial</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/images/">W3C WAI – Images tutorial (alt text)</a></li>
+        <li><a href="https://www.w3.org/TR/using-aria/">W3C – Using ARIA</a></li>
+        <li><a href="https://validator.w3.org/">W3C Markup Validation Service</a></li>
+      </ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-10-woocommerce.html">← Day 10: WooCommerce</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Web Design &amp; WordPress Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
