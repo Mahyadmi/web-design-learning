@@ -2,7 +2,7 @@
 
 A six-week, one-lesson-a-day study site for UK junior web developer and WordPress roles, built to read comfortably on a phone.
 
-**Live site:** https://mahyadmi.github.io/web-design-learning/
+**Live site:** https://mahyad.uk/web-design-learning/
 
 The six weeks, in order of how often UK adverts ask for them:
 
